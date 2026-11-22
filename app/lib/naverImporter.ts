@@ -115,12 +115,13 @@ export function convertHtmlParagraph(innerHtml: string): string {
     .trim();
   if (!textContent) return '';
 
+  const normalizedText = textContent.replace(/\s+/g, ' ').trim();
   if (
-    textContent === '오브한의원' ||
-    textContent === '궁금할 땐 네이버 톡톡하세요!' ||
-    textContent === 'MY플레이스' ||
-    textContent === '이 블로그의 체크인' ||
-    textContent === '이 장소의 다른 글'
+    normalizedText === '오브한의원' ||
+    /^(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?$/i.test(normalizedText) ||
+    normalizedText === 'MY플레이스' ||
+    normalizedText === '이 블로그의 체크인' ||
+    normalizedText === '이 장소의 다른 글'
   ) {
     return '';
   }
@@ -1190,8 +1191,8 @@ export async function convertNaverHtmlToMasterMarkdown(
         if (href.includes('map.naver.com') || href.includes('naver.me') || href.includes('place.naver.com')) {
           return `\n\n[📍 **오브한의원 마곡점 네이버 지도(플레이스) 바로가기**](${href})\n\n`;
         }
-        if (href.includes('talk.naver.com')) {
-          return `\n\n[💬 **궁금할 땐 네이버 톡톡하세요!**](https://talk.naver.com/w6v6hxc)\n\n`;
+        if (href.includes('talk.naver.com') || /톡톡\s*하세요/i.test(linkTitle)) {
+          return '';
         }
         if (href.includes('pf.kakao.com')) {
           return `\n\n[💬 **오브한의원 카카오톡 채널 문의 바로가기**](${href})\n\n`;
@@ -1448,7 +1449,7 @@ export async function convertNaverHtmlToMasterMarkdown(
       return `[📍 **${cleanText}**](${href})`;
     }
     if (href.includes('talk.naver.com')) {
-      return `[💬 **궁금할 땐 네이버 톡톡하세요!**](https://talk.naver.com/w6v6hxc)`;
+      return '';
     }
     if (href.includes('pf.kakao.com')) {
       return `[💬 **${cleanText}**](${href})`;
@@ -1457,7 +1458,9 @@ export async function convertNaverHtmlToMasterMarkdown(
     // Map & Address links with href="#" or location text -> Real Naver Place
     const lower = cleanText.toLowerCase();
     const isTalkRelated =
-      lower.includes('톡톡') || cleanText.includes('톡톡');
+      lower.includes('talk.naver.com') ||
+      cleanText.includes('톡톡하세요') ||
+      /궁금할\s*땐\s*네이버\s*톡톡/i.test(cleanText);
 
     const isLocationRelated =
       lower.includes('오브한의원') ||
@@ -1474,7 +1477,7 @@ export async function convertNaverHtmlToMasterMarkdown(
         return `[📍 **${cleanText.replace(/^📍\s*/, '')}**](${NAVER_PLACE_SEARCH_URL})`;
       }
       if (isTalkRelated) {
-        return `[💬 **궁금할 땐 네이버 톡톡하세요!**](https://talk.naver.com/w6v6hxc)`;
+        return '';
       }
       return cleanText;
     }
@@ -1738,11 +1741,18 @@ export async function convertNaverHtmlToMasterMarkdown(
     markdown += `\n\n---\n\n📌 [정식 웹 아카이브 안내] 본 칼럼은 오브한의원 공식 네이버 블로그에 연재된 임상 칼럼을 기반으로, 의학적 근거와 최신 검사 기준을 보완하여 영구 보존·게재한 공식 웹 아카이브 문서입니다. 무단 복제 및 전재를 금합니다.\n`;
   }
 
-  // Convert closing contact notice to "네이버톡톡 혹은 카카오톡으로 부탁드립니다"
-  markdown = markdown.replace(
-    /네이버\s*톡톡으로\s*부탁드립니다/g,
-    '네이버톡톡 혹은 카카오톡으로 부탁드립니다'
-  );
+  // Remove Naver TalkTalk widget artifacts, links, and sentences mentioning 톡톡
+  markdown = markdown
+    .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*talk\.naver\.com[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
+    .replace(/\[[^\]]*\]\([^)]*talk\.naver\.com[^)]*\)/gi, '')
+    .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*톡톡[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
+    .replace(/https?:\/\/talk\.naver\.com[^\s)\]]+/gi, '')
+    .replace(/^[ \t]*#*[ \t]*(?:💬\s*)?(?:\*{0,2})?[^\n\r]*네이버\s*톡톡[^\n\r]*(?:\*{0,2})?[ \t]*$/gmi, '')
+    .replace(/^[ \t]*(?:💬\s*)?(?:\*{0,2})?(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?(?:\*{0,2})?[ \t]*$/gmi, '')
+    .replace(/^[ \t]*[^\n\r]*톡톡[^\n\r]*(?:문의|부탁|연락)[^\n\r]*$/gmi, '')
+    .replace(/[^\n.!?]*네이버\s*톡톡[^\n.!?]*[.!?]?/gi, '')
+    .replace(/[^\n.!?]*톡톡(?:으로|\s*혹은)[^\n.!?]*[.!?]?/gi, '')
+    .replace(/(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?/gi, '');
 
   markdown = truncateJsGarbage(markdown);
   summary = truncateJsGarbage(summary);
