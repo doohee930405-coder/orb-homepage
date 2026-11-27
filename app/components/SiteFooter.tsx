@@ -35,7 +35,7 @@ export default function SiteFooter({ isEnglish = false }: SiteFooterProps) {
           <span>위치 : 서울특별시 강서구 마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 (238호·239호)</span>
         </p>
         <p className="footer-info-row">
-          <span>대중교통 : 지하철 9호선 급행·공항철도 마곡나루역 5번 출구 도보 1분 / 5호선 마곡역 2번 출구 도보 5분</span>
+          <span>대중교통 : {isEnglish ? 'Directly connected to Magongnaru Station (Line 9 & Airport Railroad) Exit 5, 1 min walk' : '지하철 9호선 급행·공항철도 마곡나루역 5번 출구 도보 1분 거리의 마곡동 한의원으로, 롯데캐슬 르웨스트 104동 2층(238·239호)에 위치해 있습니다. (5호선 마곡역 2번 출구 도보 5분)'}</span>
         </p>
         <p className="footer-info-row">
           <span>TEL : <a href="tel:02-6959-5982">02-6959-5982</a></span>

@@ -213,7 +213,7 @@ const copy = {
     locationTitle: '마곡나루역에서\n가볍게 걸어오세요.',
     addressTitle: '주소',
     transitTitle: '지하철',
-    transit: '9호선·공항철도 마곡나루역 5번 출구에서 도보 136m',
+    transit: '9호선·공항철도 마곡나루역 5번 출구 지하 연결통로 도보 136m (날씨와 무관하게 쾌적하게 내원하실 수 있는 마곡나루 한의원입니다)',
     buildingTitle: '건물 안에서',
     building: '지하 2층에서 상가용 엘리베이터를 이용해 104동 2층으로 올라오세요.',
     parkingTitle: '주차',

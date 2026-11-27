@@ -56,6 +56,16 @@ export default function MedicalJsonLd({
     priceRange: '₩₩',
     currenciesAccepted: 'KRW',
     paymentAccepted: 'Cash, Credit Card, Naver Pay',
+    keywords: '마곡나루 한의원, 마곡나루역 한의원, 마곡동 한의원, 강서구 한의원, 자율신경실조증, QEEG 뇌파검사, 통증 클리닉',
+    areaServed: [
+      '마곡동',
+      '마곡나루역',
+      '마곡나루',
+      '마곡',
+      '강서구',
+      '서울특별시',
+      '전국',
+    ],
     medicalSpecialty: [
       'https://schema.org/TraditionalChineseMedicine',
       'https://schema.org/Neurologic',
@@ -63,9 +73,9 @@ export default function MedicalJsonLd({
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: isEn ? clinic.addressEn : '마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 (238호·239호), 롯데캐슬 르웨스트 104동 2층 238호·239호',
+      streetAddress: isEn ? clinic.addressEn : '마곡동 760, 마곡중앙로 111 롯데캐슬 르웨스트 104동 2층 238호·239호',
       addressLocality: isEn ? 'Gangseo-gu' : '강서구',
-      addressRegion: isEn ? 'Seoul' : '서울',
+      addressRegion: isEn ? 'Seoul' : '서울특별시',
       postalCode: '07789',
       addressCountry: 'KR',
     },

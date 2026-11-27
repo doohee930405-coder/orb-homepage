@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | 오브한의원 마곡점',
   },
   description:
-    '마곡나루역 5번 출구, 전국 각지에서 찾는 습식 정량화 뇌파(QEEG) 기반 자율신경실조증·신경정신 중점 오브한의원 마곡점. 뇌 기능과 자율신경계 불균형을 정밀 분석하여 개인별 맞춤 한의학 치료를 제시합니다.',
+    '마곡나루역 5번 출구 도보 1분, 강서구 마곡동에 위치한 뇌파검사·자율신경·통증 특화 마곡나루 한의원 오브한의원 마곡점입니다. 뇌 기능과 자율신경계 불균형을 정밀 분석하여 1:1 맞춤 치료를 제시합니다.',
   robots: {
     index: true,
     follow: true,
@@ -94,12 +94,16 @@ const exactOfficialOrgAndPhysicianJsonLd = {
       "priceRange": "₩₩",
       "currenciesAccepted": "KRW",
       "paymentAccepted": "Cash, Credit Card, Naver Pay",
+      "keywords": "마곡나루 한의원, 마곡나루역 한의원, 마곡동 한의원, 강서구 한의원, 자율신경실조증, QEEG 뇌파검사, 통증 클리닉",
       "areaServed": [
-        "전국",
-        "대한민국",
-        "서울특별시",
+        "마곡동",
+        "마곡나루역",
+        "마곡나루",
+        "마곡",
         "강서구",
-        "마곡"
+        "서울특별시",
+        "전국",
+        "대한민국"
       ],
       "medicalSpecialty": [
         "자율신경실조증",
@@ -126,7 +130,7 @@ const exactOfficialOrgAndPhysicianJsonLd = {
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 238호·239호",
+        "streetAddress": "마곡동 760, 마곡중앙로 111 롯데캐슬 르웨스트 104동 2층 238호·239호",
         "addressLocality": "강서구",
         "addressRegion": "서울특별시",
         "postalCode": "07789",
