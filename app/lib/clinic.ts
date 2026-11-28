@@ -1,9 +1,9 @@
 export const officialFaqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://orbmed.co.kr/#faq",
+  "@id": "https://www.orbmed.co.kr/#faq",
   "isPartOf": {
-    "@id": "https://orbmed.co.kr/#organization"
+    "@id": "https://www.orbmed.co.kr/#organization"
   },
   "mainEntity": [
     {
@@ -57,7 +57,7 @@ export const officialFaqJsonLd = {
   ]
 };
 
-export const SITE_URL = 'https://orbmed.co.kr';
+export const SITE_URL = 'https://www.orbmed.co.kr';
 
 export const clinic = {
   nameKo: '오브한의원 마곡점',

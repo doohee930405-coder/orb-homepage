@@ -132,7 +132,7 @@ if (fs.existsSync(routesSrc)) {
 
 // 7. Vinext does not emit app/sitemap.ts for static builds. Build a comprehensive sitemap
 // from the canonical URLs in the pages that were actually prerendered, enriched with real lastmod, changefreq, and priority.
-const targetOrigin = 'https://orbmed.co.kr';
+const targetOrigin = 'https://www.orbmed.co.kr';
 const canonicalUrls = new Set();
 
 function collectCanonicalUrls(dir) {
@@ -150,7 +150,7 @@ function collectCanonicalUrls(dir) {
     if (!canonical) continue;
 
     const url = new URL(canonical);
-    if ((url.origin !== 'https://orbmed.co.kr' && url.origin !== 'https://www.orbmed.co.kr') || url.search || url.hash) continue;
+    if (url.origin !== 'https://www.orbmed.co.kr' || url.search || url.hash) continue;
     const pathname = url.pathname;
     if (!(
       pathname === '/' || pathname === '/columns' || pathname === '/en' ||
@@ -323,11 +323,11 @@ if (fs.existsSync(indexPath)) {
   "@graph": [
     {
       "@type": ["MedicalClinic", "MedicalOrganization"],
-      "@id": "https://orbmed.co.kr/#organization",
+      "@id": "https://www.orbmed.co.kr/#organization",
       "name": "오브한의원 마곡점",
       "alternateName": ["오브한의원", "ORB Korean Medicine Clinic"],
       "description": "마곡나루역 5번 출구, 전국 각지에서 찾는 습식 정량화 뇌파(QEEG) 기반 자율신경실조증·신경정신 중점 오브한의원 마곡점. 뇌 기능과 자율신경계 불균형을 정밀 분석하여 개인별 맞춤 한의학 치료를 제시합니다.",
-      "url": "https://orbmed.co.kr",
+      "url": "https://www.orbmed.co.kr",
       "telephone": "+82-2-6959-5982",
       "address": {
         "@type": "PostalAddress",
@@ -345,11 +345,11 @@ if (fs.existsSync(indexPath)) {
     },
     {
       "@type": "Physician",
-      "@id": "https://orbmed.co.kr/#physician",
+      "@id": "https://www.orbmed.co.kr/#physician",
       "name": "전두희",
       "jobTitle": "대표원장",
       "medicalSpecialty": ["자율신경실조증", "신경정신", "습식 정량화뇌파(Wet QEEG)", "뇌신경추나"],
-      "worksFor": {"@id": "https://orbmed.co.kr/#organization"},
+      "worksFor": {"@id": "https://www.orbmed.co.kr/#organization"},
       "memberOf": [
         {"@type": "Organization", "name": "대한한의사협회"},
         {"@type": "Organization", "name": "척추신경추나의학회"},
@@ -408,7 +408,7 @@ if (fs.existsSync(indexPath)) {
       headPart += '\n' + exactOgSiteName;
     }
 
-    const exactOgImage = '<meta property="og:image" content="https://orbmed.co.kr/images/clinic/naver-qeeg-wide.webp"/>\n<meta property="og:image:width" content="1200"/>\n<meta property="og:image:height" content="630"/>\n<meta property="og:image:alt" content="오브한의원 마곡점 습식 정량화 뇌파(QEEG) 및 자율신경 검사"/>';
+    const exactOgImage = '<meta property="og:image" content="https://www.orbmed.co.kr/images/clinic/naver-qeeg-wide.webp"/>\n<meta property="og:image:width" content="1200"/>\n<meta property="og:image:height" content="630"/>\n<meta property="og:image:alt" content="오브한의원 마곡점 습식 정량화 뇌파(QEEG) 및 자율신경 검사"/>';
     if (/<meta[^>]*property=["']og:image["'][^>]*>/i.test(headPart)) {
       headPart = headPart.replace(/<meta[^>]*property=["']og:image["'][^>]*>/i, exactOgImage);
     } else {
@@ -422,7 +422,7 @@ if (fs.existsSync(indexPath)) {
       headPart += '\n' + exactTwitterCard;
     }
 
-    const exactTwitterImage = '<meta name="twitter:image" content="https://orbmed.co.kr/images/clinic/naver-qeeg-wide.webp"/>';
+    const exactTwitterImage = '<meta name="twitter:image" content="https://www.orbmed.co.kr/images/clinic/naver-qeeg-wide.webp"/>';
     if (/<meta[^>]*name=["']twitter:image["'][^>]*>/i.test(headPart)) {
       headPart = headPart.replace(/<meta[^>]*name=["']twitter:image["'][^>]*>/i, exactTwitterImage);
     } else {

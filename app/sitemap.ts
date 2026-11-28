@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { treatments } from './lib/clinic';
 import { getAllColumns } from './lib/columns';
 
-const DOMAIN = 'https://orbmed.co.kr';
+const DOMAIN = 'https://www.orbmed.co.kr';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const columns = getAllColumns();

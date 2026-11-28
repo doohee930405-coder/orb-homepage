@@ -11,7 +11,7 @@ const hasGoogleAnalyticsId = Boolean(
 );
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://orbmed.co.kr'),
+  metadataBase: new URL('https://www.orbmed.co.kr'),
   title: {
     default: '오브한의원 마곡점 | 마곡역·마곡나루역 뇌파검사·자율신경·뇌기능 클리닉',
     template: '%s | 오브한의원 마곡점',
@@ -85,11 +85,11 @@ const exactOfficialOrgAndPhysicianJsonLd = {
   "@graph": [
     {
       "@type": ["MedicalClinic", "MedicalOrganization"],
-      "@id": "https://orbmed.co.kr/#organization",
+      "@id": "https://www.orbmed.co.kr/#organization",
       "name": "오브한의원 마곡점",
       "alternateName": ["오브한의원", "ORB Korean Medicine Clinic"],
       "description": "마곡나루역 5번 출구, 전국 각지에서 찾는 습식 정량화 뇌파(QEEG) 기반 자율신경실조증·신경정신 중점 오브한의원 마곡점. 습식 정량화 뇌파(Wet QEEG) 및 심박변이도(HRV) 정밀 진단과 개인별 맞춤 한의학 치료.",
-      "url": "https://orbmed.co.kr",
+      "url": "https://www.orbmed.co.kr",
       "telephone": "+82-2-6959-5982",
       "priceRange": "₩₩",
       "currenciesAccepted": "KRW",
@@ -200,7 +200,7 @@ const exactOfficialOrgAndPhysicianJsonLd = {
     },
     {
       "@type": "Physician",
-      "@id": "https://orbmed.co.kr/#physician",
+      "@id": "https://www.orbmed.co.kr/#physician",
       "name": "전두희",
       "jobTitle": "대표원장",
       "medicalSpecialty": [
@@ -210,7 +210,7 @@ const exactOfficialOrgAndPhysicianJsonLd = {
         "습식 뇌파검사(Wet QEEG)",
         "뇌신경추나"
       ],
-      "worksFor": {"@id": "https://orbmed.co.kr/#organization"},
+      "worksFor": {"@id": "https://www.orbmed.co.kr/#organization"},
       "memberOf": [
         {"@type": "Organization", "name": "대한한의사협회"},
         {"@type": "Organization", "name": "척추신경추나의학회"},

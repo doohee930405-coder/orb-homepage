@@ -34,4 +34,4 @@ User-agent: Bingbot
 Disallow: /admin/
 Allow: /
 
-Sitemap: https://orbmed.co.kr/sitemap.xml
+Sitemap: https://www.orbmed.co.kr/sitemap.xml

@@ -13,6 +13,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'Yeti', allow: '/', disallow: '/admin/' },
       { userAgent: 'Bingbot', allow: '/', disallow: '/admin/' },
     ],
-    sitemap: 'https://orbmed.co.kr/sitemap.xml',
+    sitemap: 'https://www.orbmed.co.kr/sitemap.xml',
   };
 }
