@@ -13,11 +13,11 @@ const hasGoogleAnalyticsId = Boolean(
 export const metadata: Metadata = {
   metadataBase: new URL('https://orbmed.co.kr'),
   title: {
-    default: '오브한의원 마곡점 | 뇌파검사·자율신경·신경정신 클리닉 (마곡나루역)',
+    default: '오브한의원 마곡점 | 마곡역·마곡나루역 뇌파검사·자율신경·뇌기능 클리닉',
     template: '%s | 오브한의원 마곡점',
   },
   description:
-    '마곡나루역 5번 출구 도보 1분, 강서구 마곡동에 위치한 뇌파검사·자율신경·통증 특화 마곡나루 한의원 오브한의원 마곡점입니다. 뇌 기능과 자율신경계 불균형을 정밀 분석하여 1:1 맞춤 치료를 제시합니다.',
+    '마곡나루역 5번 출구 도보 1분·마곡역 도보 5분, 강서구 마곡동에 위치한 뇌파검사·자율신경·통증 특화 마곡역·마곡나루 한의원 오브한의원 마곡점입니다. 뇌 기능과 자율신경계 불균형을 정밀 분석하여 1:1 맞춤 치료를 제시합니다.',
   robots: {
     index: true,
     follow: true,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: '오브한의원 마곡점 | 뇌파검사·자율신경·신경정신 클리닉 (마곡나루역)',
+    title: '오브한의원 마곡점 | 마곡역·마곡나루역 뇌파검사·자율신경·뇌기능 클리닉',
     description:
       '습식 정량화 뇌파(QEEG)로 뇌와 자율신경의 연결고리를 정밀 진단하는 오브한의원 마곡점입니다.',
     url: '/',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '오브한의원 마곡점 | 뇌파검사·자율신경·신경정신 클리닉 (마곡나루역)',
+    title: '오브한의원 마곡점 | 마곡역·마곡나루역 뇌파검사·자율신경·뇌기능 클리닉',
     description:
       '습식 정량화 뇌파(QEEG)로 뇌와 자율신경의 연결고리를 정밀 진단하는 오브한의원 마곡점입니다.',
     images: ['/images/clinic/naver-qeeg-wide.webp'],
@@ -94,10 +94,11 @@ const exactOfficialOrgAndPhysicianJsonLd = {
       "priceRange": "₩₩",
       "currenciesAccepted": "KRW",
       "paymentAccepted": "Cash, Credit Card, Naver Pay",
-      "keywords": "마곡나루 한의원, 마곡나루역 한의원, 마곡동 한의원, 강서구 한의원, 자율신경실조증, QEEG 뇌파검사, 통증 클리닉",
+      "keywords": "마곡역 한의원, 마곡나루 한의원, 마곡나루역 한의원, 마곡동 한의원, 강서구 한의원, 자율신경실조증, QEEG 뇌파검사, 통증 클리닉",
       "areaServed": [
         "마곡동",
         "마곡나루역",
+        "마곡역",
         "마곡나루",
         "마곡",
         "강서구",

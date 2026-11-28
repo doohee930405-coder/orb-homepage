@@ -56,10 +56,11 @@ export default function MedicalJsonLd({
     priceRange: '₩₩',
     currenciesAccepted: 'KRW',
     paymentAccepted: 'Cash, Credit Card, Naver Pay',
-    keywords: '마곡나루 한의원, 마곡나루역 한의원, 마곡동 한의원, 강서구 한의원, 자율신경실조증, QEEG 뇌파검사, 통증 클리닉',
+    keywords: '마곡역 한의원, 마곡나루 한의원, 마곡나루역 한의원, 마곡동 한의원, 강서구 한의원, 자율신경실조증, QEEG 뇌파검사, 통증 클리닉',
     areaServed: [
       '마곡동',
       '마곡나루역',
+      '마곡역',
       '마곡나루',
       '마곡',
       '강서구',
