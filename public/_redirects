@@ -15,39 +15,41 @@
 # Core semantic routes
 /location         /location/index.html    200
 /location/        /location/index.html    200
+/diet             /diet/index.html        200
+/diet/            /diet/index.html        200
+/qeeg             /qeeg/index.html        200
+/qeeg/            /qeeg/index.html        200
+/pain             /pain/index.html        200
+/pain/            /pain/index.html        200
+/heat-metabolism  /heat-metabolism/index.html 200
+/heat-metabolism/ /heat-metabolism/index.html 200
 
-# Core treatment canonical routes
-/treatments/pain-chuna        /treatments/pain-chuna/index.html     200
-/treatments/pain-chuna/       /treatments/pain-chuna/index.html     200
-/treatments/autonomic-qeeg    /treatments/autonomic-qeeg/index.html 200
-/treatments/autonomic-qeeg/   /treatments/autonomic-qeeg/index.html 200
-/treatments/heat-metabolism   /treatments/heat-metabolism/index.html 200
-/treatments/heat-metabolism/  /treatments/heat-metabolism/index.html 200
-/treatments/diet              /treatments/diet/index.html           200
-/treatments/diet/             /treatments/diet/index.html           200
+# Canonical treatments routes (served with 200 rewrite from generated static pages)
+/treatments/pain-chuna        /pain/index.html        200
+/treatments/pain-chuna/       /pain/index.html        200
+/treatments/autonomic-qeeg    /qeeg/index.html        200
+/treatments/autonomic-qeeg/   /qeeg/index.html        200
+/treatments/diet              /diet/index.html        200
+/treatments/diet/             /diet/index.html        200
+/treatments/heat-metabolism   /heat-metabolism/index.html 200
+/treatments/heat-metabolism/  /heat-metabolism/index.html 200
 
-# English treatment canonical routes
-/en/treatments/pain-chuna        /en/treatments/pain-chuna/index.html     200
-/en/treatments/pain-chuna/       /en/treatments/pain-chuna/index.html     200
-/en/treatments/autonomic-qeeg    /en/treatments/autonomic-qeeg/index.html 200
-/en/treatments/autonomic-qeeg/   /en/treatments/autonomic-qeeg/index.html 200
-/en/treatments/heat-metabolism   /en/treatments/heat-metabolism/index.html 200
-/en/treatments/heat-metabolism/  /en/treatments/heat-metabolism/index.html 200
-/en/treatments/diet              /en/treatments/diet/index.html           200
-/en/treatments/diet/             /en/treatments/diet/index.html           200
+# English treatments routes
+/en/treatments/pain-chuna        /pain/index.html        200
+/en/treatments/pain-chuna/       /pain/index.html        200
+/en/treatments/autonomic-qeeg    /qeeg/index.html        200
+/en/treatments/autonomic-qeeg/   /qeeg/index.html        200
+/en/treatments/diet              /diet/index.html        200
+/en/treatments/diet/             /diet/index.html        200
+/en/treatments/heat-metabolism   /en/heat-metabolism/index.html 200
+/en/treatments/heat-metabolism/  /en/heat-metabolism/index.html 200
 
-# Legacy and alias redirects to canonical URLs (SEO 301)
-/treatments/pain              /treatments/pain-chuna                301
-/treatments/pain/             /treatments/pain-chuna                301
-/treatments/chuna             /treatments/pain-chuna                301
-/treatments/chuna/            /treatments/pain-chuna                301
-/treatments/stress-neurosis   /treatments/heat-metabolism           301
-/treatments/stress-neurosis/  /treatments/heat-metabolism           301
-/treatments/weight-metabolism /treatments/diet                      301
-/treatments/weight-metabolism/ /treatments/diet                     301
-/pain                         /treatments/pain-chuna                301
-/pain/                        /treatments/pain-chuna                301
-/qeeg                         /treatments/autonomic-qeeg            301
-/qeeg/                        /treatments/autonomic-qeeg            301
-/diet                         /treatments/diet                      301
-/diet/                        /treatments/diet                      301
+# Aliases and typo protection redirects (301)
+/treatments/pain              /treatments/pain-chuna  301
+/treatments/pain/             /treatments/pain-chuna  301
+/treatments/chuna             /treatments/pain-chuna  301
+/treatments/chuna/            /treatments/pain-chuna  301
+/treatments/stress-neurosis   /treatments/heat-metabolism 301
+/treatments/stress-neurosis/  /treatments/heat-metabolism 301
+/treatments/weight-metabolism /treatments/diet        301
+/treatments/weight-metabolism/ /treatments/diet       301
