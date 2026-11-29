@@ -344,9 +344,41 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
         <p className="eyebrow">RESERVATION</p>
         <h2>{text.bookingTitle}</h2>
         <p>{text.bookingBody}</p>
-        <a className="contact-phone" href={clinic.phoneHref}>
+        <div className="contact-actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', marginTop: '24px' }}>
+          <a
+            className="contact-booking-btn"
+            href={clinic.naverBookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              backgroundColor: '#03C75A',
+              color: '#ffffff',
+              padding: '14px 28px',
+              borderRadius: '9999px',
+              fontSize: '1rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+              boxShadow: '0 4px 14px rgba(3, 199, 90, 0.3)',
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="M9 16l2 2 4-4" />
+            </svg>
+            <span>{text.booking}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a className="contact-phone" href={clinic.phoneHref}>
           {clinic.phoneDisplay}
         </a>
+        </div>
         <a className="back-link" href={`${home}#treatments`}>← {text.back}</a>
       </section>
 

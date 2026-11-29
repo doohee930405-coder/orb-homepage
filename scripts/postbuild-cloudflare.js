@@ -97,20 +97,42 @@ if (fs.existsSync(columnsDir)) {
   }
 }
 
-// 5. Create dual routes for treatments
-const treatmentsDir = path.join(clientDir, 'treatments');
-if (fs.existsSync(treatmentsDir)) {
-  const treatmentFiles = fs.readdirSync(treatmentsDir);
-  for (const file of treatmentFiles) {
-    if (file.endsWith('.html') && file !== 'index.html') {
-      const slug = file.slice(0, -5);
-      const subDir = path.join(treatmentsDir, slug);
-      safeCopy(path.join(treatmentsDir, file), path.join(subDir, 'index.html'));
-      const rscFile = `${slug}.rsc`;
-      if (fs.existsSync(path.join(treatmentsDir, rscFile))) {
-        safeCopy(path.join(treatmentsDir, rscFile), path.join(subDir, 'index.rsc'));
+// 5. Create dual routes for treatments (both slug.html and slug/index.html)
+['treatments', 'en/treatments'].forEach((relDir) => {
+  const dir = path.join(clientDir, relDir);
+  if (fs.existsSync(dir)) {
+    const files = fs.readdirSync(dir);
+    for (const file of files) {
+      if (file.endsWith('.html') && file !== 'index.html') {
+        const slug = file.slice(0, -5);
+        const subDir = path.join(dir, slug);
+        safeCopy(path.join(dir, file), path.join(subDir, 'index.html'));
+        const rscFile = `${slug}.rsc`;
+        if (fs.existsSync(path.join(dir, rscFile))) {
+          safeCopy(path.join(dir, rscFile), path.join(subDir, 'index.rsc'));
+        }
       }
     }
+  }
+});
+
+// 5.1 Guarantee treatment directory indexes and root HTML files exist
+const treatmentFallbackMap = {
+  'pain-chuna': 'pain',
+  'autonomic-qeeg': 'qeeg',
+  'diet': 'diet',
+};
+for (const [tSlug, alias] of Object.entries(treatmentFallbackMap)) {
+  const targetDir = path.join(clientDir, 'treatments', tSlug);
+  const targetIndex = path.join(targetDir, 'index.html');
+  const targetFlat = path.join(clientDir, 'treatments', `${tSlug}.html`);
+  const aliasHtml = path.join(clientDir, `${alias}.html`);
+  const aliasIndex = path.join(clientDir, alias, 'index.html');
+  const sourceHtml = fs.existsSync(targetIndex) ? targetIndex : fs.existsSync(targetFlat) ? targetFlat : fs.existsSync(aliasIndex) ? aliasIndex : fs.existsSync(aliasHtml) ? aliasHtml : null;
+
+  if (sourceHtml) {
+    safeCopy(sourceHtml, targetIndex);
+    safeCopy(sourceHtml, targetFlat);
   }
 }
 
@@ -619,3 +641,5 @@ for (const file of requiredFiles) {
 }
 
 console.log('[postbuild-cloudflare] Successfully prepared dist and dist/client for Cloudflare Pages deployment!');
+process.exit(0);
+

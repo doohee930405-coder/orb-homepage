@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "vinext dev",
-    "build": "vinext build --prerender-concurrency 1 && node scripts/postbuild-cloudflare.js",
+    "prebuild": "node scripts/patch-vinext.js",
+    "build": "node scripts/patch-vinext.js && vinext build --prerender-concurrency 1 && node scripts/postbuild-cloudflare.js",
     "start": "vinext start",
     "preview": "vinext start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",

@@ -20,13 +20,13 @@ export const CLINICAL_INTERNAL_LINK_RULES: InternalLinkRule[] = [
   {
     key: 'chuna',
     pattern: /(?:뇌신경\s*추나요법|뇌신경\s*추나|상부경추\s*추나|추나요법|추나\s*치료)/i,
-    url: '/pain',
+    url: '/treatments/pain-chuna',
     title: '오브한의원 뇌신경·척추 관절 추나요법 클리닉 안내',
   },
   {
     key: 'qeeg',
     pattern: /(?:다채널\s*습식\s*)?(?:정량화\s*뇌파\s*검사|정량뇌파\s*검사|정량화\s*뇌파|qEEG\s*뇌파검사|qEEG\s*검사|qEEG)/i,
-    url: '/qeeg',
+    url: '/treatments/autonomic-qeeg',
     title: '오브한의원 습식 정량화 뇌파(qEEG) 정밀 진료 안내',
   },
   {
