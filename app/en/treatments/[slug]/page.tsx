@@ -5,7 +5,7 @@ import { SITE_URL, clinic, getTreatment, treatments } from '../../../lib/clinic'
 
 export function generateStaticParams() {
   return [
-    ...treatments.map(({ slug }) => ({ slug })),
+    ...treatments.filter(Boolean).map(({ slug }) => ({ slug })),
     { slug: 'stress-neurosis' },
     { slug: 'weight-metabolism' },
   ];

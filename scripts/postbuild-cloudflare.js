@@ -134,6 +134,20 @@ for (const [tSlug, alias] of Object.entries(treatmentFallbackMap)) {
   if (sourceHtml) {
     safeCopy(sourceHtml, targetIndex);
     safeCopy(sourceHtml, targetFlat);
+    safeCopy(sourceHtml, aliasIndex);
+    safeCopy(sourceHtml, aliasHtml);
+  }
+
+  const targetIndexRsc = path.join(targetDir, 'index.rsc');
+  const targetFlatRsc = path.join(clientDir, 'treatments', `${tSlug}.rsc`);
+  const aliasRsc = path.join(clientDir, `${alias}.rsc`);
+  const aliasIndexRsc = path.join(clientDir, alias, 'index.rsc');
+  const sourceRsc = fs.existsSync(targetIndexRsc) ? targetIndexRsc : fs.existsSync(targetFlatRsc) ? targetFlatRsc : fs.existsSync(aliasIndexRsc) ? aliasIndexRsc : fs.existsSync(aliasRsc) ? aliasRsc : null;
+  if (sourceRsc) {
+    safeCopy(sourceRsc, targetIndexRsc);
+    safeCopy(sourceRsc, targetFlatRsc);
+    safeCopy(sourceRsc, aliasIndexRsc);
+    safeCopy(sourceRsc, aliasRsc);
   }
 }
 

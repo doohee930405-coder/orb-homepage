@@ -354,7 +354,7 @@ export const treatments: Treatment[] = [
         },
       },
     },
-  },,
+  },
   {
     slug: 'diet',
     number: '04',
