@@ -102,34 +102,70 @@ export async function onRequestPost(context) {
       );
     }
 
+    // Exclude authenticated admin & internal testers via cookie
+    const cookieHeader = context.request.headers.get('cookie') || '';
+    if (
+      cookieHeader.includes('orb_admin_token') ||
+      cookieHeader.includes('orb_admin_authenticated=135700')
+    ) {
+      return new Response(
+        JSON.stringify({ success: true, recorded: false, isAdmin: true }),
+        { status: 200, headers: CORS_HEADERS }
+      );
+    }
+
+    // Exclude browser prefetch / prerender requests
+    const secPurpose = (context.request.headers.get('sec-purpose') || '').toLowerCase();
+    const purpose = (context.request.headers.get('purpose') || '').toLowerCase();
+    if (
+      secPurpose.includes('prefetch') ||
+      secPurpose.includes('prerender') ||
+      purpose.includes('prefetch')
+    ) {
+      return new Response(
+        JSON.stringify({ success: true, recorded: false, skipped: 'prefetch' }),
+        { status: 200, headers: CORS_HEADERS }
+      );
+    }
+
     const ip = context.request.headers.get('cf-connecting-ip') ||
       context.request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       '127.0.0.1';
     const userAgent = context.request.headers.get('user-agent') || '';
 
-    // Filter out automated bots, crawlers, and AI agents
+    // Filter out automated bots, crawlers, headless browsers, and AI scrapers
     const uaLower = userAgent.toLowerCase();
     const isBot =
-      uaLower.includes('bot') ||
-      uaLower.includes('crawler') ||
-      uaLower.includes('spider') ||
-      uaLower.includes('googlebot') ||
-      uaLower.includes('bingbot') ||
-      uaLower.includes('yeti') ||
-      uaLower.includes('daum') ||
-      uaLower.includes('slurp') ||
-      uaLower.includes('headlesschrome') ||
-      uaLower.includes('lighthouse') ||
-      uaLower.includes('bytespider') ||
-      uaLower.includes('gptbot') ||
-      uaLower.includes('claude') ||
-      uaLower.includes('perplexity') ||
-      uaLower.includes('semrush') ||
-      uaLower.includes('ahrefs');
+      userAgent.length < 15 ||
+      /bot|crawler|spider|googlebot|bingbot|yeti|daum|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|bytespider|gptbot|claude|anthropic|perplexity|semrush|ahrefs|mj12bot|dotbot|petalbot|ccbot|facebookexternalhit|twitterbot|kakaotalk-scrap|slackbot|discordbot|whatsapp|telegrambot|curl|wget|python|axios|node-fetch|puppeteer|playwright|selenium|phantom|scrapy|go-http-client|java\/|apache-httpclient|yandex|baiduspider|duckduckbot|applebot|amazonbot|meta-externalagent|oai-searchbot|chatgpt-user/i.test(
+        uaLower
+      );
 
     if (isBot) {
       return new Response(
         JSON.stringify({ success: true, recorded: false, isBot: true }),
+        { status: 200, headers: CORS_HEADERS }
+      );
+    }
+
+    // Human verification gate: require visible dwell time (>= 3s) and genuine user interaction
+    const humanProof = body.humanProof && typeof body.humanProof === 'object' ? body.humanProof : null;
+    const proofDwellMs = Number(humanProof?.dwellMs || 0);
+    const proofInteractions = Number(humanProof?.interactions || 0);
+    const proofViewportW = Number(humanProof?.viewportW || 0);
+    const proofViewportH = Number(humanProof?.viewportH || 0);
+    const isVerifiedHuman =
+      humanProof?.verified === true &&
+      Number.isFinite(proofDwellMs) &&
+      proofDwellMs >= 2800 &&
+      Number.isFinite(proofInteractions) &&
+      proofInteractions >= 1 &&
+      proofViewportW > 0 &&
+      proofViewportH > 0;
+
+    if (!isVerifiedHuman) {
+      return new Response(
+        JSON.stringify({ success: true, recorded: false, skipped: 'unverified_human' }),
         { status: 200, headers: CORS_HEADERS }
       );
     }
@@ -309,6 +345,8 @@ export async function onRequestPost(context) {
         time: createdAt,
         ipHash,
         vidToken,
+        dwellMs: Math.round(proofDwellMs),
+        trigger: typeof humanProof?.trigger === 'string' ? humanProof.trigger.slice(0, 24) : 'interaction',
       });
       if (store.recentViews.length > 50) {
         store.recentViews = store.recentViews.slice(0, 50);
