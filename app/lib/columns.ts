@@ -47,6 +47,8 @@ import { CLINIC_CATEGORIES, Column, ColumnFaq, ColumnInput } from './columnTypes
 
 declare global {
   var __ORB_RUNTIME_COLUMNS__: Map<string, Column> | undefined;
+  var __ORB_COLUMNS_LOADED__: boolean | undefined;
+  var __ORB_COLUMNS_SORTED_CACHE__: Column[] | undefined;
 }
 
 export function getMemoryStore(): Map<string, Column> {
@@ -54,6 +56,10 @@ export function getMemoryStore(): Map<string, Column> {
     globalThis.__ORB_RUNTIME_COLUMNS__ = new Map<string, Column>();
   }
   return globalThis.__ORB_RUNTIME_COLUMNS__;
+}
+
+function invalidateColumnsCache(): void {
+  globalThis.__ORB_COLUMNS_SORTED_CACHE__ = undefined;
 }
 
 export function normalizeCategory(rawCat: string = ''): string {
@@ -862,106 +868,109 @@ export function getColumnsDir(): string {
 }
 
 export function getAllColumns(): Column[] {
-  const store = getMemoryStore();
-
-  // 1. Vite eager glob for runtime bundling (Cloudflare worker & SSR)
-  try {
-    const globModules = import.meta.glob<{ default?: Column; [k: string]: any }>(
-      '/content/columns/*.json',
-      { eager: true }
-    );
-    for (const [, mod] of Object.entries(globModules)) {
-      const parsed = (mod.default || mod) as Column;
-      if (parsed && parsed.slug && parsed.title) {
-        store.set(parsed.slug, normalizeColumn(parsed));
-      }
-    }
-  } catch (globErr) {
-    console.warn('Vite glob in getAllColumns:', globErr);
+  if (globalThis.__ORB_COLUMNS_LOADED__ && globalThis.__ORB_COLUMNS_SORTED_CACHE__) {
+    return globalThis.__ORB_COLUMNS_SORTED_CACHE__;
   }
 
-  // 2. Load from disk directories and auto-sanitize any JavaScript artifacts
-  for (const dir of CANDIDATE_COLUMN_DIRS) {
+  const store = getMemoryStore();
+
+  if (!globalThis.__ORB_COLUMNS_LOADED__) {
+    const rawEntries = new Map<string, any>();
+
+    // 1. Vite eager glob for runtime bundling (Cloudflare worker & SSR)
     try {
-      if (fs.existsSync(dir)) {
+      const globModules = import.meta.glob<{ default?: Column; [k: string]: any }>(
+        '/content/columns/*.json',
+        { eager: true }
+      );
+      for (const [, mod] of Object.entries(globModules)) {
+        const parsed = (mod.default || mod) as Column;
+        if (parsed && parsed.slug && parsed.title) {
+          rawEntries.set(parsed.slug, parsed);
+        }
+      }
+    } catch (globErr) {
+      console.warn('Vite glob in getAllColumns:', globErr);
+    }
+
+    // 2. Load from first available disk directory (fills any files not in glob & checks .md frontmatter thumbnails)
+    const mdThumbnails = new Map<string, string>();
+    const checkedDirs = new Set<string>();
+    for (const dir of CANDIDATE_COLUMN_DIRS) {
+      const resolvedDir = path.resolve(dir);
+      if (checkedDirs.has(resolvedDir)) continue;
+      checkedDirs.add(resolvedDir);
+
+      try {
+        if (!fs.existsSync(dir)) continue;
         const files = fs.readdirSync(dir);
+        let foundAnyJson = false;
+
         for (const file of files) {
           const fullPath = path.join(dir, file);
           if (file.endsWith('.json')) {
+            foundAnyJson = true;
+            const slugGuess = file.slice(0, -5);
+            if (rawEntries.has(slugGuess)) continue;
             try {
               const fileContent = fs.readFileSync(fullPath, 'utf8');
               const parsed = JSON.parse(fileContent) as Column;
-              let fileDirty = false;
-              if (parsed.content) {
-                const cleanedContent = cleanAndRepairMarkdown(parsed.content);
-                if (cleanedContent !== parsed.content) {
-                  parsed.content = cleanedContent;
-                  fileDirty = true;
-                }
-              }
-              if (parsed.summary) {
-                const cleanedSummary = cleanAndRepairMarkdown(parsed.summary);
-                if (cleanedSummary !== parsed.summary) {
-                  parsed.summary = cleanedSummary;
-                  fileDirty = true;
-                }
-              }
-              const firstLocal = extractFirstLocalImage(parsed.content || '');
-              const curThumb = (parsed.thumbnail || '').trim();
-              if (curThumb.startsWith('/images/clinic/')) {
-                parsed.thumbnail = firstLocal || '';
-                fileDirty = true;
-              }
-              if (fileDirty) {
-                try {
-                  fs.writeFileSync(fullPath, JSON.stringify(parsed, null, 2), 'utf8');
-                } catch {}
-              }
               if (parsed && parsed.slug && parsed.title) {
-                store.set(parsed.slug, normalizeColumn(parsed));
+                rawEntries.set(parsed.slug, parsed);
               }
             } catch {
               // skip malformed file
             }
           } else if (file.endsWith('.md')) {
             try {
+              const slug = file.slice(0, -3);
+              if (mdThumbnails.has(slug)) continue;
               const mdContent = fs.readFileSync(fullPath, 'utf8');
-              let cleanedMd = mdContent;
               if (mdContent.startsWith('---')) {
                 const secondDash = mdContent.indexOf('---', 3);
                 if (secondDash !== -1) {
                   const fm = mdContent.slice(3, secondDash);
-                  const body = mdContent.slice(secondDash + 3);
-                  const cleanedBody = cleanAndRepairMarkdown(body);
-                  cleanedMd = `---${fm}---\n\n${cleanedBody.trim()}\n`;
-                } else {
-                  cleanedMd = cleanAndRepairMarkdown(mdContent);
-                }
-              } else {
-                cleanedMd = cleanAndRepairMarkdown(mdContent);
-              }
-              if (cleanedMd !== mdContent) {
-                fs.writeFileSync(fullPath, cleanedMd, 'utf8');
-              }
-              const slug = file.replace(/\.md$/, '');
-              const thumbMatch = mdContent.match(/^thumbnail:\s*["']([^"']+)["']/m);
-              if (thumbMatch && store.has(slug)) {
-                const col = store.get(slug)!;
-                if (thumbMatch[1] && thumbMatch[1].trim() !== col.thumbnail) {
-                  col.thumbnail = thumbMatch[1].trim();
+                  const thumbMatch = fm.match(/^thumbnail:\s*["']([^"']+)["']/m);
+                  if (thumbMatch && thumbMatch[1] && thumbMatch[1].trim()) {
+                    mdThumbnails.set(slug, thumbMatch[1].trim());
+                  }
                 }
               }
-            } catch {}
+            } catch {
+              // skip unreadable md file
+            }
           }
         }
+
+        if (foundAnyJson) break;
+      } catch {
+        // directory inaccessible
       }
-    } catch {
-      // directory inaccessible
     }
+
+    // Pass 1: Pre-seed slugs in memory store so internal Naver blog links resolve accurately
+    for (const [slug, parsed] of rawEntries.entries()) {
+      if (!store.has(slug)) {
+        store.set(slug, parsed as Column);
+      }
+    }
+
+    // Pass 2: Normalize each column ONCE (avoids O(N^2) regex & disk I/O during static prerender)
+    for (const [slug, parsed] of rawEntries.entries()) {
+      const normalized = normalizeColumn(parsed);
+      const mdThumb = mdThumbnails.get(slug);
+      if (mdThumb && !mdThumb.startsWith('/images/clinic/') && mdThumb !== normalized.thumbnail) {
+        normalized.thumbnail = mdThumb;
+      }
+      store.set(slug, normalized);
+    }
+
+    globalThis.__ORB_COLUMNS_LOADED__ = true;
   }
 
   const columns = Array.from(store.values());
   columns.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  globalThis.__ORB_COLUMNS_SORTED_CACHE__ = columns;
   return columns;
 }
 
@@ -1171,6 +1180,7 @@ export function saveColumn(input: ColumnInput): Column {
   // 1. ALWAYS update memory store so newly saved columns are instantly available
   const store = getMemoryStore();
   store.set(slug, column);
+  invalidateColumnsCache();
 
   // 2. Attempt disk persistence across all candidate directories for BOTH .json and .md
   const mdContent = formatColumnToMarkdown(column);
@@ -1205,6 +1215,7 @@ export function deleteColumn(slug: string): boolean {
   if (!slug) return false;
   const store = getMemoryStore();
   store.delete(slug);
+  invalidateColumnsCache();
 
   let deleted = false;
   for (const candidateDir of CANDIDATE_COLUMN_DIRS) {
@@ -1326,7 +1337,7 @@ export function sanitizeAllExistingColumnsOnDisk(): { cleanedCount: number; scan
               modified = true;
             }
 
-            if (modified || true) {
+            if (modified) {
               saveColumn(parsed);
               cleanedCount++;
             }
@@ -1493,13 +1504,3 @@ export async function resyncAllColumnThumbnails(): Promise<{ updatedCount: numbe
   return { updatedCount, totalChecked: allCols.length };
 }
 
-// Auto-run sanitation on initial module import to clean existing corrupted disk files
-try {
-  sanitizeAllExistingColumnsOnDisk();
-  // Fire-and-forget background thumbnail sync
-  resyncAllColumnThumbnails().catch((err) => {
-    console.warn('Initial thumbnail resync background warning:', err);
-  });
-} catch (e) {
-  console.warn('Initial column disk sanitation warning:', e);
-}

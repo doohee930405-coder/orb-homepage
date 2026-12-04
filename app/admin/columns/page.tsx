@@ -1946,7 +1946,17 @@ const handleDelete = async (slug: string, title: string) => {
                           <span className="admin-col-slug">/columns/{col.slug}</span>
                         </td>
                         <td>
-                          <span className="column-badge">{col.category}</span>
+                          <span
+                            className="column-badge"
+                            style={{
+                              position: 'static',
+                              display: 'inline-block',
+                              borderRadius: '6px',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {col.category}
+                          </span>
                         </td>
                         <td>
                           <span className="faq-count-pill">
