@@ -17,6 +17,7 @@ import {
   splitHeadingAndBody,
   removeTopDuplicateImage,
 } from './columns';
+import { postProcessImportedColumn } from './columnPostProcess';
 
 export interface NaverDiscoveredPost {
   logNo: string;
@@ -2036,6 +2037,7 @@ export async function importSingleNaverPost(input: {
     if (!tags.includes('자가진단')) tags.push('자가진단');
   }
 
+  const processed = postProcessImportedColumn(content, finalCategory, faqs);
   const finalThumbnail = thumbnail || '';
 
   // Construct ColumnInput
@@ -2044,13 +2046,13 @@ export async function importSingleNaverPost(input: {
     slug,
     title,
     summary,
-    content,
+    content: processed.content,
     category: finalCategory,
     author: '전두희 원장',
     date,
     tags: tags.length > 0 ? tags : [finalCategory, '마곡한의원', '오브한의원', '건강칼럼'],
     thumbnail: finalThumbnail,
-    faqs,
+    faqs: processed.faqs,
   };
 
   // Save to content/columns/<slug>.json AND <slug>.md

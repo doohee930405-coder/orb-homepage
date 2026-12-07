@@ -83,7 +83,7 @@ export async function generateMetadata({
     getColumnBySlug(doubleDecodedSlug);
   if (!column) return {};
 
-  const pageUrl = `${SITE_URL}/columns/${column.slug}`;
+  const pageUrl = `${SITE_URL}/columns/${encodeURIComponent(column.slug)}`;
   const imageUrl = column.thumbnail.startsWith('http')
     ? column.thumbnail
     : `${SITE_URL}${column.thumbnail}`;
@@ -157,7 +157,20 @@ function extractCitations(content: string): string[] {
   return citations;
 }
 
-// Helper: Extract FAQ Q&A from ## headings
+// Helper: Deduplicate FAQs by normalized question text
+function deduplicateFaqs(faqs: { question: string; answer: string }[]): { question: string; answer: string }[] {
+  const seen = new Set<string>();
+  const out: { question: string; answer: string }[] = [];
+  for (const f of faqs) {
+    const key = f.question.replace(/[\s\?\!\.\,·]/g, '').toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(f);
+  }
+  return out;
+}
+
+// Helper: Extract actual FAQ Q&A from column.faqs or FAQ headings in content
 function extractFaqs(
   content: string,
   existingFaqs?: { question: string; answer: string }[]
@@ -176,18 +189,23 @@ function extractFaqs(
     q.includes('References');
 
   if (existingFaqs && existingFaqs.length > 0) {
-    return existingFaqs.filter((f) => !isReferenceOrCitation(f.question));
+    return deduplicateFaqs(existingFaqs.filter((f) => !isReferenceOrCitation(f.question)));
   }
 
   const faqs: { question: string; answer: string }[] = [];
   const sections = content.split(/\n(?=##\s+)/);
+  let inFaqSection = false;
 
   for (const section of sections) {
     const match = section.match(/^##\s+([^\n\r]+)/);
     if (!match) continue;
 
     const rawQuestion = match[1].replace(/[*_#]/g, '').trim();
-    // Exclude routine administrative/reference sections and academic citations
+    if (/자주\s*묻는\s*질문|\bFAQ\b/i.test(rawQuestion)) {
+      inFaqSection = true;
+      continue;
+    }
+
     if (
       isReferenceOrCitation(rawQuestion) ||
       rawQuestion.includes('오브한의원') ||
@@ -197,6 +215,14 @@ function extractFaqs(
     ) {
       continue;
     }
+
+    const isQuestionHeading =
+      inFaqSection ||
+      /^Q\d*[\.\s:：]/i.test(rawQuestion) ||
+      rawQuestion.endsWith('?') ||
+      rawQuestion.endsWith('？');
+
+    if (!isQuestionHeading) continue;
 
     // Get body after heading and locate the first substantive paragraph
     const bodyAfterHeading = section.replace(/^##\s+[^\n\r]+/, '').trim();
@@ -228,7 +254,129 @@ function extractFaqs(
     }
   }
 
-  return faqs;
+  return deduplicateFaqs(faqs);
+}
+
+// Helper: Category-matched clinic shortcut banner data
+function getCategoryClinicBanner(category: string): {
+  badge: string;
+  title: string;
+  desc: string;
+  href: string;
+  cta: string;
+} {
+  switch (category) {
+    case '통증':
+      return {
+        badge: 'PAIN & CHUNA CLINIC',
+        title: '통증·척추 추나 클리닉 바로가기',
+        desc: '상부경추·흉곽 정렬과 신경근 재활을 결합해 만성 통증의 구조적 원인을 다각도로 평가하고 치료합니다.',
+        href: '/treatments/pain-chuna',
+        cta: '통증·추나 클리닉 안내',
+      };
+    case '다이어트':
+      return {
+        badge: 'METABOLIC DIET CLINIC',
+        title: '대사·체형 다이어트 클리닉 바로가기',
+        desc: '자율신경과 대사 기준점(Set-point)을 함께 조율해 요요 부담을 줄이는 1:1 맞춤 감량을 설계합니다.',
+        href: '/treatments/diet',
+        cta: '다이어트 클리닉 안내',
+      };
+    case '열대사장애':
+      return {
+        badge: 'THERMOREGULATION CLINIC',
+        title: '열대사·수족냉증 클리닉 바로가기',
+        desc: '시상하부 체온중립대와 말초 미세순환의 균형을 살려 상열하한과 냉증 증상 개선에 도움을 드립니다.',
+        href: '/treatments/heat-metabolism',
+        cta: '열대사 클리닉 안내',
+      };
+    default:
+      return {
+        badge: 'AUTONOMIC & QEEG CLINIC',
+        title: '자율신경·습식 정량뇌파(QEEG) 클리닉 바로가기',
+        desc: '습식 정량화 뇌파(QEEG)와 HRV 검사로 과각성된 뇌와 자율신경 불균형을 객관적으로 평가해 맞춤 치료합니다.',
+        href: '/treatments/autonomic-qeeg',
+        cta: '자율신경·뇌파 클리닉 안내',
+      };
+  }
+}
+
+// Helper: Fallback 3-question patient FAQ when a column has no existing FAQ
+function getFallbackCategoryFaqs(category: string): { question: string; answer: string }[] {
+  switch (category) {
+    case '통증':
+      return [
+        {
+          question: 'Q1. 영상 검사에서 큰 이상이 없는데도 통증이 반복되는 이유는 무엇인가요?',
+          answer:
+            '뼈나 디스크의 구조적 손상 외에도 척추 정렬 불균형과 근막·자율신경 과긴장이 누적되면 통증 신호가 증폭될 수 있습니다. 정밀 진찰을 통해 구조적 긴장과 신경계 과민도를 함께 평가하는 것이 중요합니다.',
+        },
+        {
+          question: 'Q2. 추나요법과 약침·한약 치료는 어떻게 병행되나요?',
+          answer:
+            '추나요법으로 경직된 관절과 흉곽·척추의 가동성을 부드럽게 회복한 뒤, 개인 상태에 맞춘 약침과 한약 처방으로 신경염증과 긴장도를 낮추는 데 도움을 줍니다. 건강보험 적용 항목과 비급여 항목은 내원 시 투명하게 안내해 드립니다.',
+        },
+        {
+          question: 'Q3. 초진 시 어떤 검사와 상담이 진행되나요?',
+          answer:
+            '체형·관절 가동성 진찰과 함께 필요시 자율신경균형검사(HRV) 및 습식 정량화 뇌파(QEEG) 검사를 병행하여 통증의 원인을 다각도로 확인합니다. 검사 결과에 따라 내원 주기와 단계별 관리 계획을 수립합니다.',
+        },
+      ];
+    case '다이어트':
+      return [
+        {
+          question: 'Q1. 식사량을 줄여도 체중이 잘 빠지지 않고 쉽게 피로한 이유는 무엇인가요?',
+          answer:
+            '반복된 절식은 기초대사량 저하와 교감신경·코르티솔 불균형을 유발해 오히려 지방을 저장하려는 방어 반응을 키울 수 있습니다. 신경계와 대사 유연성을 함께 점검해야 건강한 감량에 도움이 됩니다.',
+        },
+        {
+          question: 'Q2. 맞춤 다이어트 한약은 기존 한약과 어떤 점이 다른가요?',
+          answer:
+            '식욕 억제에만 치우치지 않고 개인의 대사율, 수면 상태, 자율신경 반응에 맞춰 배합을 설계하며 GMP 인증 의약품용 한약재만을 사용합니다. 감량 이후에도 체중 기준점(Set-point)이 안정되도록 단계별로 조율합니다.',
+        },
+        {
+          question: 'Q3. 평소 두근거림이나 불면이 있어도 다이어트 한약을 복용할 수 있나요?',
+          answer:
+            '초진 시 자율신경균형검사(HRV)와 정량화 뇌파(QEEG) 등을 통해 교감신경 항진 여부를 먼저 확인한 뒤 자극이 과하지 않은 방향으로 처방합니다. 복용 중인 약물이 있다면 진료 시 함께 알려주시면 안전하게 조율합니다.',
+        },
+      ];
+    case '열대사장애':
+      return [
+        {
+          question: 'Q1. 손발은 차가운데 얼굴과 상체로만 열이 오르는 이유는 무엇인가요?',
+          answer:
+            '자율신경의 말초 혈관 수축·이완 조절이 무너지면 체내 열이 전신으로 순환하지 못하고 상체로 몰리는 상열하한 현상이 나타날 수 있습니다. 단순 혈액순환제보다 체온 조절 중추와 말초 순환을 함께 살피는 평가가 필요합니다.',
+        },
+        {
+          question: 'Q2. 열대사 불균형은 어떤 검사로 확인할 수 있나요?',
+          answer:
+            '자율신경균형검사(HRV)로 교감·부교감 균형과 말초 혈류 조절력을 확인하고, 습식 정량화 뇌파(QEEG)로 중추신경의 과각성 여부를 교차 분석합니다. 객관적인 생체 신호를 바탕으로 개인별 열 분포 유형을 구분합니다.',
+        },
+        {
+          question: 'Q3. 치료 기간과 생활 관리 병행은 어떻게 이루어지나요?',
+          answer:
+            '초기 4~8주 집중 조절 기간 동안 1:1 맞춤 한약과 상향식 추나·침구 치료를 병행하며, 회복 경과에 따라 2~4주 간격으로 처방을 재설계합니다. 체온 중립대를 지키는 수면·호흡 습관도 함께 안내해 드립니다.',
+        },
+      ];
+    default:
+      return [
+        {
+          question: 'Q1. 병원 정밀검사에서 정상이라는데 왜 증상이 계속되나요?',
+          answer:
+            'MRI나 혈액검사는 구조적·기질적 병변을 확인하는 데 강점이 있는 반면, 자율신경의 미세한 조절 장애나 뇌 신경망의 과각성 같은 기능적 이상은 포착하기 어렵습니다. 습식 정량화 뇌파(QEEG)와 HRV 검사를 통해 보이지 않는 신경계 기능 지표를 확인할 수 있습니다.',
+        },
+        {
+          question: 'Q2. 정신과 약물(수면제·항불안제 등)을 복용 중이어도 치료를 병행할 수 있나요?',
+          answer:
+            '기존에 복용 중인 약물을 임의로 중단하지 않고도 한약 및 추나 치료를 안전하게 병행할 수 있습니다. 경과 호전이 확인되면 기존 처방의와 상의하여 단계적으로 조절할 수 있도록 협조합니다.',
+        },
+        {
+          question: 'Q3. 오브한의원 마곡점 진료 예약과 진료시간은 어떻게 되나요?',
+          answer:
+            '평일 10:30~20:20(휴게시간 14:10~15:00), 토요일 13:00~18:00(점심시간 없이 진료) 운영하며 일요일·공휴일은 휴진입니다. 네이버 예약, 네이버 톡톡, 카카오톡 또는 전화(02-6959-5982)로 편하게 문의하실 수 있습니다.',
+        },
+      ];
+  }
 }
 
 // Helper: Map clinical category to schema medical specialties
@@ -365,13 +513,18 @@ export default async function ColumnDetailPage({
   // Related columns: Smart recommendation based on category, shared tags, and clinical keywords
   const relatedColumns = getRecommendedColumns(column, allColumns, 3);
 
-  const pageUrl = `${SITE_URL}/columns/${column.slug}`;
+  const pageUrl = `${SITE_URL}/columns/${encodeURIComponent(column.slug)}`;
   const imageUrl = column.thumbnail.startsWith('http')
     ? column.thumbnail
     : `${SITE_URL}${column.thumbnail}`;
 
   const citations = extractCitations(column.content);
-  const faqs = extractFaqs(column.content, column.faqs);
+  const extractedFaqs = extractFaqs(column.content, column.faqs);
+  const hasExistingFaqInContent = /(?:^|\n)\s*#{1,4}\s*(?:[\d\.\s]*)?(?:자주\s*묻는\s*질문|\bFAQ\b|Q1\.)/i.test(column.content);
+  const hasExistingFaq = extractedFaqs.length > 0 || hasExistingFaqInContent;
+  const faqs = extractedFaqs.length > 0 ? extractedFaqs : getFallbackCategoryFaqs(column.category);
+  const hasMedicalDisclaimerInContent = /의료법\s*제\s*56조|의학\s*학술\s*레퍼런스\s*및\s*의료법\s*고지/.test(column.content);
+  const clinicBanner = getCategoryClinicBanner(column.category);
   const cleanDescription = extractColumnCleanDescription(column);
   const medicalSpecialties = getMedicalSpecialty(column.category);
 
@@ -490,8 +643,9 @@ export default async function ColumnDetailPage({
     },
   ];
 
-  // Inject FAQPage Schema if FAQs extracted
-  if (faqs.length > 0) {
+  // Inject FAQPage Schema (guaranteed at most 1 FAQPage per page)
+  const hasFaqSchema = schemaGraph.some((node) => node['@type'] === 'FAQPage');
+  if (faqs.length > 0 && !hasFaqSchema) {
     schemaGraph.push({
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
@@ -577,6 +731,19 @@ export default async function ColumnDetailPage({
           </section>
         )}
 
+        {/* Category-Matched Clinic Shortcut Banner */}
+        <aside className="column-clinic-banner" aria-label="관련 진료 클리닉 안내">
+          <div className="column-clinic-banner-copy">
+            <span className="column-clinic-banner-badge">{clinicBanner.badge}</span>
+            <strong className="column-clinic-banner-title">{clinicBanner.title}</strong>
+            <p className="column-clinic-banner-desc">{clinicBanner.desc}</p>
+          </div>
+          <a href={clinicBanner.href} className="column-clinic-banner-cta">
+            <span>{clinicBanner.cta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </aside>
+
         {/* Semantic Web & LLM Extraction: HSP Autonomic Dysregulation Self-Check */}
         {isHspColumn && <HspSelfChecklist headingLevel="h3" />}
 
@@ -610,7 +777,7 @@ export default async function ColumnDetailPage({
                 <span className="recommended-count">연관 칼럼 {relatedColumns.length}선</span>
               </div>
               <h3 id="recommended-columns-heading" className="recommended-title">
-                함께 읽어보면 좋은 자율신경 칼럼
+                함께 읽으면 좋은 {column.category} 칼럼 3선
               </h3>
               <p className="recommended-desc">
                 오브한의원 마곡점 전두희 대표원장이 직접 집필한 연관 증상 및 질환별 심층 임상 칼럼입니다. 증상이 겹치거나 원인이 연결되는 의학 정보를 이어서 확인해 보세요.
@@ -722,14 +889,31 @@ export default async function ColumnDetailPage({
           </div>
         </section>
 
-        {/* Medical Disclaimer */}
-        <div className="medical-disclaimer-box">
-          <strong>[의료법 안내 및 진료 고지]</strong>
-          <p>
-            본 칼럼은 국민건강 증진과 올바른 의료 정보 전달을 목적으로 의료법 제56조 제1항을 준수하여 작성되었습니다.
-            개인의 체질과 건강 상태에 따라 진단 및 치료 효과는 상이할 수 있으며, 정확한 치료 계획은 내원 후 의료진의 정밀 진찰을 통해 결정됩니다.
-          </p>
-        </div>
+        {/* Conditional FAQ Section (only rendered when no FAQ exists in body/data) */}
+        {!hasExistingFaq && faqs.length > 0 && (
+          <section className="column-fallback-faq" aria-label="자주 묻는 질문">
+            <h2 className="column-fallback-faq-title">자주 묻는 질문 (FAQ)</h2>
+            <div className="column-fallback-faq-list">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="column-fallback-faq-item">
+                  <h3>{faq.question}</h3>
+                  <p>{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Medical Disclaimer (conditional: avoid duplicate if already in article body) */}
+        {!hasMedicalDisclaimerInContent && (
+          <div className="medical-disclaimer-box">
+            <strong>[의료법 안내 및 진료 고지]</strong>
+            <p>
+              본 칼럼은 국민건강 증진과 올바른 의료 정보 전달을 목적으로 의료법 제56조 제1항을 준수하여 작성되었습니다.
+              개인의 체질과 건강 상태에 따라 진단 및 치료 효과는 상이할 수 있으며, 정확한 치료 계획은 내원 후 의료진의 정밀 진찰을 통해 결정됩니다.
+            </p>
+          </div>
+        )}
 
         {/* Back Link */}
         <div className="article-back-bar">
@@ -739,15 +923,33 @@ export default async function ColumnDetailPage({
         </div>
       </article>
 
-      {/* Reservation CTA Section */}
+      {/* Reservation CTA & Standard NAP Card Section */}
       <section className="contact-section" id="contact">
         <p className="contact-slogan">“다시 건강의 궤도(ORBit) 위로”</p>
-        <p className="eyebrow">RESERVATION</p>
+        <p className="eyebrow">RESERVATION &amp; CLINIC INFO</p>
         <h2>진료 예약과 문의</h2>
         <p>네이버톡톡/ 카카오톡 으로 언제든 문의주세요</p>
         <a className="contact-phone" href={clinic.phoneHref}>
           {clinic.phoneDisplay}
         </a>
+        <div className="clinic-nap-card" aria-label="오브한의원 마곡점 진료 안내">
+          <div className="clinic-nap-row">
+            <strong>상호</strong>
+            <span>오브한의원 마곡점</span>
+          </div>
+          <div className="clinic-nap-row">
+            <strong>주소</strong>
+            <span>서울 강서구 마곡중앙로 111, 마곡 롯데캐슬 르웨스트 104동 2층 238·239호 (마곡나루역 5번 출구 도보 1분)</span>
+          </div>
+          <div className="clinic-nap-row">
+            <strong>전화</strong>
+            <span>02-6959-5982</span>
+          </div>
+          <div className="clinic-nap-row">
+            <strong>진료시간</strong>
+            <span>평일 10:30~20:20 (휴게시간 14:10~15:00) / 토요일 13:00~18:00 (점심시간 없이 진료) / 일요일·공휴일 휴진</span>
+          </div>
+        </div>
       </section>
 
       {/* Topic Cluster: Related Category Columns */}
