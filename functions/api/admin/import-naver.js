@@ -257,7 +257,7 @@ function convertHtmlParagraph(innerHtml) {
 
   if (
     textContent === '오브한의원' ||
-    textContent === '궁금할 땐 네이버 톡톡하세요!' ||
+    /^(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?$/i.test(textContent) ||
     textContent === 'MY플레이스' ||
     textContent === '이 블로그의 체크인' ||
     textContent === '이 장소의 다른 글'
@@ -671,8 +671,8 @@ function parseNaverPostHtml(html, logNo, blogId, fallbackTitle, forceCategory) {
         if (linkHref.includes('map.naver.com') || linkHref.includes('naver.me') || linkHref.includes('place.naver.com')) {
           return `\n\n[📍 **오브한의원 마곡점 네이버 지도(플레이스) 바로가기**](${linkHref})\n\n`;
         }
-        if (linkHref.includes('talk.naver.com')) {
-          return `\n\n[💬 **궁금할 땐 네이버 톡톡하세요!**](https://talk.naver.com/w6v6hxc)\n\n`;
+        if (linkHref.includes('talk.naver.com') || /톡톡\s*하세요/i.test(linkTitle)) {
+          return '';
         }
         if (linkHref.includes('pf.kakao.com')) {
           return `\n\n[💬 **오브한의원 카카오톡 채널 문의 바로가기**](${linkHref})\n\n`;

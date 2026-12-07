@@ -1741,17 +1741,15 @@ export async function convertNaverHtmlToMasterMarkdown(
     markdown += `\n\n---\n\n📌 [정식 웹 아카이브 안내] 본 칼럼은 오브한의원 공식 네이버 블로그에 연재된 임상 칼럼을 기반으로, 의학적 근거와 최신 검사 기준을 보완하여 영구 보존·게재한 공식 웹 아카이브 문서입니다. 무단 복제 및 전재를 금합니다.\n`;
   }
 
-  // Remove Naver TalkTalk widget artifacts, links, and sentences mentioning 톡톡
+  // Remove Naver TalkTalk widget artifacts, links, and standalone TalkTalk CTA sentences (never eat preceding paragraph text)
   markdown = markdown
     .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*talk\.naver\.com[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
     .replace(/\[[^\]]*\]\([^)]*talk\.naver\.com[^)]*\)/gi, '')
-    .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*톡톡[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
+    .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*(?:네이버\s*톡톡|톡톡\s*하세요)[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
     .replace(/https?:\/\/talk\.naver\.com[^\s)\]]+/gi, '')
-    .replace(/^[ \t]*#*[ \t]*(?:💬\s*)?(?:\*{0,2})?[^\n\r]*네이버\s*톡톡[^\n\r]*(?:\*{0,2})?[ \t]*$/gmi, '')
-    .replace(/^[ \t]*(?:💬\s*)?(?:\*{0,2})?(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?(?:\*{0,2})?[ \t]*$/gmi, '')
-    .replace(/^[ \t]*[^\n\r]*톡톡[^\n\r]*(?:문의|부탁|연락)[^\n\r]*$/gmi, '')
-    .replace(/[^\n.!?]*네이버\s*톡톡[^\n.!?]*[.!?]?/gi, '')
-    .replace(/[^\n.!?]*톡톡(?:으로|\s*혹은)[^\n.!?]*[.!?]?/gi, '')
+    .replace(/^[ \t]*#*[ \t]*(?:💬\s*)?(?:\*{0,2})?(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?(?:\*{0,2})?[ \t]*$/gmi, '')
+    .replace(/^[ \t]*#*[ \t]*문의(?:사항)?은\s*네이버\s*톡톡[^\n\r.!?]*[.!?]?[ \t]*$/gmi, '')
+    .replace(/[^\n\r.!?]*네이버\s*톡톡[^\n\r.!?]*(?:문의|부탁|연락|남겨주세요)[^\n\r.!?]*[.!?]?/gi, '')
     .replace(/(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?/gi, '');
 
   markdown = truncateJsGarbage(markdown);

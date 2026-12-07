@@ -398,17 +398,15 @@ export function cleanAndRepairMarkdown(text: string): string {
   cleaned = cleaned.replace(/^[ \t]*\*{2,}[ \t]*$/gm, '');
   cleaned = cleaned.replace(/\n([ \t]*\*{2,}[ \t]*\n)+/g, '\n\n');
 
-  // 1-AA1. Strip "네이버 톡톡하세요" widget text, links, and sentences
+  // 1-AA1. Strip "네이버 톡톡하세요" widget text, links, and standalone TalkTalk CTA sentences (never eat preceding paragraph text)
   cleaned = cleaned
     .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*talk\.naver\.com[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
     .replace(/\[[^\]]*\]\([^)]*talk\.naver\.com[^)]*\)/gi, '')
-    .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*톡톡[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
+    .replace(/\[\s*(?:💬\s*)?(?:\*{0,2})?[^\]]*(?:네이버\s*톡톡|톡톡\s*하세요)[^\]]*(?:\*{0,2})?\s*\]\([^)]*\)/gi, '')
     .replace(/https?:\/\/talk\.naver\.com[^\s)\]]+/gi, '')
-    .replace(/^[ \t]*#*[ \t]*(?:💬\s*)?(?:\*{0,2})?[^\n\r]*네이버\s*톡톡[^\n\r]*(?:\*{0,2})?[ \t]*$/gmi, '')
-    .replace(/^[ \t]*(?:💬\s*)?(?:\*{0,2})?(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?(?:\*{0,2})?[ \t]*$/gmi, '')
-    .replace(/^[ \t]*[^\n\r]*톡톡[^\n\r]*(?:문의|부탁|연락)[^\n\r]*$/gmi, '')
-    .replace(/[^\n.!?]*네이버\s*톡톡[^\n.!?]*[.!?]?/gi, '')
-    .replace(/[^\n.!?]*톡톡(?:으로|\s*혹은)[^\n.!?]*[.!?]?/gi, '')
+    .replace(/^[ \t]*#*[ \t]*(?:💬\s*)?(?:\*{0,2})?(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?(?:\*{0,2})?[ \t]*$/gmi, '')
+    .replace(/^[ \t]*#*[ \t]*문의(?:사항)?은\s*네이버\s*톡톡[^\n\r.!?]*[.!?]?[ \t]*$/gmi, '')
+    .replace(/[^\n\r.!?]*네이버\s*톡톡[^\n\r.!?]*(?:문의|부탁|연락|남겨주세요)[^\n\r.!?]*[.!?]?/gi, '')
     .replace(/(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?/gi, '');
 
   // 1-AC. Strip duplicate top image if the exact same image appears later in the body
