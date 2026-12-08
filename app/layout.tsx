@@ -84,65 +84,49 @@ const exactOfficialOrgAndPhysicianJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["MedicalClinic", "MedicalOrganization"],
-      "@id": "https://www.orbmed.co.kr/#organization",
+      "@type": "MedicalClinic",
+      "@id": "https://www.orbmed.co.kr/#clinic",
       "name": "오브한의원 마곡점",
-      "alternateName": ["오브한의원", "ORB Korean Medicine Clinic"],
-      "description": "마곡나루역 5번 출구, 전국 각지에서 찾는 습식 정량화 뇌파(QEEG) 기반 자율신경실조증·신경정신 중점 오브한의원 마곡점. 습식 정량화 뇌파(Wet QEEG) 및 심박변이도(HRV) 정밀 진단과 개인별 맞춤 한의학 치료.",
+      "legalName": "오브한의원",
+      "alternateName": [
+        "오브한의원",
+        "오브한의원 마곡점",
+        "ORB Korean Medicine Clinic"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "건강보험심사평가원 요양기관기호",
+        "value": "12971804"
+      },
       "url": "https://www.orbmed.co.kr",
       "telephone": "+82-2-6959-5982",
-      "priceRange": "₩₩",
-      "currenciesAccepted": "KRW",
-      "paymentAccepted": "Cash, Credit Card, Naver Pay",
-      "keywords": "마곡역 한의원, 마곡나루 한의원, 마곡나루역 한의원, 마곡동 한의원, 강서구 한의원, 자율신경실조증, QEEG 뇌파검사, 통증 클리닉",
-      "areaServed": [
-        "마곡동",
-        "마곡나루역",
-        "마곡역",
-        "마곡나루",
-        "마곡",
-        "강서구",
-        "서울특별시",
-        "전국",
-        "대한민국"
-      ],
-      "medicalSpecialty": [
-        "자율신경실조증",
-        "신경정신",
-        "뇌파검사",
-        "정량화뇌파검사(qEEG)",
-        "습식 뇌파검사(Wet QEEG)",
-        "뇌신경추나",
-        "Neurology",
-        "Psychiatry",
-        "TraditionalChineseMedicine"
-      ],
-      "knowsAbout": [
-        "https://en.wikipedia.org/wiki/Quantitative_electroencephalography",
-        "https://en.wikipedia.org/wiki/Dysautonomia",
-        "https://en.wikipedia.org/wiki/Brain_fog",
-        "자율신경실조증",
-        "습식 정량화뇌파",
-        "Wet QEEG",
-        "19-Channel Wet QEEG",
-        "신경정신",
-        "브레인포그",
-        "뇌신경추나"
-      ],
+      "description": "서울 강서구 마곡동 마곡나루역 인근 한의원. 습식 정량화뇌파(QEEG), 자율신경계 검사, 적외선체열진단을 기반으로 자율신경실조증, 감각처리과민, 만성통증, 추나요법, 신경대사 다이어트를 진료합니다.",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "마곡동 760, 마곡중앙로 111 롯데캐슬 르웨스트 104동 2층 238호·239호",
+        "streetAddress": "마곡중앙로 111, 마곡 롯데캐슬 르웨스트 104동 2층 238, 239호",
         "addressLocality": "강서구",
         "addressRegion": "서울특별시",
-        "postalCode": "07789",
+        "postalCode": "07788",
         "addressCountry": "KR"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 37.5667,
-        "longitude": 126.8273
+        "latitude": 37.5665,
+        "longitude": 126.8267
       },
-      "hasMap": "https://maps.google.com/?cid=12644243679883584852",
+      "medicalSpecialty": [
+        "Korean Medicine",
+        "Autonomic Nervous System Disorders",
+        "Musculoskeletal Pain",
+        "Obesity and Metabolic Medicine"
+      ],
+      "availableService": [
+        { "@type": "MedicalTest", "name": "습식 정량화뇌파검사 (QEEG-32FX)" },
+        { "@type": "MedicalTest", "name": "자율신경계 맥파검사" },
+        { "@type": "MedicalTest", "name": "적외선체열진단검사" },
+        { "@type": "MedicalTherapy", "name": "추나요법 및 도침치료" },
+        { "@type": "MedicalTherapy", "name": "자동차보험 한방진료" }
+      ],
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -152,73 +136,33 @@ const exactOfficialOrgAndPhysicianJsonLd = {
         },
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Saturday"],
+          "dayOfWeek": "Saturday",
           "opens": "13:00",
           "closes": "18:00"
         }
       ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "오브한의원 마곡점 습식 QEEG 정밀 검사 및 비급여 진료 항목",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "MedicalTest",
-              "name": "습식 정량화 뇌파(Wet QEEG) & 심박변이도(HRV) 자율신경 동시 검사"
-            },
-            "price": "50000-60000",
-            "priceCurrency": "KRW",
-            "description": "Wet QEEG 국제 10-20 표준 전극 시스템 기준 Normative DB Z-score 정밀 분석 (50,000 ~ 60,000 KRW)"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "MedicalTherapy",
-              "name": "1:1 체질 맞춤 뇌신경 치료한약 (1개월)"
-            },
-            "price": "450000",
-            "priceCurrency": "KRW",
-            "description": "GABA 억제성 신경망 교란 완화 및 자율신경 항상성 회복 1:1 맞춤 치료한약 (1개월 기준 450,000 KRW)"
-          }
-        ]
-      },
-      "availableService": [
-        {
-          "@type": "MedicalTherapy",
-          "name": "습식 정량화 뇌파(Wet QEEG) 및 뇌신경 맞춤 한약"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "자율신경 회복을 위한 뇌신경 상부경추 추나요법"
-        }
-      ],
       "sameAs": [
-        "https://m.place.naver.com/hospital/2005324011", 
-        "https://blog.naver.com/orbmed"
-      ]
+        "https://map.naver.com/p/entry/place/2005324011",
+        "https://blog.naver.com/orbmed",
+        "https://g.page/r/CTiAUeCrQkuREBM"
+      ],
+      "founder": {
+        "@id": "https://www.orbmed.co.kr/#director"
+      }
     },
     {
       "@type": "Physician",
-      "@id": "https://www.orbmed.co.kr/#physician",
+      "@id": "https://www.orbmed.co.kr/#director",
       "name": "전두희",
-      "jobTitle": "대표원장",
-      "medicalSpecialty": [
-        "자율신경실조증",
-        "신경정신",
-        "정량화뇌파검사(qEEG)",
-        "습식 뇌파검사(Wet QEEG)",
-        "뇌신경추나"
-      ],
-      "worksFor": {"@id": "https://www.orbmed.co.kr/#organization"},
+      "jobTitle": "대표원장 · 한의사",
+      "worksFor": {
+        "@id": "https://www.orbmed.co.kr/#clinic"
+      },
       "memberOf": [
-        {"@type": "Organization", "name": "대한한의사협회"},
-        {"@type": "Organization", "name": "척추신경추나의학회"},
-        {"@type": "Organization", "name": "대한뇌파한의학회"},
-        {"@type": "Organization", "name": "대한통합암학회"},
-        {"@type": "Organization", "name": "대한한방비만학회"},
-        {"@type": "Organization", "name": "대한한의학회"},
-        {"@type": "Organization", "name": "한의정보협동조합"}
+        { "@type": "Organization", "name": "대한한의사협회" },
+        { "@type": "Organization", "name": "척추신경추나의학회" },
+        { "@type": "Organization", "name": "대한뇌파한의학회" },
+        { "@type": "Organization", "name": "대한한방비만학회" }
       ]
     }
   ]
