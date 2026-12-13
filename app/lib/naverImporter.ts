@@ -1994,17 +1994,35 @@ export async function importSingleNaverPost(input: {
     }
   }
 
-  // Extract Date
-  let date = new Date().toISOString().slice(0, 10);
+  // Extract Date (KST-aware, supports relative dates like "21시간 전")
+  const getKstDateStr = (offsetMs = 0) => {
+    const kst = new Date(Date.now() + 9 * 3600 * 1000 - offsetMs);
+    return kst.toISOString().slice(0, 10);
+  };
+  let date = '';
   const dateMatch =
+    html.match(/<meta[^>]*property=["']article:published_time["'][^>]*content=["']([^"']+)["']/i) ||
     html.match(/<span[^>]*class="[^"]*se_publishDate[^"]*"[^>]*>([\s\S]*?)<\/span>/i) ||
     html.match(/<p[^>]*class="[^"]*blog_date[^"]*"[^>]*>([\s\S]*?)<\/p>/i);
   if (dateMatch) {
-    const rawDate = stripHtml(dateMatch[1]);
+    const rawDate = stripHtml(dateMatch[1]).trim();
     const parsedDate = rawDate.match(/(\d{4})[.\-/년]\s*(\d{1,2})[.\-/월]\s*(\d{1,2})/);
     if (parsedDate) {
       date = `${parsedDate[1]}-${parsedDate[2].padStart(2, '0')}-${parsedDate[3].padStart(2, '0')}`;
+    } else if (/방금\s*전|조금\s*전/.test(rawDate)) {
+      date = getKstDateStr(0);
+    } else if (/(\d+)\s*분\s*전/.test(rawDate)) {
+      const m = rawDate.match(/(\d+)\s*분\s*전/);
+      date = getKstDateStr(Number(m![1]) * 60 * 1000);
+    } else if (/(\d+)\s*시간\s*전/.test(rawDate)) {
+      const m = rawDate.match(/(\d+)\s*시간\s*전/);
+      date = getKstDateStr(Number(m![1]) * 3600 * 1000);
+    } else if (/어제/.test(rawDate)) {
+      date = getKstDateStr(24 * 3600 * 1000);
     }
+  }
+  if (!date) {
+    date = getKstDateStr();
   }
 
   // Generate safe slug or preserve duplicate's slug when overwriting

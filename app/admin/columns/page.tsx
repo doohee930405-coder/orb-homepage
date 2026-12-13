@@ -1021,6 +1021,7 @@ const handleDelete = async (slug: string, title: string) => {
           blogId: p.blogId,
           logNo: p.logNo,
           title: p.title,
+          date: p.date,
           categoryName: p.categoryName,
           forceCategory: p.matchedCategory,
           thumbnailUrl: p.thumbnailUrl,
@@ -1074,6 +1075,7 @@ const handleDelete = async (slug: string, title: string) => {
           chunk.forEach((p) => {
             failedErrors.push({
               title: p.title,
+          date: p.date,
               error: data.error || `서버 응답 오류 (${res.status})`,
             });
           });
@@ -1083,6 +1085,7 @@ const handleDelete = async (slug: string, title: string) => {
         chunk.forEach((p) => {
           failedErrors.push({
             title: p.title,
+          date: p.date,
             error: err.message || '네트워크 통신 오류',
           });
         });

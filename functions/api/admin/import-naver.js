@@ -454,7 +454,39 @@ function replaceBalancedDivComponent(htmlStr, startPattern, replacerFn) {
   return result;
 }
 
-function parseNaverPostHtml(html, logNo, blogId, fallbackTitle, forceCategory) {
+function getKstDateStr(offsetMs = 0) {
+  const kst = new Date(Date.now() + 9 * 3600 * 1000 - offsetMs);
+  return kst.toISOString().slice(0, 10);
+}
+
+function parseNaverDateStr(rawDate) {
+  if (!rawDate) return '';
+  const text = String(rawDate).trim();
+  const dMatch = text.match(/(\d{4})[.\-/년]\s*(\d{1,2})[.\-/월]\s*(\d{1,2})/);
+  if (dMatch) {
+    const year = Number(dMatch[1]);
+    if (year >= 2020 && year <= 2099) {
+      return `${dMatch[1]}-${dMatch[2].padStart(2, '0')}-${dMatch[3].padStart(2, '0')}`;
+    }
+  }
+  if (/방금\s*전|조금\s*전/.test(text)) {
+    return getKstDateStr(0);
+  }
+  const minMatch = text.match(/(\d+)\s*분\s*전/);
+  if (minMatch) {
+    return getKstDateStr(Number(minMatch[1]) * 60 * 1000);
+  }
+  const hourMatch = text.match(/(\d+)\s*시간\s*전/);
+  if (hourMatch) {
+    return getKstDateStr(Number(hourMatch[1]) * 3600 * 1000);
+  }
+  if (/어제/.test(text)) {
+    return getKstDateStr(24 * 3600 * 1000);
+  }
+  return '';
+}
+
+function parseNaverPostHtml(html, logNo, blogId, fallbackTitle, forceCategory, fallbackDate) {
   let cleanHtml = html
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
@@ -471,17 +503,25 @@ function parseNaverPostHtml(html, logNo, blogId, fallbackTitle, forceCategory) {
     title = decodeHtml(stripHtmlPreservingEntities(seTitleMatch[1]));
   }
 
-  // 2. Date
-  let date = new Date().toISOString().slice(0, 10);
-  const dateMatch =
-    cleanHtml.match(/<span\s+class="[^"]*(?:se_publishDate|publishDate|date)[^"]*"[^>]*>([\s\S]*?)<\/span>/i) ||
-    cleanHtml.match(/(\d{4}\.\s*\d{1,2}\.\s*\d{1,2})/);
-  if (dateMatch) {
-    const rawDate = stripHtmlPreservingEntities(dateMatch[1]);
-    const dMatch = rawDate.match(/(\d{4})[.\-/년]\s*(\d{1,2})[.\-/월]\s*(\d{1,2})/);
-    if (dMatch) {
-      date = `${dMatch[1]}-${dMatch[2].padStart(2, '0')}-${dMatch[3].padStart(2, '0')}`;
+  // 2. Date (KST-aware, supports relative dates like "21시간 전" and avoids stray template dates)
+  let date = '';
+  const dateCandidates = [
+    cleanHtml.match(/<meta\s+(?:property|name)=["']article:published_time["']\s+content=["']([^"']+)["']/i)?.[1],
+    cleanHtml.match(/<span[^>]*class=["'][^"']*(?:se_publishDate|publishDate|blog_date)[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1],
+    cleanHtml.match(/<p[^>]*class=["'][^"']*blog_date[^"']*["'][^>]*>([\s\S]*?)<\/p>/i)?.[1],
+    html.match(/"datePublished"\s*:\s*"([^"]+)"/i)?.[1],
+    fallbackDate,
+  ];
+  for (const cand of dateCandidates) {
+    if (!cand) continue;
+    const parsed = parseNaverDateStr(stripHtmlPreservingEntities(String(cand)));
+    if (parsed) {
+      date = parsed;
+      break;
     }
+  }
+  if (!date) {
+    date = getKstDateStr();
   }
 
   // 3. Category (Robust Naver extraction)
@@ -578,6 +618,11 @@ function parseNaverPostHtml(html, logNo, blogId, fallbackTitle, forceCategory) {
         summary = rawQuote;
         bodyHtml = bodyHtml.replace(quoteMatch[0], '');
       }
+    } else if (!isPatientQuote && rawQuote.length >= 40) {
+      // Top non-patient clinical summary callout without explicit label
+      summary = rawQuote
+        .replace(/^[>\s💡📌🔗]+/gu, '')
+        .trim();
     }
   }
 
@@ -916,13 +961,18 @@ function postProcessImportedColumnJs(markdown, category) {
     out = insertBeforeFooter(out, tableByCat[category] || defaultTable);
   }
 
-  // Parse existing FAQs from markdown
+  // Strip standalone Naver TalkTalk widget lines
+  out = out
+    .replace(/^[ \t]*#*[ \t]*(?:💬\s*)?(?:\*{0,2})?(?:궁금할\s*땐\s*)?네이버\s*톡톡\s*하세요!?(?:\*{0,2})?[ \t]*$/gmi, '')
+    .replace(/\n{3,}/g, '\n\n');
+
+  // Parse existing FAQs from markdown (supports ## Q..., ### Q..., and **Q...** blocks)
   const faqs = [];
   const seen = new Set();
-  const sections = out.split(/\n(?=##\s+)/);
+  const sections = out.split(/\n(?=#{2,3}\s+)/);
   let inFaq = false;
   for (const sec of sections) {
-    const m = sec.match(/^##\s+([^\n\r]+)/);
+    const m = sec.match(/^#{2,3}\s+([^\n\r]+)/);
     if (!m) continue;
     const rawQ = m[1].replace(/[*_#]/g, '').trim();
     if (/자주\s*묻는\s*질문|\bFAQ\b/i.test(rawQ)) {
@@ -931,7 +981,7 @@ function postProcessImportedColumnJs(markdown, category) {
     }
     if (/학술|참고\s*문헌|의료법|오브한의원|안내|References/i.test(rawQ)) continue;
     if (!inFaq && !/^Q\d*[\.\s:：]/i.test(rawQ)) continue;
-    const body = sec.replace(/^##\s+[^\n\r]+/, '').trim();
+    const body = sec.replace(/^#{2,3}\s+[^\n\r]+/, '').trim();
     const firstPara = body
       .split(/\n\s*\n/)
       .map((p) => p.trim())
@@ -945,8 +995,20 @@ function postProcessImportedColumnJs(markdown, category) {
     }
   }
 
-  const hasFaqHeading = /(?:^|\n)\s*#{1,4}\s*(?:[\d\.\s]*)?(?:자주\s*묻는\s*질문|\bFAQ\b|Q1\.)/i.test(out);
-  if (faqs.length === 0 && !hasFaqHeading) {
+  // Also parse bold **Q. ...** / **Q1. ...** paragraphs
+  const boldQRegex = /(?:^|\n)\s*\*\*(Q\d*[\.\s:：][^\n*]+)\*\*\s*\n+([^\n#>!*\-][^\n]+)/g;
+  let bqMatch;
+  while ((bqMatch = boldQRegex.exec(out)) !== null) {
+    const rawQ = bqMatch[1].replace(/[*_#]/g, '').trim();
+    const cleanA = bqMatch[2].replace(/[*_#]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+    const key = rawQ.replace(/[\s\?\!\.\,·]/g, '').toLowerCase();
+    if (cleanA.length >= 15 && !seen.has(key)) {
+      seen.add(key);
+      faqs.push({ question: rawQ, answer: cleanA.length > 300 ? `${cleanA.slice(0, 297)}...` : cleanA });
+    }
+  }
+
+  if (faqs.length === 0) {
     const fallbackByCat = {
       통증: [
         {
@@ -1207,7 +1269,7 @@ export async function onRequestPost(context) {
           }
 
           const html = await fetchRes.text();
-          const col = parseNaverPostHtml(html, logNo, blogId, item.title, item.forceCategory);
+          const col = parseNaverPostHtml(html, logNo, blogId, item.title, item.forceCategory, item.date);
 
           const jsonStr = JSON.stringify(col, null, 2);
           const mdStr = formatColumnToMarkdown(col);
