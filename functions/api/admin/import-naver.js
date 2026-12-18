@@ -873,7 +873,7 @@ function parseNaverPostHtml(html, logNo, blogId, fallbackTitle, forceCategory, f
 
 function postProcessImportedColumnJs(markdown, category) {
   const STANDARD_HOURS =
-    '평일 10:30~20:20 (휴게시간 14:10~15:00) / 토요일 13:00~18:00 (점심시간 없이 진료) / 일요일·공휴일 휴진';
+    '평일 10:30~20:20 (휴게시간 14:00~15:00) / 토요일 13:00~18:00 (점심시간 없이 진료) / 일요일·공휴일 휴진';
   const medRules = [
     [/근본\s*치료/g, '원인 중심 치료'],
     [/완벽히\s*막을\s*수\s*있습니다/g, '효과적으로 억제하는 데 도움이 됩니다'],
@@ -1076,7 +1076,7 @@ function postProcessImportedColumnJs(markdown, category) {
       {
         question: 'Q3. 오브한의원 마곡점 진료 예약과 진료시간은 어떻게 되나요?',
         answer:
-          '평일 10:30~20:20(휴게시간 14:10~15:00), 토요일 13:00~18:00(점심시간 없이 진료) 운영하며 일요일·공휴일은 휴진입니다. 네이버 예약, 네이버 톡톡, 카카오톡 또는 전화(02-6959-5982)로 편하게 문의하실 수 있습니다.',
+          '평일 10:30~20:20(휴게시간 14:00~15:00), 토요일 13:00~18:00(점심시간 없이 진료) 운영하며 일요일·공휴일은 휴진입니다. 네이버 예약, 네이버 톡톡, 카카오톡 또는 전화(02-6959-5982)로 편하게 문의하실 수 있습니다.',
       },
     ];
     const picked = fallbackByCat[category] || defaultFaqs;
