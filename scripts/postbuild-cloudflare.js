@@ -203,15 +203,40 @@ function collectCanonicalUrls(dir) {
 
     const url = new URL(canonical);
     if (url.origin !== 'https://www.orbmed.co.kr' || url.search || url.hash) continue;
-    const pathname = url.pathname;
+    let pathname = url.pathname;
     if (!(
       pathname === '/' || pathname === '/columns' || pathname === '/en' ||
-      pathname === '/location' || pathname === '/diet' || pathname === '/qeeg' || pathname === '/pain' ||
+      pathname === '/location' || pathname === '/diet' || pathname === '/qeeg' || pathname === '/pain' || pathname === '/heat-metabolism' ||
       pathname === '/privacy' || pathname === '/en/privacy' ||
       /^\/columns\/category\/[^/]+$/.test(pathname) ||
       /^\/columns\/[^/]+$/.test(pathname) ||
       /^\/(?:en\/)?treatments\/[^/]+$/.test(pathname)
     )) continue;
+
+    // Normalize routes that Cloudflare Pages 308-redirects so sitemap.xml contains only final 200 OK URLs
+    const redirectTargetMap = {
+      '/columns': '/columns/',
+      '/en': '/en/',
+      '/location': '/location/',
+      '/qeeg': '/qeeg/',
+      '/diet': '/diet/',
+      '/heat-metabolism': '/heat-metabolism/',
+      '/pain': '/pain/',
+      '/treatments/autonomic-qeeg': '/qeeg/',
+      '/treatments/diet': '/diet/',
+      '/treatments/heat-metabolism': '/heat-metabolism/',
+      '/treatments/pain-chuna': '/pain/',
+      '/en/treatments/autonomic-qeeg': '/qeeg/',
+      '/en/treatments/diet': '/diet/',
+      '/en/treatments/heat-metabolism': '/heat-metabolism/',
+      '/en/treatments/pain-chuna': '/pain/',
+    };
+    if (redirectTargetMap[pathname]) {
+      pathname = redirectTargetMap[pathname];
+    } else if (/^\/columns\/category\/[^/]+$/.test(pathname)) {
+      pathname = `${pathname}/`;
+    }
+
     canonicalUrls.add(`${targetOrigin}${pathname}`);
   }
 }
@@ -260,8 +285,8 @@ function getUrlMetadata(urlStr) {
     };
   }
 
-  // 1.5. Column category hub pages (/columns/category/[category])
-  if (/^\/columns\/category\/[^/]+$/.test(pathname)) {
+  // 1.5. Column category hub pages (/columns/category/[category]/)
+  if (/^\/columns\/category\/[^/]+\/?$/.test(pathname)) {
     return {
       loc: urlStr,
       lastmod: latestColumnDate,
@@ -280,8 +305,8 @@ function getUrlMetadata(urlStr) {
     };
   }
 
-  // 3. Columns archive listing (/columns)
-  if (pathname === '/columns') {
+  // 3. Columns archive listing (/columns/)
+  if (pathname === '/columns' || pathname === '/columns/') {
     return {
       loc: urlStr,
       lastmod: latestColumnDate,
@@ -290,8 +315,8 @@ function getUrlMetadata(urlStr) {
     };
   }
 
-  // 4. Location page (/location)
-  if (pathname === '/location') {
+  // 4. Location page (/location/)
+  if (pathname === '/location' || pathname === '/location/') {
     return {
       loc: urlStr,
       lastmod: latestColumnDate,
@@ -300,8 +325,8 @@ function getUrlMetadata(urlStr) {
     };
   }
 
-  // 5. English main page (/en)
-  if (pathname === '/en') {
+  // 5. English main page (/en/)
+  if (pathname === '/en' || pathname === '/en/') {
     return {
       loc: urlStr,
       lastmod: latestColumnDate,
@@ -310,10 +335,10 @@ function getUrlMetadata(urlStr) {
     };
   }
 
-  // 6. Treatment pages (/diet, /qeeg, /pain, /treatments/*)
+  // 6. Treatment pages (/diet/, /qeeg/, /pain/, /heat-metabolism/, /treatments/*)
   if (
-    pathname === '/diet' || pathname === '/qeeg' || pathname === '/pain' ||
-    /^\/(?:en\/)?treatments\/[^/]+$/.test(pathname)
+    /^\/(?:diet|qeeg|pain|heat-metabolism)\/?$/.test(pathname) ||
+    /^\/(?:en\/)?treatments\/[^/]+\/?$/.test(pathname)
   ) {
     return {
       loc: urlStr,

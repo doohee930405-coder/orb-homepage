@@ -18,19 +18,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${DOMAIN}/columns`,
+      url: `${DOMAIN}/columns/`,
       lastModified: now,
       changeFrequency: 'daily',
       priority: 0.95,
     },
     {
-      url: `${DOMAIN}/location`,
+      url: `${DOMAIN}/location/`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
-      url: `${DOMAIN}/en`,
+      url: `${DOMAIN}/en/`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
@@ -49,21 +49,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Only canonical treatment URLs belong in the sitemap.
-  const treatmentRoutes: MetadataRoute.Sitemap = treatments.flatMap(({ slug }) => [
-    {
-      url: `${DOMAIN}/treatments/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${DOMAIN}/en/treatments/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-  ]);
+  // Only final 200 OK treatment URLs belong in the sitemap.
+  const treatmentPathMap: Record<string, string> = {
+    'autonomic-qeeg': '/qeeg/',
+    diet: '/diet/',
+    'heat-metabolism': '/heat-metabolism/',
+    'pain-chuna': '/pain/',
+  };
+  const treatmentRoutes: MetadataRoute.Sitemap = treatments.map(({ slug }) => ({
+    url: `${DOMAIN}${treatmentPathMap[slug] || `/${slug}/`}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
 
   // Dynamic Column Detail Routes
   const columnRoutes: MetadataRoute.Sitemap = columns.map((col) => {
@@ -85,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   const categoryRoutes: MetadataRoute.Sitemap = getAllCategorySlugs().map((slug) => ({
-    url: `${DOMAIN}/columns/category/${slug}`,
+    url: `${DOMAIN}/columns/category/${slug}/`,
     lastModified: now,
     changeFrequency: 'weekly' as const,
     priority: 0.85,

@@ -41,8 +41,8 @@
 /en/treatments/autonomic-qeeg/   /qeeg/index.html        200
 /en/treatments/diet              /diet/index.html        200
 /en/treatments/diet/             /diet/index.html        200
-/en/treatments/heat-metabolism   /en/heat-metabolism/index.html 200
-/en/treatments/heat-metabolism/  /en/heat-metabolism/index.html 200
+/en/treatments/heat-metabolism   /heat-metabolism/index.html 200
+/en/treatments/heat-metabolism/  /heat-metabolism/index.html 200
 
 # Aliases and typo protection redirects (301)
 /treatments/pain              /treatments/pain-chuna  301
