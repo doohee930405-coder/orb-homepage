@@ -43,7 +43,7 @@ import fs from 'fs';
 import path from 'path';
 
 export * from './columnTypes';
-import { CLINIC_CATEGORIES, Column, ColumnFaq, ColumnInput } from './columnTypes';
+import { CLINIC_CATEGORIES, Column, ColumnFaq, ColumnInput, ColumnListItem } from './columnTypes';
 
 declare global {
   var __ORB_RUNTIME_COLUMNS__: Map<string, Column> | undefined;
@@ -1233,6 +1233,10 @@ export function deleteColumn(slug: string): boolean {
     }
   }
   return deleted || true;
+}
+
+export function getAllColumnSummaries(): ColumnListItem[] {
+  return getAllColumns().map(({ content: _content, faqs: _faqs, ...summary }) => summary);
 }
 
 export function getAllCategories(): { name: string; count: number }[] {

@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import TrackedLink from '../components/TrackedLink';
 import { clinic, SITE_URL } from '../lib/clinic';
-import { getAllCategories, getAllColumns } from '../lib/columns';
+import { getAllCategories, getAllColumnSummaries } from '../lib/columns';
 
 export const metadata: Metadata = {
   title: '칼럼',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export default function ColumnsPage() {
-  const columns = getAllColumns();
+  const columns = getAllColumnSummaries();
   const categories = getAllCategories();
 
   const jsonLd = {

@@ -95,6 +95,21 @@ if (fs.existsSync(columnsDir)) {
       }
     }
   }
+
+  const categoryDir = path.join(columnsDir, 'category');
+  if (fs.existsSync(categoryDir)) {
+    for (const file of fs.readdirSync(categoryDir)) {
+      if (file.endsWith('.html') && file !== 'index.html') {
+        const catSlug = file.slice(0, -5);
+        const subDir = path.join(categoryDir, catSlug);
+        safeCopy(path.join(categoryDir, file), path.join(subDir, 'index.html'));
+        const rscFile = `${catSlug}.rsc`;
+        if (fs.existsSync(path.join(categoryDir, rscFile))) {
+          safeCopy(path.join(categoryDir, rscFile), path.join(subDir, 'index.rsc'));
+        }
+      }
+    }
+  }
 }
 
 // 5. Create dual routes for treatments (both slug.html and slug/index.html)
@@ -193,6 +208,7 @@ function collectCanonicalUrls(dir) {
       pathname === '/' || pathname === '/columns' || pathname === '/en' ||
       pathname === '/location' || pathname === '/diet' || pathname === '/qeeg' || pathname === '/pain' ||
       pathname === '/privacy' || pathname === '/en/privacy' ||
+      /^\/columns\/category\/[^/]+$/.test(pathname) ||
       /^\/columns\/[^/]+$/.test(pathname) ||
       /^\/(?:en\/)?treatments\/[^/]+$/.test(pathname)
     )) continue;
@@ -241,6 +257,16 @@ function getUrlMetadata(urlStr) {
       lastmod,
       changefreq: isQeegGuide ? 'weekly' : 'monthly',
       priority: isQeegGuide ? '0.9' : '0.8',
+    };
+  }
+
+  // 1.5. Column category hub pages (/columns/category/[category])
+  if (/^\/columns\/category\/[^/]+$/.test(pathname)) {
+    return {
+      loc: urlStr,
+      lastmod: latestColumnDate,
+      changefreq: 'weekly',
+      priority: '0.85',
     };
   }
 
@@ -337,6 +363,73 @@ const sitemapXml = [
 fs.writeFileSync(path.join(clientDir, 'sitemap.xml'), sitemapXml);
 fs.writeFileSync(path.join(rootDir, 'public', 'sitemap.xml'), sitemapXml);
 console.log(`[postbuild-cloudflare] Wrote ${canonicalUrls.size} canonical URLs with lastmod/priority/changefreq to sitemap.xml and public/sitemap.xml`);
+
+// 7.5 Generate /llms.txt for AI crawlers and LLM browsing tools
+const CATEGORY_SLUG_MAP = {
+  '자율신경실조증': 'dysautonomia',
+  '브레인포그': 'brain-fog',
+  '초민감자(HSP)': 'hsp',
+  'ADHD': 'adhd',
+  '열대사장애': 'heat-metabolism',
+  '다이어트': 'diet',
+  '위장관': 'gut',
+  '갑상선': 'thyroid',
+  '통증': 'pain',
+  '정량화뇌파검사': 'qeeg',
+  '기타': 'etc',
+};
+if (fs.existsSync(contentColumnsDir)) {
+  const llmsCols = [];
+  for (const f of fs.readdirSync(contentColumnsDir)) {
+    if (!f.endsWith('.json')) continue;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(path.join(contentColumnsDir, f), 'utf8'));
+      if (parsed && parsed.slug && parsed.title) llmsCols.push(parsed);
+    } catch {}
+  }
+  llmsCols.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const byCategory = new Map();
+  for (const col of llmsCols) {
+    const cat = col.category || '자율신경실조증';
+    if (!byCategory.has(cat)) byCategory.set(cat, []);
+    byCategory.get(cat).push(col);
+  }
+
+  const llmsLines = [
+    '# 오브한의원 마곡점 (ORB Korean Medicine Clinic)',
+    '',
+    '> 서울 강서구 마곡나루역 5번 출구. 습식 정량화 뇌파(QEEG) 및 자율신경 검사 기반의 신경계·대사 기능 의학 한의원입니다.',
+    '',
+    '## 주요 페이지',
+    `- [홈](${targetOrigin}/)`,
+    `- [오시는 길 및 진료시간](${targetOrigin}/location)`,
+    `- [전체 칼럼 아카이브 (${llmsCols.length}편)](${targetOrigin}/columns)`,
+    '',
+    '## 카테고리별 칼럼 허브',
+    ...Object.entries(CATEGORY_SLUG_MAP).map(([name, slug]) => {
+      const count = (byCategory.get(name) || []).length;
+      return `- [${name} (${count}편)](${targetOrigin}/columns/category/${slug})`;
+    }),
+    '',
+    '## 전체 칼럼 목록 (카테고리별)',
+  ];
+
+  for (const [catName, slug] of Object.entries(CATEGORY_SLUG_MAP)) {
+    const items = byCategory.get(catName) || [];
+    if (items.length === 0) continue;
+    llmsLines.push('', `### ${catName} (${items.length}편) — ${targetOrigin}/columns/category/${slug}`);
+    for (const item of items) {
+      const summary = (item.summary || item.snippet || '').replace(/\s+/g, ' ').trim();
+      llmsLines.push(`- [${item.title}](${targetOrigin}/columns/${encodeURIComponent(item.slug)})${summary ? `: ${summary}` : ''}`);
+    }
+  }
+
+  const llmsContent = llmsLines.join('\n') + '\n';
+  fs.writeFileSync(path.join(clientDir, 'llms.txt'), llmsContent, 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'public', 'llms.txt'), llmsContent, 'utf8');
+  console.log(`[postbuild-cloudflare] Wrote llms.txt (${llmsCols.length} columns)`);
+}
 
 // Ensure functions/ does NOT intercept static assets (robots.txt, sitemap.xml)
 const functionsDir = path.join(rootDir, 'functions');
@@ -645,7 +738,7 @@ for (const entry of clientEntries) {
 console.log('[postbuild-cloudflare] Mirrored build output to out/ directory');
 
 // 10. Verify that critical static files exist in dist/client
-const requiredFiles = ['robots.txt', 'sitemap.xml', '_headers', '_routes.json', '_redirects'];
+const requiredFiles = ['robots.txt', 'sitemap.xml', 'llms.txt', '_headers', '_routes.json', '_redirects'];
 for (const file of requiredFiles) {
   const targetPath = path.join(clientDir, file);
   if (!fs.existsSync(targetPath)) {

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { treatments } from './lib/clinic';
+import { getAllCategorySlugs } from './lib/columnCategories';
 import { getAllColumns } from './lib/columns';
 
 const DOMAIN = 'https://www.orbmed.co.kr';
@@ -83,5 +84,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...treatmentRoutes, ...columnRoutes];
+  const categoryRoutes: MetadataRoute.Sitemap = getAllCategorySlugs().map((slug) => ({
+    url: `${DOMAIN}/columns/category/${slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...treatmentRoutes, ...columnRoutes];
 }

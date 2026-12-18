@@ -40,3 +40,5 @@ export interface Column {
 }
 
 export type ColumnInput = Omit<Column, 'id'> & { id?: string };
+
+export type ColumnListItem = Omit<Column, 'content' | 'faqs'>;
