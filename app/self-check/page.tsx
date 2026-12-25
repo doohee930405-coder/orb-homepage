@@ -66,7 +66,7 @@ export default function SelfCheckPage() {
 
           {/* 초진 프로세스 요약 카드 */}
           <div className="orb-firstvisit-guide">
-            <h2 className="orb-firstvisit-title">오브한의원 마곡점 초진 내원 프로세스 (약 40~60분)</h2>
+            <h2 className="orb-firstvisit-title">오브한의원 마곡점 초진 내원 프로세스 (약 60분, 치료 시간 제외)</h2>
             <div className="orb-firstvisit-steps">
               <div className="orb-firstvisit-step">
                 <span className="orb-step-num">01</span>

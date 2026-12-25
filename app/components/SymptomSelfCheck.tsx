@@ -361,7 +361,7 @@ export default function SymptomSelfCheck({
             <div className="orb-selfcheck-protocol-row">
               <strong>초진 소요시간 · 비용 안내</strong>
               <span>
-                접수 → 습식 QEEG · HRV 검사 → 원장님 1:1 판독 (총 40~60분 내외 · 검사비 5~6만 원 선 / 추나·침구 건강보험 적용)
+                접수 → 습식 QEEG · HRV 검사 → 원장님 1:1 판독 (약 60분, 치료 시간 제외 · 검사비(비급여) 5~6만 원 선 (추나·침구 (건강보험 적용) 치료비용 제외))
               </span>
             </div>
           </div>
