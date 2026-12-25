@@ -73,7 +73,7 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
             <a href={home}>{text.home}</a><span>/</span><a href={`${home}#treatments`}>{text.treatments}</a>
           </nav>
           <p className="eyebrow">TREATMENT {treatment.number}</p>
-          <h1>{treatment.slug === 'autonomic-qeeg' && locale === 'ko' ? '자율신경실조증 : HRV, QEEG 정량뇌파검사' : treatment.title[locale]}</h1>
+          <h1>{treatment.heading[locale]}</h1>
           <p>{treatment.summary[locale]}</p>
         </div>
         {treatment.slug === 'diet' ? (
@@ -282,24 +282,61 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
         <p>{text.note}</p>
       </aside>
 
-      {treatment.slug === 'autonomic-qeeg' && (
-        <section className="autonomic-hub-section" aria-label="자율신경 임상 칼럼 아카이브">
+      {locale === 'ko' && treatment.faqsKo.length > 0 && (
+        <section className="article-faq-section detail-faq-section" aria-label="자주 묻는 질문">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: treatment.faqsKo.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.question,
+                  acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+                })),
+              }),
+            }}
+          />
+          <div className="faq-section-header">
+            <span className="faq-section-badge">FAQ</span>
+            <h2>자주 묻는 질문</h2>
+          </div>
+          <div className="faq-accordion-list">
+            {treatment.faqsKo.map((faq) => (
+              <details className="faq-accordion-item" key={faq.question}>
+                <summary className="faq-accordion-summary">
+                  <span className="faq-q-mark" aria-hidden="true">Q</span>
+                  <span className="faq-question-text">{faq.question}</span>
+                  <span className="faq-arrow" aria-hidden="true">▾</span>
+                </summary>
+                <div className="faq-accordion-content">
+                  <p>{faq.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {locale === 'ko' && (
+        <section className="autonomic-hub-section" aria-label={`${treatment.columnCategory.nameKo} 임상 칼럼 아카이브`}>
           <div className="autonomic-hub-card">
             <div className="autonomic-hub-text">
-              <p className="eyebrow">CLINICAL COLUMNS · 25 ARTICLES</p>
+              <p className="eyebrow">CLINICAL COLUMNS</p>
               <h3 className="autonomic-hub-title">
-                원장님이 직접 집필한 자율신경 치료 임상 칼럼들을 확인해 보세요.
+                원장이 직접 집필한 {treatment.columnCategory.nameKo} 칼럼을 확인해 보세요.
               </h3>
               <p className="autonomic-hub-desc">
-                만성피로, 어지럼증, 브레인포그, 가슴 두근거림 등 뇌신경-자율신경 불균형의 기전과 한의학적 치료 사례 25편이 수록되어 있습니다.
+                증상의 기전과 진료 과정을 정리한 {treatment.columnCategory.nameKo} 주제 칼럼을 모아 두었습니다.
               </p>
             </div>
             <div className="autonomic-hub-action">
               <a
-                href="/columns/?category=자율신경실조증"
+                href={`/columns/category/${treatment.columnCategory.slug}/`}
                 className="autonomic-hub-btn"
               >
-                <span>자율신경실조증 칼럼 모아보기</span>
+                <span>{treatment.columnCategory.nameKo} 칼럼 모아보기</span>
                 <i aria-hidden="true">→</i>
               </a>
             </div>
@@ -363,6 +400,11 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
           {clinic.phoneDisplay}
         </a>
         </div>
+        {locale === 'ko' && (
+          <p style={{ marginTop: '16px' }}>
+            <a className="back-link" href="/location/">오시는 길·진료시간 보기 →</a>
+          </p>
+        )}
         <a className="back-link" href={`${home}#treatments`}>← {text.back}</a>
       </section>
 

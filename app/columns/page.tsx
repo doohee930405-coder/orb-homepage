@@ -7,7 +7,7 @@ import { clinic, SITE_URL } from '../lib/clinic';
 import { getAllCategories, getAllColumnSummaries } from '../lib/columns';
 
 export const metadata: Metadata = {
-  title: '칼럼',
+  title: { absolute: '자율신경·뇌파검사 의학 칼럼 | 오브한의원 마곡점' },
   description:
     '마곡나루역 5번 출구 오브한의원 마곡점 대표원장이 직접 집필하는 자율신경실조증, 브레인포그, 초민감자(HSP), ADHD, 열대사장애, 다이어트, 위장관, 갑상선, 통증, 정량화뇌파검사, 기타 전문 의료 칼럼 모음입니다.',
   alternates: {
@@ -116,7 +116,7 @@ export default function ColumnsPage() {
             <span>/</span>
             <span>칼럼</span>
           </nav>
-          <h1>ORB article</h1>
+          <h1>자율신경·뇌파검사 의학 칼럼</h1>
           <p className="column-hero-lede">
             오브한의원 마곡점 대표원장이 직접 임상 경험과 의학적 근거를 바탕으로 집필합니다.
           </p>

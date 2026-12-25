@@ -58,14 +58,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
-    title: treatment.title.ko,
+    title: { absolute: treatment.seoTitleKo },
     description: treatment.summary.ko,
     alternates: {
       canonical: pageUrl,
       languages: { ko: pageUrl, en: `${SITE_URL}${treatmentPath('en', treatment.slug)}`, 'x-default': pageUrl },
     },
     openGraph: {
-      title: `${treatment.title.ko} | 오브한의원 마곡점`,
+      title: treatment.seoTitleKo,
       description: treatment.summary.ko,
       url: pageUrl,
       siteName: '오브한의원 마곡점',
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${treatment.title.ko} | 오브한의원 마곡점`,
+      title: treatment.seoTitleKo,
       description: treatment.summary.ko,
       images: [imageUrl],
     },

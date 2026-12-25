@@ -172,7 +172,11 @@ export type Treatment = {
   imagePosition?: string;
   imageFit?: 'cover' | 'contain';
   title: LocalizedText;
+  heading: LocalizedText;
+  seoTitleKo: string;
   shortTitle: LocalizedText;
+  columnCategory: { slug: string; nameKo: string };
+  faqsKo: { question: string; answer: string }[];
   summary: LocalizedText;
   intro: LocalizedText;
   imageAlt: LocalizedText;
@@ -189,6 +193,15 @@ export const treatments: Treatment[] = [
     imagePosition: 'center',
     imageFit: 'contain',
     title: { ko: '자율신경실조증 : HRV, QEEG 정량뇌파검사', en: 'Autonomic System · QEEG' },
+    heading: { ko: '마곡 자율신경실조증·뇌파검사(QEEG) 한의원', en: 'Autonomic System · QEEG' },
+    seoTitleKo: '마곡 자율신경실조증 치료·뇌파검사 클리닉 - 오브한의원 마곡점',
+    columnCategory: { slug: 'dysautonomia', nameKo: '자율신경실조증' },
+    faqsKo: [
+      { question: '뇌파검사(QEEG)만으로 상태를 진단하나요?', answer: '검사 수치 하나만으로 상태를 단정하지 않습니다. 수면, 피로, 집중력, 신체 증상과 검사 결과를 함께 해석해 진료 방향을 설명합니다. 검사의 필요 여부는 문진과 진찰 후 결정됩니다.' },
+      { question: 'QEEG·HRV 검사 비용은 얼마인가요?', answer: '습식 QEEG 뇌파검사와 HRV 검사는 검사 구성에 따라 5~6만 원 선으로 진행됩니다. 정확한 구성과 비용은 예약·상담 시 안내드립니다.' },
+      { question: '진료 예약과 진료시간은 어떻게 되나요?', answer: '네이버 예약, 네이버톡톡, 카카오톡 또는 전화(02-6959-5982)로 문의하실 수 있습니다. 진료시간은 평일 10:30–20:20(점심시간 14:00–15:00), 토요일 13:00–18:00이며 일요일과 공휴일은 휴진입니다.' },
+      { question: '어디에 있나요?', answer: '서울특별시 강서구 마곡중앙로 111 롯데캐슬 르웨스트 104동 2층 238·239호, 마곡나루역 5번 출구 도보 1분 거리입니다. 자세한 동선은 오시는 길 페이지를 참고해 주세요.' },
+    ],
     shortTitle: { ko: '자율신경과 뇌파', en: 'Autonomic system & QEEG' },
     summary: {
       ko: "오브한의원 마곡점의 자율신경 항상성 재건 프로토콜은 단순한 증상 완화에 머무르지 않습니다. 교감신경 과항진으로 인한 만성 신경염증(Neuroinflammation) 유발 경로와 미주신경(Vagus Nerve) 활성 저하에 따른 장-뇌 축(Brain-Gut Axis) 신호 교란을 객관적으로 입증하고 바로잡습니다. GABA(gamma-aminobutyric acid) 억제성 신경망 교란 완화 및 편도체 진정을 유도하는 한약재(복령, 계지 등)의 다중 표적 약리학적 접근을 적용한 1:1 체질 맞춤 한약과, 상부경추-두개골 정렬을 교정하여 뇌혈류 및 뇌척수액 순환을 촉진하는 뇌신경 추나요법을 결합하여 무너진 신경계의 자체적인 항상성(Homeostasis)을 복원합니다.",
@@ -256,6 +269,15 @@ export const treatments: Treatment[] = [
     image: 'naver-consultation',
     imagePosition: 'center center',
     title: { ko: '통증 · 추나', en: 'Pain · Chuna' },
+    heading: { ko: '마곡 추나·통증 한의원 — 목·허리 통증 진료', en: 'Pain · Chuna' },
+    seoTitleKo: '마곡 추나·통증 한의원 | 목·허리 통증 진료 - 오브한의원 마곡점',
+    columnCategory: { slug: 'pain', nameKo: '통증' },
+    faqsKo: [
+      { question: '추나요법은 건강보험이 적용되나요?', answer: '기본 침구치료와 추나요법은 국민건강보험이 적용됩니다. 적용 범위와 본인부담금은 진찰 후 상태에 따라 안내드립니다.' },
+      { question: '어떤 통증으로 내원하시나요?', answer: '목·어깨·허리 통증, 디스크·협착증 관련 불편, 관절 가동 범위 제한, 교통사고 후 지속되는 불편감 등을 살핍니다. 통증의 위치뿐 아니라 발생 시점, 움직임, 일상 자세와 회복 경과를 함께 확인합니다.' },
+      { question: '진료는 어떻게 진행되나요?', answer: '문진과 움직임 평가 후 현재 상태에 맞춘 치료 계획을 안내하고, 회복 단계에 따라 운동·생활 안내를 드립니다. 치료의 필요 여부와 구성은 진찰 후 결정됩니다.' },
+      { question: '진료 예약과 진료시간은 어떻게 되나요?', answer: '네이버 예약, 네이버톡톡, 카카오톡 또는 전화(02-6959-5982)로 문의하실 수 있습니다. 진료시간은 평일 10:30–20:20(점심시간 14:00–15:00), 토요일 13:00–18:00이며 일요일과 공휴일은 휴진입니다.' },
+    ],
     shortTitle: { ko: '통증과 움직임', en: 'Pain & movement' },
     summary: {
       ko: '목·허리 디스크, 협착증, 일자목 등 급·만성 척추·관절 통증은 단순 근육 문제를 넘어 뇌혈류와 자율신경 전달 통로를 압박합니다. 두개골-경추-골반 정렬을 바로잡는 상부경추·뇌신경 추나요법, 유착된 조직을 박리하는 심부 근막 도침치료, 신경 과흥분과 부종을 가라앉히는 염증 제어 약침치료를 결합해 통증의 구조적·기능적 근본 원인을 해소합니다.',
@@ -319,6 +341,15 @@ export const treatments: Treatment[] = [
     imagePosition: 'center center',
     imageFit: 'contain',
     title: { ko: '열대사장애', en: 'Heat Metabolism' },
+    heading: { ko: '마곡 상열하한·수족냉증 한의원 — 열대사장애 진료', en: 'Heat Metabolism' },
+    seoTitleKo: '마곡 상열하한·수족냉증 한의원 | 열대사장애 진료 - 오브한의원 마곡점',
+    columnCategory: { slug: 'heat-metabolism', nameKo: '열대사장애' },
+    faqsKo: [
+      { question: '적외선체열검사(DITI)는 무엇을 확인하나요?', answer: '인체 표면의 체열 분포를 시각화해 상열감, 수족냉증 등 체열 불균형의 패턴을 확인하는 검사입니다. 검사 수치만으로 상태를 단정하지 않으며, 증상과 함께 해석해 진료 방향을 설명합니다.' },
+      { question: '어떤 증상으로 내원하시나요?', answer: '얼굴·머리는 뜨겁고 손발·하체는 차가운 상열하한, 가슴 두근거림과 함께 나타나는 상열감, 원인 모를 수족냉증 등을 살핍니다.' },
+      { question: '진료는 어떻게 진행되나요?', answer: '적외선체열검사와 자율신경 평가가 필요한지 문진 후 결정하고, 체열 불균형 패턴을 분석해 맞춤 한약과 약침 등 진료 계획을 안내합니다.' },
+      { question: '진료 예약과 진료시간은 어떻게 되나요?', answer: '네이버 예약, 네이버톡톡, 카카오톡 또는 전화(02-6959-5982)로 문의하실 수 있습니다. 진료시간은 평일 10:30–20:20(점심시간 14:00–15:00), 토요일 13:00–18:00이며 일요일과 공휴일은 휴진입니다.' },
+    ],
     shortTitle: { ko: '열대사장애', en: 'Heat Metabolism' },
     summary: {
       ko: '체온 조절 중추와 미세 순환의 불균형으로 발생하는 다양한 체열 이상 증상을 다룹니다. 가슴·안면의 열감과 등의 화끈거림, 사지 말단의 냉증을 적외선 체열검사(DITI)로 정밀 측정하여, 전신의 온열 균형을 맞추는 맞춤 한약과 순환 치료를 시행합니다.',
@@ -399,6 +430,15 @@ export const treatments: Treatment[] = [
     image: 'diet-acurex-line',
     imagePosition: 'center center',
     title: { ko: '끝내는 다이어트', en: 'Diet' },
+    heading: { ko: '마곡 다이어트 한의원 — 자율신경·대사 맞춤 한약', en: 'Diet' },
+    seoTitleKo: '마곡 다이어트 한의원 | 자율신경·대사 맞춤 한약 - 오브한의원 마곡점',
+    columnCategory: { slug: 'diet', nameKo: '다이어트' },
+    faqsKo: [
+      { question: '다이어트 진료는 어떻게 구성되나요?', answer: '체성분과 자율신경·대사 상태를 확인한 뒤, 개인별 상태에 따라 맞춤 한약, 퀀텀핏 리프팅, 아큐렉스 라인약침 중 필요한 구성을 상담해 안내합니다. 구성은 문진과 진찰 후 결정됩니다.' },
+      { question: '비용은 어떻게 안내받을 수 있나요?', answer: '진료 구성에 따라 비용이 달라지므로, 예약·상담 시 비급여 항목과 비용을 안내드립니다. 내원 전 전화(02-6959-5982)나 네이버톡톡으로 문의하실 수 있습니다.' },
+      { question: '어떤 고민으로 내원하시나요?', answer: '반복되는 요요와 정체기, 식욕 조절의 어려움, 특정 부위 라인과 처짐 고민, 부종을 동반한 체중 증가 등을 살핍니다.' },
+      { question: '진료 예약과 진료시간은 어떻게 되나요?', answer: '네이버 예약, 네이버톡톡, 카카오톡 또는 전화(02-6959-5982)로 문의하실 수 있습니다. 진료시간은 평일 10:30–20:20(점심시간 14:00–15:00), 토요일 13:00–18:00이며 일요일과 공휴일은 휴진입니다.' },
+    ],
     shortTitle: { ko: '끝내는 다이어트', en: 'Diet' },
     summary: {
       ko: '단순히 굶는 다이어트는 자율신경계를 교란하고 만성 요요를 유발합니다. 자율신경과 대사 효율을 회복하는 1:1 체질 맞춤 감량 한약과 온다(ONDA) 리프팅 동일 기술의 퀀텀핏, 아큐렉스 라인약침을 결합해 대사 균형을 바로잡고 지속 가능한 건강한 감량을 완성합니다.',
