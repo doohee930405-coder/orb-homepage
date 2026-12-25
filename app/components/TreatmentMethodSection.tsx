@@ -460,7 +460,7 @@ export default function TreatmentMethodSection() {
             className="mt-12 text-center"
           >
             <a
-              href="/qeeg"
+              href="/qeeg/"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#634E3F] hover:text-[#42342A] hover:underline underline-offset-4 transition-all"
             >
               <span>오브한의원 마곡점 습식 정량화 뇌파(qEEG) 측정 과정 및 장비 안내 자세히 보기</span>

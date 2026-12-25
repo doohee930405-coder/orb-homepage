@@ -33,7 +33,8 @@ export const metadata: Metadata = {
     canonical: '/',
     languages: {
       ko: '/',
-      en: '/en',
+      en: '/en/',
+      'x-default': '/',
     },
   },
   verification: {
@@ -106,13 +107,13 @@ const exactOfficialOrgAndPhysicianJsonLd = {
         "streetAddress": "마곡중앙로 111, 마곡 롯데캐슬 르웨스트 104동 2층 238, 239호",
         "addressLocality": "강서구",
         "addressRegion": "서울특별시",
-        "postalCode": "07788",
+        "postalCode": "07797",
         "addressCountry": "KR"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 37.5665,
-        "longitude": 126.8267
+        "latitude": 37.563518,
+        "longitude": 126.827202
       },
       "medicalSpecialty": [
         "Korean Medicine",
@@ -128,18 +129,10 @@ const exactOfficialOrgAndPhysicianJsonLd = {
         { "@type": "MedicalTherapy", "name": "자동차보험 한방진료" }
       ],
       "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "10:30",
-          "closes": "20:20"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Saturday",
-          "opens": "13:00",
-          "closes": "18:00"
-        }
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:30", "closes": "14:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "15:00", "closes": "20:20" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "13:00", "closes": "18:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "PublicHolidays"], "opens": "00:00", "closes": "00:00" }
       ],
       "sameAs": [
         "https://map.naver.com/p/entry/place/2005324011",
@@ -147,12 +140,12 @@ const exactOfficialOrgAndPhysicianJsonLd = {
         "https://g.page/r/CTiAUeCrQkuREBM"
       ],
       "founder": {
-        "@id": "https://www.orbmed.co.kr/#director"
+        "@id": "https://www.orbmed.co.kr/#physician"
       }
     },
     {
       "@type": "Physician",
-      "@id": "https://www.orbmed.co.kr/#director",
+      "@id": "https://www.orbmed.co.kr/#physician",
       "name": "전두희",
       "jobTitle": "대표원장 · 한의사",
       "worksFor": {

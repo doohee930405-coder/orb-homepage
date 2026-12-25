@@ -3,7 +3,7 @@ export const officialFaqJsonLd = {
   "@type": "FAQPage",
   "@id": "https://www.orbmed.co.kr/#faq",
   "isPartOf": {
-    "@id": "https://www.orbmed.co.kr/#organization"
+    "@id": "https://www.orbmed.co.kr/#clinic"
   },
   "mainEntity": [
     {
@@ -58,6 +58,44 @@ export const officialFaqJsonLd = {
 };
 
 export const SITE_URL = 'https://www.orbmed.co.kr';
+export const CLINIC_ID = `${SITE_URL}/#clinic`;
+export const PHYSICIAN_ID = `${SITE_URL}/#physician`;
+export const CLINIC_POSTAL_CODE = '07797';
+export const CLINIC_GEO = { latitude: 37.563518, longitude: 126.827202 } as const;
+export const CLINIC_TELEPHONE_INTL = '+82-2-6959-5982';
+export const CLINIC_SAME_AS = [
+  'https://map.naver.com/p/entry/place/2005324011',
+  'https://blog.naver.com/orbmed',
+  'https://g.page/r/CTiAUeCrQkuREBM',
+] as const;
+// Weekday hours exclude the 14:00-15:00 lunch break. Sunday and public
+// holidays are closed (00:00-00:00 is the schema.org closed convention).
+export const CLINIC_OPENING_HOURS = [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '10:30',
+    closes: '14:00',
+  },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '15:00',
+    closes: '20:20',
+  },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Saturday'],
+    opens: '13:00',
+    closes: '18:00',
+  },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Sunday', 'PublicHolidays'],
+    opens: '00:00',
+    closes: '00:00',
+  },
+] as const;
 
 export const clinic = {
   nameKo: '오브한의원 마곡점',
@@ -453,6 +491,16 @@ export function getTreatment(slug: string) {
   return treatments.find((treatment) => treatment.slug === slug);
 }
 
+const TREATMENT_CANONICAL_PATH: Record<string, string> = {
+  'autonomic-qeeg': '/qeeg/',
+  'pain-chuna': '/pain/',
+  'heat-metabolism': '/heat-metabolism/',
+  diet: '/diet/',
+  'stress-neurosis': '/heat-metabolism/',
+  'weight-metabolism': '/diet/',
+};
+
 export function treatmentPath(locale: Locale, slug: TreatmentSlug) {
-  return `${locale === 'en' ? '/en' : ''}/treatments/${slug}`;
+  if (locale === 'en') return `/en/treatments/${slug}/`;
+  return TREATMENT_CANONICAL_PATH[slug] || `/${slug}/`;
 }

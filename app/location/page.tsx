@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     '오브한의원 마곡점은 마곡나루역 5번 출구 도보 1분 거리의 마곡동 한의원으로, 습식 정량화 뇌파(QEEG) 정밀 검사 및 자율신경 집중 진료를 위해 서울 및 전국 각지에서 찾아주고 계십니다. 김포국제공항 5분, 서울역 KTX 15~20분 직결.',
   alternates: {
-    canonical: `${SITE_URL}/location`,
+    canonical: `${SITE_URL}/location/`,
   },
   openGraph: {
     title: '전국에서 찾아오시는 길 | 오브한의원 마곡점',
     description:
       '오브한의원 마곡점은 습식 정량화 뇌파(QEEG) 정밀 검사 및 자율신경 집중 진료를 위해 서울 외 전국의 다양한 지역에서 찾아주고 계십니다. 김포공항 5분, 서울역 KTX 15분 직결, 마곡나루역 1분.',
-    url: `${SITE_URL}/location`,
+    url: `${SITE_URL}/location/`,
     siteName: '오브한의원 마곡점',
     locale: 'ko_KR',
     type: 'website',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default function LocationPage() {
-  const canonicalUrl = `${SITE_URL}/location`;
+  const canonicalUrl = `${SITE_URL}/location/`;
 
   return (
     <main className="site-shell detail-page locale-ko">

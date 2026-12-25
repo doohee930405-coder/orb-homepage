@@ -14,36 +14,34 @@ export default function SiteFooter({ isEnglish = false }: SiteFooterProps) {
     <footer className="site-footer">
       {/* [좌측] */}
       <div className="footer-brand">
-        <Link href="/admin/columns" title="관리자 페이지" style={{ color: 'inherit', textDecoration: 'none' }}>
-          <strong>ORB</strong>
-        </Link>
+        <strong>ORB</strong>
         <span>{isEnglish ? 'ORB Korean Medicine Clinic' : '오브한의원 마곡점'}</span>
       </div>
 
       {/* [중앙] */}
       <address className="footer-center-info">
         <p className="footer-info-row">
-          <span>상호 : {isEnglish ? 'ORB Korean Medicine Clinic' : '오브한의원 마곡점'}</span>
+          <span>{isEnglish ? 'Clinic: ORB Korean Medicine Clinic' : '상호 : 오브한의원 마곡점'}</span>
           <span className="footer-sep">|</span>
-          <span>대표원장 : 전두희 (한의사)</span>
+          <span>{isEnglish ? 'Director: Doo-hee Jeon (Korean medicine doctor)' : '대표원장 : 전두희 (한의사)'}</span>
           <span className="footer-sep">|</span>
-          <span>사업자등록번호 : 733-11-03011</span>
+          <span>{isEnglish ? 'Business registration no.: 733-11-03011' : '사업자등록번호 : 733-11-03011'}</span>
           <span className="footer-sep">|</span>
-          <span>개인정보관리책임자 : 전두희</span>
+          <span>{isEnglish ? 'Privacy officer: Doo-hee Jeon' : '개인정보관리책임자 : 전두희'}</span>
         </p>
         <p className="footer-info-row">
-          <span>위치 : 서울특별시 강서구 마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 (238호·239호)</span>
+          <span>{isEnglish ? 'Address: 111 Magokjungang-ro, Lotte Castle Le West Bldg. 104, 2F Units 238–239, Gangseo-gu, Seoul' : '위치 : 서울특별시 강서구 마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 (238호·239호)'}</span>
         </p>
         <p className="footer-info-row">
-          <span>대중교통 : {isEnglish ? 'Directly connected to Magongnaru Station (Line 9 & Airport Railroad) Exit 5, 1 min walk' : '지하철 9호선 급행·공항철도 마곡나루역 5번 출구 도보 1분 거리의 마곡동 한의원으로, 롯데캐슬 르웨스트 104동 2층(238·239호)에 위치해 있습니다. (5호선 마곡역 2번 출구 도보 5분)'}</span>
+          <span>{isEnglish ? 'Transit: ' : '대중교통 : '}{isEnglish ? 'Directly connected to Magoknaru Station (Line 9 & Airport Railroad) Exit 5, 1 min walk' : '지하철 9호선 급행·공항철도 마곡나루역 5번 출구 도보 1분 거리의 마곡동 한의원으로, 롯데캐슬 르웨스트 104동 2층(238·239호)에 위치해 있습니다. (5호선 마곡역 2번 출구 도보 5분)'}</span>
         </p>
         <p className="footer-info-row">
           <span>TEL : <a href="tel:02-6959-5982">02-6959-5982</a></span>
           <span className="footer-sep">|</span>
-          <span>평일 10:30 ~ 20:20 · 토요일 13:00 ~ 18:00 (매주 일요일 휴진)</span>
+          <span>{isEnglish ? 'Mon–Fri 10:30–20:20 (lunch 14:00–15:00) · Sat 13:00–18:00 · Closed Sundays & public holidays' : '평일 10:30 ~ 20:20 (점심시간 14:00 ~ 15:00) · 토요일 13:00 ~ 18:00 · 일요일·공휴일 휴진'}</span>
         </p>
         <div className="footer-access-action">
-          <a href="/location" className="footer-access-btn" role="button" aria-label="전국에서 찾아오시는 길 안내 페이지로 이동">
+          <a href="/location/" className="footer-access-btn" role="button" aria-label="전국에서 찾아오시는 길 안내 페이지로 이동">
             {isEnglish ? 'Nationwide Directions & Access →' : '전국에서 찾아오시는 길 →'}
           </a>
         </div>
@@ -52,7 +50,7 @@ export default function SiteFooter({ isEnglish = false }: SiteFooterProps) {
       {/* [우측] */}
       <div className="footer-meta">
         <div className="footer-links-row">
-          <Link href="/columns">{isEnglish ? 'Columns' : '칼럼'}</Link>
+          <Link href="/columns/">{isEnglish ? 'Columns' : '칼럼'}</Link>
           <span className="footer-sep">|</span>
           <button
             type="button"
@@ -62,7 +60,7 @@ export default function SiteFooter({ isEnglish = false }: SiteFooterProps) {
             {isEnglish ? 'Non-covered Services' : '비급여 안내'}
           </button>
           <span className="footer-sep">|</span>
-          <Link href={isEnglish ? '/en/privacy' : '/privacy'}>
+          <Link href={isEnglish ? '/en/privacy/' : '/privacy/'}>
             {isEnglish ? 'Privacy Policy' : '개인정보처리방침'}
           </Link>
         </div>

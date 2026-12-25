@@ -172,8 +172,8 @@ export default function HomeColumnsArchive({
         <a
           href={
             selectedCategory === 'all'
-              ? '/columns'
-              : `/columns?category=${encodeURIComponent(selectedCategory)}`
+              ? '/columns/'
+              : `/columns/?category=${encodeURIComponent(selectedCategory)}`
           }
           className="button button-outline-dark"
         >

@@ -42,13 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${DOMAIN}/privacy`,
+      url: `${DOMAIN}/privacy/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.2,
     },
     {
-      url: `${DOMAIN}/en/privacy`,
+      url: `${DOMAIN}/en/privacy/`,
       lastModified: now,
       changeFrequency: 'yearly',
       priority: 0.2,

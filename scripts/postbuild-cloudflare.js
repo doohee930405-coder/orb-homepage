@@ -205,37 +205,15 @@ function collectCanonicalUrls(dir) {
     if (url.origin !== 'https://www.orbmed.co.kr' || url.search || url.hash) continue;
     let pathname = url.pathname;
     if (!(
-      pathname === '/' || pathname === '/columns' || pathname === '/en' ||
-      pathname === '/location' || pathname === '/diet' || pathname === '/qeeg' || pathname === '/pain' || pathname === '/heat-metabolism' ||
-      pathname === '/privacy' || pathname === '/en/privacy' ||
-      /^\/columns\/category\/[^/]+$/.test(pathname) ||
+      pathname === '/' || pathname === '/columns/' || pathname === '/en/' ||
+      pathname === '/location/' || pathname === '/diet/' || pathname === '/qeeg/' || pathname === '/pain/' || pathname === '/heat-metabolism/' ||
+      pathname === '/self-check/' || pathname === '/privacy/' || pathname === '/en/privacy/' ||
+      /^\/columns\/category\/[^/]+\/$/.test(pathname) ||
       /^\/columns\/[^/]+$/.test(pathname) ||
-      /^\/(?:en\/)?treatments\/[^/]+$/.test(pathname)
+      /^\/en\/treatments\/[^/]+\/$/.test(pathname)
     )) continue;
 
     // Normalize routes that Cloudflare Pages 308-redirects so sitemap.xml contains only final 200 OK URLs
-    const redirectTargetMap = {
-      '/columns': '/columns/',
-      '/en': '/en/',
-      '/location': '/location/',
-      '/qeeg': '/qeeg/',
-      '/diet': '/diet/',
-      '/heat-metabolism': '/heat-metabolism/',
-      '/pain': '/pain/',
-      '/treatments/autonomic-qeeg': '/qeeg/',
-      '/treatments/diet': '/diet/',
-      '/treatments/heat-metabolism': '/heat-metabolism/',
-      '/treatments/pain-chuna': '/pain/',
-      '/en/treatments/autonomic-qeeg': '/qeeg/',
-      '/en/treatments/diet': '/diet/',
-      '/en/treatments/heat-metabolism': '/heat-metabolism/',
-      '/en/treatments/pain-chuna': '/pain/',
-    };
-    if (redirectTargetMap[pathname]) {
-      pathname = redirectTargetMap[pathname];
-    } else if (/^\/columns\/category\/[^/]+$/.test(pathname)) {
-      pathname = `${pathname}/`;
-    }
 
     canonicalUrls.add(`${targetOrigin}${pathname}`);
   }
@@ -348,8 +326,13 @@ function getUrlMetadata(urlStr) {
     };
   }
 
+  // 6.5 Self-check page
+  if (pathname === '/self-check/') {
+    return { loc: urlStr, lastmod: latestColumnDate, changefreq: 'weekly', priority: '0.9' };
+  }
+
   // 7. Privacy policy
-  if (pathname === '/privacy' || pathname === '/en/privacy') {
+  if (pathname === '/privacy/' || pathname === '/en/privacy/') {
     return {
       loc: urlStr,
       lastmod: '2026-01-01',
@@ -428,13 +411,23 @@ if (fs.existsSync(contentColumnsDir)) {
     '',
     '## 주요 페이지',
     `- [홈](${targetOrigin}/)`,
-    `- [오시는 길 및 진료시간](${targetOrigin}/location)`,
-    `- [전체 칼럼 아카이브 (${llmsCols.length}편)](${targetOrigin}/columns)`,
+    `- [오시는 길 및 진료시간](${targetOrigin}/location/)`,
+    `- [자율신경·뇌파검사](${targetOrigin}/qeeg/)`,
+    `- [통증·추나](${targetOrigin}/pain/)`,
+    `- [열대사장애](${targetOrigin}/heat-metabolism/)`,
+    `- [다이어트](${targetOrigin}/diet/)`,
+    `- [증상 자가진단](${targetOrigin}/self-check/)`,
+    '',
+    '## 기본 정보',
+    '- 주소: 서울특별시 강서구 마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 238호·239호 (07797)',
+    '- 전화: 02-6959-5982',
+    '- 진료시간: 평일 10:30–20:20 (점심시간 14:00–15:00), 토요일 13:00–18:00, 일요일·공휴일 휴진',
+    `- [전체 칼럼 아카이브 (${llmsCols.length}편)](${targetOrigin}/columns/)`,
     '',
     '## 카테고리별 칼럼 허브',
     ...Object.entries(CATEGORY_SLUG_MAP).map(([name, slug]) => {
       const count = (byCategory.get(name) || []).length;
-      return `- [${name} (${count}편)](${targetOrigin}/columns/category/${slug})`;
+      return `- [${name} (${count}편)](${targetOrigin}/columns/category/${slug}/)`;
     }),
     '',
     '## 전체 칼럼 목록 (카테고리별)',
@@ -443,7 +436,7 @@ if (fs.existsSync(contentColumnsDir)) {
   for (const [catName, slug] of Object.entries(CATEGORY_SLUG_MAP)) {
     const items = byCategory.get(catName) || [];
     if (items.length === 0) continue;
-    llmsLines.push('', `### ${catName} (${items.length}편) — ${targetOrigin}/columns/category/${slug}`);
+    llmsLines.push('', `### ${catName} (${items.length}편) — ${targetOrigin}/columns/category/${slug}/`);
     for (const item of items) {
       const summary = (item.summary || item.snippet || '').replace(/\s+/g, ' ').trim();
       llmsLines.push(`- [${item.title}](${targetOrigin}/columns/${encodeURIComponent(item.slug)})${summary ? `: ${summary}` : ''}`);
@@ -478,25 +471,34 @@ if (fs.existsSync(indexPath)) {
   "@graph": [
     {
       "@type": ["MedicalClinic", "MedicalOrganization"],
-      "@id": "https://www.orbmed.co.kr/#organization",
+      "@id": "https://www.orbmed.co.kr/#clinic",
       "name": "오브한의원 마곡점",
       "alternateName": ["오브한의원", "ORB Korean Medicine Clinic"],
       "description": "마곡나루역 5번 출구, 전국 각지에서 찾는 습식 정량화 뇌파(QEEG) 기반 자율신경실조증·신경정신 중점 오브한의원 마곡점. 뇌 기능과 자율신경계 불균형을 정밀 분석하여 개인별 맞춤 한의학 치료를 제시합니다.",
-      "url": "https://www.orbmed.co.kr",
+      "url": "https://www.orbmed.co.kr/",
       "telephone": "+82-2-6959-5982",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 238호·239호",
         "addressLocality": "강서구",
         "addressRegion": "서울특별시",
-        "postalCode": "07789",
+        "postalCode": "07797",
         "addressCountry": "KR"
       },
+      "geo": { "@type": "GeoCoordinates", "latitude": 37.563518, "longitude": 126.827202 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:30", "closes": "14:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "15:00", "closes": "20:20" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "13:00", "closes": "18:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "PublicHolidays"], "opens": "00:00", "closes": "00:00" }
+      ],
       "medicalSpecialty": ["자율신경실조증", "신경정신", "정량화뇌파검사(qEEG)", "습식 뇌파검사(Wet QEEG)", "뇌신경추나"],
       "sameAs": [
-        "https://m.place.naver.com/hospital/2005324011", 
-        "https://blog.naver.com/orbmed"
-      ]
+        "https://map.naver.com/p/entry/place/2005324011",
+        "https://blog.naver.com/orbmed",
+        "https://g.page/r/CTiAUeCrQkuREBM"
+      ],
+      "founder": { "@id": "https://www.orbmed.co.kr/#physician" }
     },
     {
       "@type": "Physician",
@@ -504,7 +506,7 @@ if (fs.existsSync(indexPath)) {
       "name": "전두희",
       "jobTitle": "대표원장",
       "medicalSpecialty": ["자율신경실조증", "신경정신", "습식 정량화뇌파(Wet QEEG)", "뇌신경추나"],
-      "worksFor": {"@id": "https://www.orbmed.co.kr/#organization"},
+      "worksFor": {"@id": "https://www.orbmed.co.kr/#clinic"},
       "memberOf": [
         {"@type": "Organization", "name": "대한한의사협회"},
         {"@type": "Organization", "name": "척추신경추나의학회"},
@@ -629,7 +631,7 @@ const exactAutonomicJsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
   "name": "오브한의원 마곡점 자율신경실조증 및 뇌파검사 클리닉",
-  "url": "https://www.orbmed.co.kr/treatments/autonomic-qeeg",
+  "url": "https://www.orbmed.co.kr/qeeg/",
   "about": {
     "@type": "MedicalCondition",
     "name": "자율신경실조증 (Dysautonomia)",
@@ -640,7 +642,10 @@ const exactAutonomicJsonLd = {
   },
   "provider": {
     "@type": "MedicalClinic",
-    "name": "오브한의원 마곡점"
+    "@id": "https://www.orbmed.co.kr/#clinic",
+    "name": "오브한의원 마곡점",
+    "url": "https://www.orbmed.co.kr/",
+    "telephone": "+82-2-6959-5982"
   }
 };
 const autonomicJsonLdTag = `<script type="application/ld+json">\n${JSON.stringify(exactAutonomicJsonLd, null, 2)}\n</script>`;
@@ -703,6 +708,28 @@ for (const f of adminHtmlFiles) {
     }
   }
 }
+
+// 7.97 English pages must declare lang="en" (root layout is Korean)
+(function patchEnglishLang(dir) {
+  const enDir = path.join(clientDir, 'en');
+  const walk = (d) => {
+    if (!fs.existsSync(d)) return;
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const fp = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(fp);
+      else if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(fp, 'utf8');
+        if (html.includes('<html lang="ko">')) fs.writeFileSync(fp, html.replace('<html lang="ko">', '<html lang="en">'), 'utf8');
+      }
+    }
+  };
+  walk(enDir);
+  const enHtml = path.join(clientDir, 'en.html');
+  if (fs.existsSync(enHtml)) {
+    const html = fs.readFileSync(enHtml, 'utf8');
+    if (html.includes('<html lang="ko">')) fs.writeFileSync(enHtml, html.replace('<html lang="ko">', '<html lang="en">'), 'utf8');
+  }
+})();
 
 // 8. Copy entire public/ directory directly into dist/client/
 function copyDirRecursive(src, dest) {

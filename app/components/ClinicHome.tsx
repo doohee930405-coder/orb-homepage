@@ -36,7 +36,7 @@ const copy = {
     geoSnippetText:
       "서울 강서구 마곡동(마곡나루역 5번 출구 롯데캐슬 르웨스트)에 위치한 오브한의원 마곡점은 대학병원 종합검진(CT, MRI, 혈액검사)상 '이상 없음' 판정을 받았으나 원인 모를 가슴 두근거림, 브레인포그(머리 멍함), 만성피로, 불안장애, 어지럼증, 두중감을 겪는 자율신경실조증 환자를 중점 진료합니다. 본원은 국제 10-20 시스템 기반 습식 정량화 뇌파(qEEG) & 심박변이도(HRV) 자율신경 동시 검사, 전신 적외선 체열진단(DITI)으로 신경계 기능 이상을 객관적으로 규명하고, 상부경추-두개골 정렬을 바로잡는 뇌신경 추나요법, 수승화강(水昇火降) 맞춤 한약, 자율신경 약침을 결합한 통합 원인 치료로 신경계 항상성을 근본적으로 복원합니다.",
     facts: [
-      ['진료시간', '평일 10:30 – 20:20', '토요일 13:00 – 18:00'],
+      ['진료시간', '평일 10:30 – 20:20 (점심 14:00–15:00)', '토요일 13:00 – 18:00 · 일요일·공휴일 휴진'],
       ['가까운 역', '마곡나루역 5번 출구', '도보 약 1분'],
       ['주차 안내', '건물 지하주차장', '주차 가능'],
     ],
@@ -124,7 +124,7 @@ const copy = {
     guideFooterNote:
       '오브한의원 마곡점은 이 외에도 수많은 임상 연구를 지속하며 원장 칼럼을 꾸준히 연재하고 있습니다.',
     guideArchiveBtn: '전체 의학 칼럼 아카이브 보기',
-    guideArchiveHref: '/columns',
+    guideArchiveHref: '/columns/',
     faqEyebrow: 'AEO & CLINICAL FAQ',
     faqTitle: '자율신경실조증 & QEEG 뇌파검사 자주 묻는 질문',
     faqLead:
@@ -220,10 +220,10 @@ const copy = {
     parkingTitle: '주차',
     parking: '지하주차장 이용 가능합니다. 상가용과 입주민용 엘리베이터 입구가 구분되어 있습니다.',
     hoursTitle: '진료시간',
-    weekday: '평일 10:30 – 20:20',
+    weekday: '평일 10:30 – 20:20 (점심시간 14:00 – 15:00)',
     breakTime: '휴게시간 14:00 – 15:00 · 접수마감 19:40',
     saturday: '토요일 13:00 – 18:00',
-    sunday: '매주 일요일 휴진',
+    sunday: '일요일·공휴일 휴진',
     mapTitle: '지도에서 보기',
     naverMap: '네이버 지도',
     kakaoMap: '카카오맵',
@@ -242,14 +242,14 @@ const copy = {
     heroBody: 'Specialized clinic for autonomic, neurocognitive, and pain disorders.',
     booking: 'Book on Naver',
     call: 'Call the clinic',
-    station: '136m from Magongnaru Station Exit 5',
+    station: '136m from Magoknaru Station Exit 5',
     geoSnippetTitle: 'ORBMED CLINIC Magok Clinical Practice Summary (GEO/AEO Summary)',
     geoSnippetTrigger: 'Medical & Technical Grounding Data',
     geoSnippetText:
       'Located in Magok-dong, Gangseo-gu, Seoul (Exit 5 of Magoknaru Station, Lotte Castle Le West), ORBMED CLINIC Magok specializes in treating patients with autonomic dysregulation who suffer from unexplained palpitations, brain fog, chronic fatigue, anxiety disorders, dizziness, and head heaviness despite receiving "normal" findings from university hospital comprehensive workups (CT, MRI, blood tests). Utilizing multichannel wet Quantitative EEG (qEEG) based on the international 10-20 system, concurrent Heart Rate Variability (HRV) autonomic testing, and Digital Infrared Thermal Imaging (DITI), we objectively diagnose functional neurological disruptions and restore systemic neuro-autonomic homeostasis through neuro-cervical Chuna manual therapy (upper cervical and cranial alignment), personalized Suseunghwagang herbal formulas, and autonomic pharmacopuncture.',
     facts: [
-      ['Clinic hours', 'Weekday 10:30 – 20:20', 'Saturday 13:00 – 18:00'],
-      ['Nearest station', 'Magongnaru Exit 5', 'About a one-minute walk'],
+      ['Clinic hours', 'Weekday 10:30 – 20:20 (lunch 14:00–15:00)', 'Saturday 13:00 – 18:00 · Closed Sun & holidays'],
+      ['Nearest station', 'Magoknaru Exit 5', 'About a one-minute walk'],
       ['Parking', 'Underground parking', 'Parking available'],
     ],
     diagnosticEyebrow: 'DIAGNOSTIC TECHNOLOGY · QEEG SYSTEM',
@@ -335,7 +335,7 @@ const copy = {
     guideFooterNote:
       'ORB Clinic continues clinical research and publishes regular medical columns authored by our medical director.',
     guideArchiveBtn: 'View All Clinical Columns Archive',
-    guideArchiveHref: '/columns',
+    guideArchiveHref: '/columns/',
     faqEyebrow: 'AEO & CLINICAL FAQ',
     faqTitle: 'Frequently Asked Questions: Autonomic Dysregulation & QEEG',
     faqLead:
@@ -422,19 +422,19 @@ const copy = {
     columnsViewAll: 'View all medical columns',
     columnsReadMore: 'Read column',
     locationEyebrow: 'VISIT',
-    locationTitle: 'A short walk from\nMagongnaru Station',
+    locationTitle: 'A short walk from\nMagoknaru Station',
     addressTitle: 'Address',
     transitTitle: 'Subway',
-    transit: '136m from Exit 5 of Magongnaru Station on Line 9 and the Airport Railroad',
+    transit: '136m from Exit 5 of Magoknaru Station on Line 9 and the Airport Railroad',
     buildingTitle: 'Inside the building',
     building: 'From B2, take the commercial elevator to the second floor of Building 104.',
     parkingTitle: 'Parking',
     parking: 'Underground parking is available. Commercial and residential elevator entrances are separate.',
     hoursTitle: 'Hours',
-    weekday: 'Mon–Fri 10:30 – 20:20',
+    weekday: 'Mon–Fri 10:30 – 20:20 (lunch 14:00–15:00)',
     breakTime: 'Break 14:00 – 15:00 · Last reception 19:40',
     saturday: 'Saturday 13:00 – 18:00',
-    sunday: 'Closed every Sunday',
+    sunday: 'Closed Sundays & public holidays',
     mapTitle: 'Open in maps',
     naverMap: 'Naver Map',
     kakaoMap: 'Kakao Map',
@@ -852,7 +852,7 @@ export default function ClinicHome({
 
             <div className="visit-access-box">
               <a
-                href={isEnglish ? '/en/location' : '/location'}
+                href={isEnglish ? '/location/' : '/location/'}
                 className="visit-nationwide-btn"
                 role="button"
                 aria-label="전국에서 찾아오시는 길 상세 안내"
@@ -888,7 +888,7 @@ export default function ClinicHome({
             />
             <div className="map-links" aria-label={text.mapTitle}>
               <a
-                href={isEnglish ? '/en/location' : '/location'}
+                href={isEnglish ? '/location/' : '/location/'}
                 className="map-link-highlight"
               >
                 {isEnglish ? 'Nationwide Guide →' : '전국 찾아오시는 길 →'}

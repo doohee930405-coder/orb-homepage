@@ -107,7 +107,7 @@ export default function HspSelfChecklist({
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               <a
-                href="/self-check"
+                href="/self-check/"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

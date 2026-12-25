@@ -6,15 +6,15 @@ import { ensureQeegBrainmapImage } from '../lib/syncImages';
 export const metadata: Metadata = {
   title: 'ORB Korean Medicine Clinic Magok',
   description:
-    'English guide to ORB Korean Medicine Clinic near Magongnaru Station Exit 5. Pain and Chuna care, autonomic and QEEG assessment, heat metabolism care, and medical diet management.',
+    'English guide to ORB Korean Medicine Clinic near Magoknaru Station Exit 5. Pain and Chuna care, autonomic and QEEG assessment, heat metabolism care, and medical diet management.',
   alternates: {
-    canonical: '/en',
-    languages: { ko: '/', en: '/en' },
+    canonical: '/en/',
+    languages: { ko: '/', en: '/en/', 'x-default': '/' },
   },
   openGraph: {
     title: 'ORB Korean Medicine Clinic Magok',
-    description: 'Clinic and appointment information near Magongnaru Station Exit 5 in Seoul.',
-    url: '/en',
+    description: 'Clinic and appointment information near Magoknaru Station Exit 5 in Seoul.',
+    url: '/en/',
     locale: 'en_US',
   },
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import TreatmentDetail from '../../../components/TreatmentDetail';
-import { SITE_URL, clinic, getTreatment, treatments } from '../../../lib/clinic';
+import { SITE_URL, clinic, getTreatment, treatmentPath, treatments } from '../../../lib/clinic';
 
 export function generateStaticParams() {
   return [
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const treatment = getTreatment(slug);
   if (!treatment) return {};
 
-  const pageUrl = `${SITE_URL}/en/treatments/${treatment.slug}`;
+  const pageUrl = `${SITE_URL}${treatmentPath('en', treatment.slug)}`;
   const imageUrl = `${SITE_URL}/images/clinic/${treatment.image.includes('.') ? treatment.image : `${treatment.image}.webp`}`;
 
   return {
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: treatment.summary.en,
     alternates: {
       canonical: pageUrl,
-      languages: { ko: `${SITE_URL}/treatments/${treatment.slug}`, en: pageUrl },
+      languages: { ko: `${SITE_URL}${treatmentPath('ko', treatment.slug)}`, en: pageUrl, 'x-default': `${SITE_URL}${treatmentPath('ko', treatment.slug)}` },
     },
     openGraph: {
       title: `${treatment.title.en} | ${clinic.nameEn}`,

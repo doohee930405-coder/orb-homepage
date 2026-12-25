@@ -11,16 +11,16 @@ export const metadata: Metadata = {
   description:
     '마곡나루역 5번 출구 오브한의원 마곡점 대표원장이 직접 집필하는 자율신경실조증, 브레인포그, 초민감자(HSP), ADHD, 열대사장애, 다이어트, 위장관, 갑상선, 통증, 정량화뇌파검사, 기타 전문 의료 칼럼 모음입니다.',
   alternates: {
-    canonical: `${SITE_URL}/columns`,
+    canonical: `${SITE_URL}/columns/`,
     languages: {
-      ko: `${SITE_URL}/columns`,
+      ko: `${SITE_URL}/columns/`,
     },
   },
   openGraph: {
     title: '칼럼 | 오브한의원 마곡점',
     description:
       '마곡나루역 5번 출구 오브한의원 마곡점 대표원장이 직접 집필하는 자율신경실조증, 브레인포그, 초민감자(HSP), ADHD, 열대사장애, 다이어트, 위장관, 갑상선, 통증, 정량화뇌파검사, 기타 전문 의료 칼럼입니다.',
-    url: `${SITE_URL}/columns`,
+    url: `${SITE_URL}/columns/`,
     siteName: '오브한의원 마곡점',
     locale: 'ko_KR',
     type: 'website',
@@ -51,8 +51,8 @@ export default function ColumnsPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': `${SITE_URL}/columns`,
-        url: `${SITE_URL}/columns`,
+        '@id': `${SITE_URL}/columns/`,
+        url: `${SITE_URL}/columns/`,
         name: '오브한의원 마곡점 칼럼',
         description:
           '마곡나루역 5번 출구 오브한의원 마곡점 대표원장이 직접 집필하는 자율신경실조증, 브레인포그, 정량화뇌파검사, 다이어트 전문 의료 칼럼입니다.',
@@ -60,12 +60,13 @@ export default function ColumnsPage() {
           '@type': 'MedicalClinic',
           name: clinic.nameKo,
           url: SITE_URL,
-          telephone: clinic.phoneDisplay,
+          telephone: '+82-2-6959-5982',
           address: {
             '@type': 'PostalAddress',
             streetAddress: clinic.addressKo,
             addressLocality: '강서구',
-            addressRegion: '서울',
+            addressRegion: '서울특별시',
+            postalCode: '07797',
             addressCountry: 'KR',
           },
         },
@@ -92,7 +93,7 @@ export default function ColumnsPage() {
             '@type': 'ListItem',
             position: 2,
             name: '칼럼',
-            item: `${SITE_URL}/columns`,
+            item: `${SITE_URL}/columns/`,
           },
         ],
       },

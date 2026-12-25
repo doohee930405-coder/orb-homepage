@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   description:
     '브레인포그, 가슴 두근거림, 수면장애, 감각과민(HSP) 증상을 1분 만에 자가 점검하고 습식 정량화 뇌파(QEEG)·HRV 초진 안내 및 맞춤 칼럼을 확인하세요.',
   alternates: {
-    canonical: `${SITE_URL}/self-check`,
+    canonical: `${SITE_URL}/self-check/`,
   },
   openGraph: {
     title: '1분 증상별 자율신경·뇌파(QEEG) 자가진단 | 오브한의원 마곡점',
     description:
       '개인정보 저장 없이 브라우저에서 즉시 확인하는 자율신경·뇌파 자가진단 및 초진 가이드.',
-    url: `${SITE_URL}/self-check`,
+    url: `${SITE_URL}/self-check/`,
     siteName: '오브한의원 마곡점',
     locale: 'ko_KR',
     type: 'website',

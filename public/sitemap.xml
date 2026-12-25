@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.orbmed.co.kr/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/columns</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/columns/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
@@ -75,6 +75,12 @@
   <url>
     <loc>https://www.orbmed.co.kr/columns/%EA%B5%90%EA%B0%90%EB%B6%80%EA%B5%90%EA%B0%90%EC%8B%A0%EA%B2%BD%EC%9D%98-%EB%B6%88%EA%B7%A0%ED%98%95-4%EA%B0%80%EC%A7%80-%EC%9C%A0%ED%98%95-hrv%EC%99%80-%EC%A0%95%EB%9F%89%ED%99%94-%EB%87%8C%ED%8C%8Cqeeg-949601</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/%EA%B7%80%EA%B0%80-%EC%95%84%EB%8B%8C-%EB%A8%B8%EB%A6%AC%EA%B0%80-%EC%9A%B8%EB%A6%AC%EB%8A%94-%EB%87%8C%EB%AA%85%EC%A6%9D-%EB%87%8C%ED%8C%8Cqeeg-%ED%8F%89%EA%B0%80%EC%99%80-%EB%8B%A8%EA%B3%84%EB%B3%84-%EC%B9%98%EB%A3%8C-987408</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -193,6 +199,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.orbmed.co.kr/columns/%EB%A7%88%EA%B3%A1-%EB%A7%8C%EC%84%B1%ED%86%B5%EC%A6%9D-mri-%EC%A0%95%EC%83%81%EC%9D%B8%EB%8D%B0-%EA%B3%84%EC%86%8D-%EC%95%84%ED%94%88-%EC%9D%B4%EC%9C%A0-%EC%9C%A0%EC%B0%A9-%EB%B3%91%EB%A6%AC%EC%99%80-%EB%8F%84%EC%B9%A8-272663</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.orbmed.co.kr/columns/%EB%A7%88%EB%A5%B4%EA%B3%A0-%EC%86%8C%ED%99%94-%EC%95%88-%EB%90%98%EA%B3%A0-%EB%8A%98-%EB%AD%89%EC%B3%90%EC%9E%88%EB%82%98%EC%9A%94-%EC%98%88%EB%AF%BC%ED%95%9C-%EC%82%AC%EB%9E%8Chsp%EB%93%A4%EC%9D%98-%EC%8B%A0%EC%B2%B4-473108</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -301,6 +313,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.orbmed.co.kr/columns/%EC%84%B1%EC%83%81%EC%8B%A0%EA%B2%BD%EC%B0%A8%EB%8B%A8%EC%88%A0sgb%EA%B3%BC-%EC%8A%A4%EB%84%A4%ED%94%BCsnepi-%EC%A3%BC%EC%82%AC-vs-%ED%95%9C%EC%9D%98%EC%9B%90-%EC%B9%98%EB%A3%8C-%EB%B3%91-957618</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/%EC%86%8D%EC%98%B7-%EB%B0%B4%EB%93%9C%EB%A7%8C-%EB%8B%BF%EC%95%84%EB%8F%84-%EC%88%A8%EC%9D%B4-%EC%A1%B0%EC%9D%B4%EB%8A%94-%EB%8A%90%EB%82%8C-%EC%A4%91%EC%B6%94-%EA%B0%90%EC%9E%91%EA%B3%BC-%EC%98%88%EC%B8%A1-%EB%B6%80%ED%98%B8%ED%99%94-424560</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.orbmed.co.kr/columns/%EC%88%98%EC%A1%B1%EB%83%89%EC%A6%9D-%EC%9B%90%EC%9D%B8-%ED%98%88%EC%95%A1%EC%88%9C%ED%99%98%EB%A7%8C%EC%9D%98-%EB%AC%B8%EC%A0%9C%EA%B0%80-%EC%95%84%EB%8B%99%EB%8B%88%EB%8B%A4-5%EA%B0%80%EC%A7%80-%EB%B3%91%EB%A6%AC-%EC%9C%A0%ED%98%95-%EC%B4%9D-055118</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -309,6 +333,12 @@
   <url>
     <loc>https://www.orbmed.co.kr/columns/%EC%88%98%ED%97%98%EC%83%9D-%EC%A7%91%EC%A4%91%EB%A0%A5-%EC%A0%80%ED%95%98%EC%97%90-%EC%BD%98%EC%84%9C%ED%83%80%EB%B6%80%ED%84%B0-%EB%A8%B9%EC%9D%B4%EB%A9%B4-%EC%95%88-%EB%90%98%EB%8A%94-%EC%9D%B4%EC%9C%A0-398920</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/%EC%89%AC%EC%96%B4%EB%8F%84-%ED%92%80%EB%A6%AC%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%87%8C-%ED%94%BC%EB%A1%9C%EC%99%80-%EC%A7%91%EC%A4%91%EB%A0%A5-%EC%A0%80%ED%95%98-%EC%A0%95%EB%9F%89%ED%99%94%EB%87%8C%ED%8C%8Cqeeg%EB%A1%9C-017569</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -541,6 +571,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.orbmed.co.kr/columns/%EC%9E%A0%EC%8B%9C%EB%A7%8C-%EA%B1%B8%EC%96%B4%EB%8F%84-%EC%93%B0%EB%9F%AC%EC%A7%88-%EB%93%AF%ED%95%9C-%EC%96%B4%EC%A7%80%EB%9F%BC%EC%A6%9D-%EC%96%B5%EC%A7%80-%EA%B1%B7%EA%B8%B0-%EB%8C%80%EC%8B%A0-%EB%B0%94%EA%BF%94%EC%95%BC-%ED%95%A0-339531</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.orbmed.co.kr/columns/%EC%9E%A5%EB%88%84%EC%88%98%EC%A6%9D%ED%9B%84%EA%B5%B0-1%ED%8E%B8-%EC%9B%90%EC%9D%B8-%EB%AA%A8%EB%A5%BC-%EB%A7%8C%EC%84%B1-%ED%86%B5%EC%A6%9D%EA%B3%BC-%ED%94%BC%EB%A1%9C-217289</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -649,6 +685,78 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.orbmed.co.kr/columns/category/adhd/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/brain-fog/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/diet/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/dysautonomia/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/etc/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/gut/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/heat-metabolism/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/hsp/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/pain/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/qeeg/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/category/thyroid/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/columns/hsp%EC%B4%88%EB%AF%BC%EA%B0%90%EC%9E%90-%EC%B9%98%EB%A3%8C%EB%B2%95-%EC%98%88%EB%AF%BC%ED%95%9C-%EA%B8%B0%EC%A7%88%EB%8F%84-%EB%B3%91%EC%9B%90-%EC%A7%84%EB%A3%8C%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%A0%EA%B9%8C-hsp-429400</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.orbmed.co.kr/columns/mbti-n-%EC%84%B1%ED%96%A5%EC%9D%98-%EA%BC%AC%EB%A6%AC%EB%A5%BC-%EB%AC%B4%EB%8A%94-%EA%B1%B1%EC%A0%95%EA%B3%BC-%EB%B6%88%EC%95%88%EC%9E%A5%EC%95%A0-%EB%87%8C-%EC%8B%A0%EA%B2%BD%EB%A7%9Ddmn-650156</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -661,75 +769,87 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/en</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/columns/tsh-%EC%A0%95%EC%83%81%EC%9D%B8%EB%8D%B0-%EC%82%B4%EC%9D%B4-%EC%95%88-%EB%B9%A0%EC%A7%88-%EB%95%8C-%EB%87%8C%EC%99%80-%EB%A7%90%EC%B4%88%EC%9D%98-%EC%98%A8%EB%8F%84-%EC%B0%A8%EA%B0%80-%EB%B6%80%EC%A2%85%EC%9D%84-383464</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/diet/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/en/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/en/privacy</loc>
+    <loc>https://www.orbmed.co.kr/en/privacy/</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/en/treatments/autonomic-qeeg</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/en/treatments/autonomic-qeeg/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/en/treatments/diet</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/en/treatments/diet/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/en/treatments/heat-metabolism</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/en/treatments/heat-metabolism/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/en/treatments/pain-chuna</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/en/treatments/pain-chuna/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/location</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/heat-metabolism/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/location/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/privacy</loc>
+    <loc>https://www.orbmed.co.kr/pain/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orbmed.co.kr/privacy/</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/treatments/autonomic-qeeg</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://www.orbmed.co.kr/qeeg/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.orbmed.co.kr/treatments/diet</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.orbmed.co.kr/treatments/heat-metabolism</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.orbmed.co.kr/treatments/pain-chuna</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.orbmed.co.kr/self-check/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

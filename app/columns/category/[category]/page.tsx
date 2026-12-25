@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   const def = CATEGORY_DEFINITIONS[categoryName];
   const slug = getCategorySlug(categoryName);
-  const canonicalUrl = `${SITE_URL}/columns/category/${slug}`;
+  const canonicalUrl = `${SITE_URL}/columns/category/${slug}/`;
   const title = `${categoryName} 칼럼`;
   const description =
     def?.description ||
@@ -81,7 +81,7 @@ export default async function ColumnCategoryPage({ params }: CategoryPageProps) 
   const categories = getAllCategories();
   const def = CATEGORY_DEFINITIONS[categoryName];
   const slug = getCategorySlug(categoryName);
-  const canonicalUrl = `${SITE_URL}/columns/category/${slug}`;
+  const canonicalUrl = `${SITE_URL}/columns/category/${slug}/`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -129,7 +129,7 @@ export default async function ColumnCategoryPage({ params }: CategoryPageProps) 
             '@type': 'ListItem',
             position: 2,
             name: '칼럼',
-            item: `${SITE_URL}/columns`,
+            item: `${SITE_URL}/columns/`,
           },
           {
             '@type': 'ListItem',
@@ -156,7 +156,7 @@ export default async function ColumnCategoryPage({ params }: CategoryPageProps) 
           <nav className="breadcrumbs" aria-label="현재 위치">
             <a href="/">홈</a>
             <span>/</span>
-            <a href="/columns">칼럼</a>
+            <a href="/columns/">칼럼</a>
             <span>/</span>
             <span>{categoryName}</span>
           </nav>

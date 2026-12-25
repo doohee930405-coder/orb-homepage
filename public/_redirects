@@ -1,4 +1,6 @@
 # Cloudflare Pages Redirects & Rewrites for Static Next.js Export
+# Canonical URL rule: directory pages end with a trailing slash
+# (e.g. /qeeg/, /columns/, /location/); column detail pages are /columns/<slug>.
 
 # Clean URL rewrites for routes that have subdirectories
 /columns          /columns/index.html     200
@@ -23,33 +25,31 @@
 /pain/            /pain/index.html        200
 /heat-metabolism  /heat-metabolism/index.html 200
 /heat-metabolism/ /heat-metabolism/index.html 200
+/self-check       /self-check/index.html  200
+/self-check/      /self-check/index.html  200
+/privacy          /privacy/index.html     200
+/privacy/         /privacy/index.html     200
+/en/privacy       /en/privacy/index.html  200
+/en/privacy/      /en/privacy/index.html  200
+/en/heat-metabolism  /en/treatments/heat-metabolism/index.html 301
+/en/heat-metabolism/ /en/treatments/heat-metabolism/           301
 
-# Canonical treatments routes (served with 200 rewrite from generated static pages)
-/treatments/pain-chuna        /pain/index.html        200
-/treatments/pain-chuna/       /pain/index.html        200
-/treatments/autonomic-qeeg    /qeeg/index.html        200
-/treatments/autonomic-qeeg/   /qeeg/index.html        200
-/treatments/diet              /diet/index.html        200
-/treatments/diet/             /diet/index.html        200
-/treatments/heat-metabolism   /heat-metabolism/index.html 200
-/treatments/heat-metabolism/  /heat-metabolism/index.html 200
-
-# English treatments routes
-/en/treatments/pain-chuna        /pain/index.html        200
-/en/treatments/pain-chuna/       /pain/index.html        200
-/en/treatments/autonomic-qeeg    /qeeg/index.html        200
-/en/treatments/autonomic-qeeg/   /qeeg/index.html        200
-/en/treatments/diet              /diet/index.html        200
-/en/treatments/diet/             /diet/index.html        200
-/en/treatments/heat-metabolism   /heat-metabolism/index.html 200
-/en/treatments/heat-metabolism/  /heat-metabolism/index.html 200
+# Legacy treatment URLs permanently redirect to the canonical short URLs
+/treatments/pain-chuna        /pain/            301
+/treatments/pain-chuna/       /pain/            301
+/treatments/autonomic-qeeg    /qeeg/            301
+/treatments/autonomic-qeeg/   /qeeg/            301
+/treatments/diet              /diet/            301
+/treatments/diet/             /diet/            301
+/treatments/heat-metabolism   /heat-metabolism/ 301
+/treatments/heat-metabolism/  /heat-metabolism/ 301
 
 # Aliases and typo protection redirects (301)
-/treatments/pain              /treatments/pain-chuna  301
-/treatments/pain/             /treatments/pain-chuna  301
-/treatments/chuna             /treatments/pain-chuna  301
-/treatments/chuna/            /treatments/pain-chuna  301
-/treatments/stress-neurosis   /treatments/heat-metabolism 301
-/treatments/stress-neurosis/  /treatments/heat-metabolism 301
-/treatments/weight-metabolism /treatments/diet        301
-/treatments/weight-metabolism/ /treatments/diet       301
+/treatments/pain              /pain/            301
+/treatments/pain/             /pain/            301
+/treatments/chuna             /pain/            301
+/treatments/chuna/            /pain/            301
+/treatments/stress-neurosis   /heat-metabolism/ 301
+/treatments/stress-neurosis/  /heat-metabolism/ 301
+/treatments/weight-metabolism /diet/            301
+/treatments/weight-metabolism/ /diet/           301

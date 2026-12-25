@@ -272,7 +272,7 @@ function getCategoryClinicBanner(category: string): {
         badge: 'PAIN & CHUNA CLINIC',
         title: '통증·척추 추나 클리닉 바로가기',
         desc: '상부경추·흉곽 정렬과 신경근 재활을 결합해 만성 통증의 구조적 원인을 다각도로 평가하고 치료합니다.',
-        href: '/treatments/pain-chuna',
+        href: '/pain/',
         cta: '통증·추나 클리닉 안내',
       };
     case '다이어트':
@@ -280,7 +280,7 @@ function getCategoryClinicBanner(category: string): {
         badge: 'METABOLIC DIET CLINIC',
         title: '대사·체형 다이어트 클리닉 바로가기',
         desc: '자율신경과 대사 기준점(Set-point)을 함께 조율해 요요 부담을 줄이는 1:1 맞춤 감량을 설계합니다.',
-        href: '/treatments/diet',
+        href: '/diet/',
         cta: '다이어트 클리닉 안내',
       };
     case '열대사장애':
@@ -288,7 +288,7 @@ function getCategoryClinicBanner(category: string): {
         badge: 'THERMOREGULATION CLINIC',
         title: '열대사·수족냉증 클리닉 바로가기',
         desc: '시상하부 체온중립대와 말초 미세순환의 균형을 살려 상열하한과 냉증 증상 개선에 도움을 드립니다.',
-        href: '/treatments/heat-metabolism',
+        href: '/heat-metabolism/',
         cta: '열대사 클리닉 안내',
       };
     default:
@@ -296,7 +296,7 @@ function getCategoryClinicBanner(category: string): {
         badge: 'AUTONOMIC & QEEG CLINIC',
         title: '자율신경·습식 정량뇌파(QEEG) 클리닉 바로가기',
         desc: '습식 정량화 뇌파(QEEG)와 HRV 검사로 과각성된 뇌와 자율신경 불균형을 객관적으로 평가해 맞춤 치료합니다.',
-        href: '/treatments/autonomic-qeeg',
+        href: '/qeeg/',
         cta: '자율신경·뇌파 클리닉 안내',
       };
   }
@@ -536,7 +536,7 @@ export default async function ColumnDetailPage({
       '@id': `${pageUrl}#article`,
       isPartOf: {
         '@type': 'WebSite',
-        '@id': `${SITE_URL}#website`,
+        '@id': `${SITE_URL}/#website`,
         name: '오브한의원 마곡점',
         url: SITE_URL,
       },
@@ -564,15 +564,16 @@ export default async function ColumnDetailPage({
         url: SITE_URL,
         worksFor: {
           '@type': 'MedicalClinic',
-          '@id': `${SITE_URL}/#organization`,
+          '@id': `${SITE_URL}/#clinic`,
           name: '오브한의원 마곡점',
           url: SITE_URL,
-          telephone: '02-6959-5982',
+          telephone: '+82-2-6959-5982',
           address: {
             '@type': 'PostalAddress',
-            streetAddress: '서울 강서구 마곡중앙로 111 롯데캐슬 르웨스트 104동 2층 238·239호',
+            streetAddress: '마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 238호·239호',
             addressLocality: '강서구',
-            addressRegion: '서울',
+            addressRegion: '서울특별시',
+            postalCode: '07797',
             addressCountry: 'KR',
           },
         },
@@ -588,18 +589,20 @@ export default async function ColumnDetailPage({
       },
       publisher: {
         '@type': 'MedicalClinic',
+        '@id': `${SITE_URL}/#clinic`,
         name: '오브한의원 마곡점',
         url: SITE_URL,
-        telephone: '02-6959-5982',
+        telephone: '+82-2-6959-5982',
         logo: {
           '@type': 'ImageObject',
           url: `${SITE_URL}/logo.png`,
         },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '서울 강서구 마곡중앙로 111 롯데캐슬 르웨스트 104동 2층 238·239호',
+          streetAddress: '마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 238호·239호',
           addressLocality: '강서구',
-          addressRegion: '서울',
+          addressRegion: '서울특별시',
+          postalCode: '07797',
           addressCountry: 'KR',
         },
       },
@@ -626,13 +629,13 @@ export default async function ColumnDetailPage({
           '@type': 'ListItem',
           position: 2,
           name: '칼럼 아카이브',
-          item: `${SITE_URL}/columns`,
+          item: `${SITE_URL}/columns/`,
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: column.category,
-          item: `${SITE_URL}/columns?category=${encodeURIComponent(column.category)}`,
+          item: `${SITE_URL}/columns/?category=${encodeURIComponent(column.category)}`,
         },
         {
           '@type': 'ListItem',
@@ -695,11 +698,11 @@ export default async function ColumnDetailPage({
                 <span className="breadcrumb-sep" aria-hidden="true">›</span>
               </li>
               <li className="breadcrumb-li">
-                <a href="/columns">칼럼 아카이브</a>
+                <a href="/columns/">칼럼 아카이브</a>
                 <span className="breadcrumb-sep" aria-hidden="true">›</span>
               </li>
               <li className="breadcrumb-li">
-                <a href={`/columns?category=${encodeURIComponent(column.category)}`}>
+                <a href={`/columns/?category=${encodeURIComponent(column.category)}`}>
                   {column.category}
                 </a>
                 <span className="breadcrumb-sep" aria-hidden="true">›</span>
@@ -833,11 +836,11 @@ export default async function ColumnDetailPage({
             {/* 검색엔진 크롤러 & AI 로봇을 위한 내부 순환 링크 (화면 UI 비노출, HTML/DOM 검색 로봇 수집 전용) */}
             <div className="sr-only" aria-label="오브한의원 마곡점 내부 순환 탐색 링크">
               <a href="/" title="오브한의원 마곡점 메인 홈페이지">오브한의원 마곡점 홈</a>
-              <a href="/treatments/autonomic-qeeg" title="마곡 자율신경실조증 치료·뇌파검사 클리닉">자율신경·뇌파검사 클리닉</a>
-              <a href={`/columns?category=${encodeURIComponent(column.category)}`} title={`오브한의원 마곡점 ${column.category} 칼럼 전체 모아보기`}>
+              <a href="/qeeg/" title="마곡 자율신경실조증 치료·뇌파검사 클리닉">자율신경·뇌파검사 클리닉</a>
+              <a href={`/columns/?category=${encodeURIComponent(column.category)}`} title={`오브한의원 마곡점 ${column.category} 칼럼 전체 모아보기`}>
                 ${column.category} 칼럼 아카이브
               </a>
-              <a href="/columns" title="오브한의원 마곡점 전체 의학 칼럼 아카이브">전체 칼럼 목록</a>
+              <a href="/columns/" title="오브한의원 마곡점 전체 의학 칼럼 아카이브">전체 칼럼 목록</a>
             </div>
           </nav>
         )}
@@ -870,7 +873,7 @@ export default async function ColumnDetailPage({
             <span className="tags-label">관련 전문 태그:</span>
             <div className="tags-list">
               {column.tags.map((tag) => (
-                <a key={tag} href={`/columns?tag=${encodeURIComponent(tag)}`} className="tag-pill">
+                <a key={tag} href={`/columns/?tag=${encodeURIComponent(tag)}`} className="tag-pill">
                   #{tag}
                 </a>
               ))}
@@ -923,7 +926,7 @@ export default async function ColumnDetailPage({
 
         {/* Back Link */}
         <div className="article-back-bar">
-          <a href="/columns" className="button button-ghost">
+          <a href="/columns/" className="button button-ghost">
             ← 전체 칼럼 목록으로 돌아가기
           </a>
         </div>

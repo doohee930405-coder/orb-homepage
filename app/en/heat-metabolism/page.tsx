@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   title: `Heat Metabolism | ${clinic.nameEn}`,
   description: 'Digital Infrared Thermal Imaging (DITI) and restorative herbal formulas to resolve thermal dysregulation and microcirculatory imbalances.',
   alternates: {
-    canonical: `${SITE_URL}/en/treatments/heat-metabolism`,
+    canonical: `${SITE_URL}/en/treatments/heat-metabolism/`,
   },
   openGraph: {
     title: `Heat Metabolism | ${clinic.nameEn}`,
     description: 'Digital Infrared Thermal Imaging (DITI) and restorative herbal formulas to resolve thermal dysregulation and microcirculatory imbalances.',
-    url: `${SITE_URL}/en/treatments/heat-metabolism`,
+    url: `${SITE_URL}/en/treatments/heat-metabolism/`,
     siteName: clinic.nameEn,
     locale: 'en_US',
     type: 'website',

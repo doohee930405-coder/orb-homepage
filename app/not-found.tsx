@@ -130,7 +130,7 @@ export default function NotFound() {
           </section>
 
           <div className="article-back-bar">
-            <a href="/columns" className="button button-ghost">
+            <a href="/columns/" className="button button-ghost">
               ← 전체 칼럼 목록으로 돌아가기
             </a>
           </div>
@@ -209,7 +209,7 @@ export default function NotFound() {
         </p>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link
-            href="/columns"
+            href="/columns/"
             className="button button-solid"
             style={{ padding: '12px 28px', fontSize: '15px' }}
           >

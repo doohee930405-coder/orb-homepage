@@ -5,7 +5,7 @@ import SiteHeader from '../components/SiteHeader';
 export const metadata: Metadata = {
   title: '개인정보처리방침',
   description: '오브한의원 마곡점 홈페이지 개인정보 및 분석 도구 안내.',
-  alternates: { canonical: '/privacy', languages: { ko: '/privacy', en: '/en/privacy' } },
+  alternates: { canonical: '/privacy/', languages: { ko: '/privacy/', en: '/en/privacy/', 'x-default': '/privacy/' } },
 };
 
 export default function PrivacyPage() {

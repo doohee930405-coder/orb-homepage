@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   title: '통증 · 척추신경 추나요법 | 오브한의원 마곡점',
   description: '목·허리 디스크, 척추관 협착증, 만성 관절통 및 신경 포착 질환. 한의사 1:1 수기 척추신경 추나요법과 소염진통 약침치료.',
   alternates: {
-    canonical: `${SITE_URL}/treatments/pain-chuna`,
+    canonical: `${SITE_URL}/pain/`,
   },
   openGraph: {
     title: '통증 · 척추신경 추나요법 | 오브한의원 마곡점',
     description: '목·허리 디스크, 협착증, 신경 포착 질환 한의사 1:1 수기 추나요법.',
-    url: `${SITE_URL}/treatments/pain-chuna`,
+    url: `${SITE_URL}/pain/`,
     siteName: '오브한의원 마곡점',
     locale: 'ko_KR',
     type: 'website',

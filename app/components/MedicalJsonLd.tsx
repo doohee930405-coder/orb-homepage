@@ -1,5 +1,5 @@
 import React from 'react';
-import { SITE_URL, clinic, type Locale } from '../lib/clinic';
+import { SITE_URL, CLINIC_GEO, CLINIC_OPENING_HOURS, CLINIC_POSTAL_CODE, CLINIC_SAME_AS, CLINIC_TELEPHONE_INTL, clinic, type Locale } from '../lib/clinic';
 
 export interface MedicalConditionInfo {
   name: string;
@@ -52,7 +52,7 @@ export default function MedicalJsonLd({
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo/orb-symbol-clean.png`,
     image: `${SITE_URL}/images/clinic/hero-lobby-wide.webp`,
-    telephone: clinic.phoneDisplay,
+    telephone: CLINIC_TELEPHONE_INTL,
     priceRange: '₩₩',
     currenciesAccepted: 'KRW',
     paymentAccepted: 'Cash, Credit Card, Naver Pay',
@@ -74,32 +74,20 @@ export default function MedicalJsonLd({
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: isEn ? clinic.addressEn : '마곡동 760, 마곡중앙로 111 롯데캐슬 르웨스트 104동 2층 238호·239호',
+      streetAddress: isEn ? clinic.addressEn : '마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 238호·239호',
       addressLocality: isEn ? 'Gangseo-gu' : '강서구',
       addressRegion: isEn ? 'Seoul' : '서울특별시',
-      postalCode: '07789',
+      postalCode: CLINIC_POSTAL_CODE,
       addressCountry: 'KR',
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 37.5667,
-      longitude: 126.8273,
+      latitude: CLINIC_GEO.latitude,
+      longitude: CLINIC_GEO.longitude,
     },
     hasMap: clinic.googleMapUrl,
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '10:30',
-        closes: '20:20',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Saturday'],
-        opens: '13:00',
-        closes: '18:00',
-      },
-    ],
+    openingHoursSpecification: CLINIC_OPENING_HOURS,
+    sameAs: [...CLINIC_SAME_AS],
     availableService: [
       {
         '@type': 'MedicalTherapy',

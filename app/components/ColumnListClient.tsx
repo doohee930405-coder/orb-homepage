@@ -165,7 +165,7 @@ export default function ColumnListClient({
             </div>
             <nav className="category-vertical-nav" aria-label="칼럼 카테고리">
               <a
-                href="/columns"
+                href="/columns/"
                 aria-current={selectedCategory === 'all' ? 'page' : undefined}
                 className={`category-v-button ${selectedCategory === 'all' ? 'active' : ''}`}
                 style={{ textDecoration: 'none' }}
@@ -176,7 +176,7 @@ export default function ColumnListClient({
               {categories.map((cat) => (
                 <a
                   key={cat.name}
-                  href={`/columns/category/${getCategorySlug(cat.name)}`}
+                  href={`/columns/category/${getCategorySlug(cat.name)}/`}
                   aria-current={selectedCategory === cat.name ? 'page' : undefined}
                   className={`category-v-button ${selectedCategory === cat.name ? 'active' : ''}`}
                   style={{ textDecoration: 'none' }}

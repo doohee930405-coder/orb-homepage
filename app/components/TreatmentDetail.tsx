@@ -43,7 +43,7 @@ const detailCopy = {
 export default function TreatmentDetail({ treatment, locale }: { treatment: Treatment; locale: Locale }) {
   const text = detailCopy[locale];
   const isEnglish = locale === 'en';
-  const home = isEnglish ? '/en' : '/';
+  const home = isEnglish ? '/en/' : '/';
   const related = treatments.filter((item) => item.slug !== treatment.slug);
   const canonicalUrl = `${SITE_URL}${treatmentPath(locale, treatment.slug)}`;
 
@@ -296,7 +296,7 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
             </div>
             <div className="autonomic-hub-action">
               <a
-                href="/columns?category=자율신경실조증"
+                href="/columns/?category=자율신경실조증"
                 className="autonomic-hub-btn"
               >
                 <span>자율신경실조증 칼럼 모아보기</span>

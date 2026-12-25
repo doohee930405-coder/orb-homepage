@@ -5,7 +5,7 @@ import SiteHeader from '../../components/SiteHeader';
 export const metadata: Metadata = {
   title: 'Privacy',
   description: 'Privacy and analytics information for the ORB Korean Medicine Clinic website.',
-  alternates: { canonical: '/en/privacy', languages: { ko: '/privacy', en: '/en/privacy' } },
+  alternates: { canonical: '/en/privacy/', languages: { ko: '/privacy/', en: '/en/privacy/', 'x-default': '/privacy/' } },
 };
 
 export default function EnglishPrivacyPage() {
@@ -32,7 +32,7 @@ export default function EnglishPrivacyPage() {
           <h2>Contact</h2>
           <p>For website privacy inquiries, call ORB Korean Medicine Clinic Magok at 02-6959-5982.</p>
         </section>
-        <Link className="back-link" href="/en">← Back to home</Link>
+        <Link className="back-link" href="/en/">← Back to home</Link>
       </article>
     </main>
   );
