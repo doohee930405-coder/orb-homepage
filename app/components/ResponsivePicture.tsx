@@ -20,6 +20,30 @@ export default function ResponsivePicture({
     ...(fit ? { objectFit: fit } : {}),
   };
 
+  if (image.endsWith('.mp4')) {
+    const src = image.startsWith('/') ? image : `/images/clinic/${image}`;
+    return (
+      <div className={className ? `${className} responsive-video-wrap` : 'responsive-video-wrap'}>
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload={eager ? 'auto' : 'metadata'}
+          aria-label={alt}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: fit || 'cover',
+            objectPosition: position || 'center',
+          }}
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+      </div>
+    );
+  }
+
   if (image.includes('.') || image.startsWith('/')) {
     const src = image.startsWith('/') ? image : `/images/clinic/${image}`;
     return (

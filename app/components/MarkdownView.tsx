@@ -759,18 +759,37 @@ export default function MarkdownView({ content, className = '', summary }: Markd
         }
 
         if (src && src !== '#') {
+          const isLocalColWebp = /^\/images\/columns\/(?!thumbnails\/).+\.webp$/i.test(src);
           parts.push(
-            <img
-              key={key++}
-              src={src}
-              alt={alt || '오브한의원 임상 칼럼'}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="max-w-full h-auto mx-auto rounded-lg my-6 shadow-sm block"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
+            isLocalColWebp ? (
+              <picture key={key++}>
+                <source media="(max-width: 767px)" srcSet={src.replace(/\.webp$/i, '-mobile.webp')} type="image/webp" />
+                <img
+                  src={src}
+                  alt={alt || '오브한의원 임상 칼럼'}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="max-w-full h-auto mx-auto rounded-lg my-6 shadow-sm block"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              </picture>
+            ) : (
+              <img
+                key={key++}
+                src={src}
+                alt={alt || '오브한의원 임상 칼럼'}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="max-w-full h-auto mx-auto rounded-lg my-6 shadow-sm block"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            )
           );
         }
       }
@@ -792,18 +811,37 @@ export default function MarkdownView({ content, className = '', summary }: Markd
             .replace(/\s*-\s*오브한의원\s*$/g, '')
             .trim();
           if (innerSrc && innerSrc !== '#') {
+            const isLocalColWebp = /^\/images\/columns\/(?!thumbnails\/).+\.webp$/i.test(innerSrc);
             parts.push(
-              <img
-                key={key++}
-                src={innerSrc}
-                alt={innerAlt || '오브한의원 임상 칼럼'}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="w-full rounded-lg my-6 shadow-sm block"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
+              isLocalColWebp ? (
+                <picture key={key++}>
+                  <source media="(max-width: 767px)" srcSet={innerSrc.replace(/\.webp$/i, '-mobile.webp')} type="image/webp" />
+                  <img
+                    src={innerSrc}
+                    alt={innerAlt || '오브한의원 임상 칼럼'}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full rounded-lg my-6 shadow-sm block"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                </picture>
+              ) : (
+                <img
+                  key={key++}
+                  src={innerSrc}
+                  alt={innerAlt || '오브한의원 임상 칼럼'}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full rounded-lg my-6 shadow-sm block"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              )
             );
             remaining = remaining.substring(match.index + token.length);
             continue;
@@ -1089,18 +1127,37 @@ export default function MarkdownView({ content, className = '', summary }: Markd
           }
           const src = imgMatch[2];
           if (src && src !== '#') {
+            const isLocalColWebp = /^\/images\/columns\/(?!thumbnails\/).+\.webp$/i.test(src);
             return (
               <figure key={index} className="article-inline-image my-6">
-                <img
-                  src={src}
-                  alt={alt || '오브한의원 임상 칼럼'}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="max-w-full h-auto mx-auto rounded-lg my-6 shadow-sm block"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
+                {isLocalColWebp ? (
+                  <picture>
+                    <source media="(max-width: 767px)" srcSet={src.replace(/\.webp$/i, '-mobile.webp')} type="image/webp" />
+                    <img
+                      src={src}
+                      alt={alt || '오브한의원 임상 칼럼'}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="max-w-full h-auto mx-auto rounded-lg my-6 shadow-sm block"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  </picture>
+                ) : (
+                  <img
+                    src={src}
+                    alt={alt || '오브한의원 임상 칼럼'}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="max-w-full h-auto mx-auto rounded-lg my-6 shadow-sm block"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                )}
               </figure>
             );
           }

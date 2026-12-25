@@ -592,17 +592,20 @@ blockquote {
   transform: translateY(-5px);
 }
 
-.treatment-card picture {
+.treatment-card picture,
+.treatment-card .responsive-video-wrap {
   min-height: 0;
   overflow: hidden;
 }
 
-.treatment-card picture img {
+.treatment-card picture img,
+.treatment-card .responsive-video-wrap video {
   filter: saturate(0.84) contrast(0.96);
   transition: filter 350ms ease, transform 600ms cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
-.treatment-card:hover picture img {
+.treatment-card:hover picture img,
+.treatment-card:hover .responsive-video-wrap video {
   filter: saturate(0.96) contrast(0.99);
   transform: scale(1.025);
 }
@@ -5191,7 +5194,9 @@ h3.faq-accordion-heading {
   position: relative;
 }
 
-.protocol-image {
+.protocol-image,
+.protocol-image img {
+  display: block;
   filter: saturate(0.92) contrast(0.98);
   height: 100%;
   object-fit: cover;
@@ -5199,11 +5204,13 @@ h3.faq-accordion-heading {
   width: 100%;
 }
 
-.protocol-image[src*="naver-qeeg-wide"] {
+.protocol-image[src*="naver-qeeg-wide"],
+.protocol-image img[src*="naver-qeeg"] {
   object-position: center 25%;
 }
 
-.protocol-card:hover .protocol-image {
+.protocol-card:hover .protocol-image,
+.protocol-card:hover .protocol-image img {
   filter: saturate(1) contrast(1);
   transform: scale(1.045);
 }
@@ -5879,7 +5886,9 @@ h3.faq-accordion-heading {
   border: 1px solid rgba(169, 120, 74, 0.35);
 }
 
-.diet-duo-quantum .diet-duo-img {
+.diet-duo-quantum .diet-duo-img,
+.diet-duo-quantum .diet-duo-img img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -5892,7 +5901,9 @@ h3.faq-accordion-heading {
   border: 1px solid var(--line);
 }
 
-.diet-duo-line .diet-duo-img {
+.diet-duo-line .diet-duo-img,
+.diet-duo-line .diet-duo-img img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -5998,7 +6009,9 @@ h3.faq-accordion-heading {
   border-bottom: 1px solid rgba(169, 120, 74, 0.25);
 }
 
-.diet-card-quantum .diet-tech-poster {
+.diet-card-quantum .diet-tech-poster,
+.diet-card-quantum .diet-tech-poster img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -6010,7 +6023,9 @@ h3.faq-accordion-heading {
   border-bottom: 1px solid var(--line);
 }
 
-.diet-card-line .diet-tech-poster {
+.diet-card-line .diet-tech-poster,
+.diet-card-line .diet-tech-poster img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -7572,7 +7587,8 @@ h3.faq-accordion-heading {
     grid-template-rows: clamp(240px, 65vw, 320px) auto;
   }
 
-  .treatment-card-primary picture {
+  .treatment-card-primary picture,
+  .treatment-card-primary .responsive-video-wrap {
     background-color: #4a494b;
     display: flex;
     align-items: center;
@@ -7580,7 +7596,8 @@ h3.faq-accordion-heading {
     overflow: hidden;
   }
 
-  .treatment-card-primary picture img {
+  .treatment-card-primary picture img,
+  .treatment-card-primary .responsive-video-wrap video {
     height: 52% !important;
     width: 52% !important;
     max-height: 52% !important;
@@ -7613,7 +7630,8 @@ h3.faq-accordion-heading {
     overflow: hidden;
   }
 
-  .treatment-card-primary picture {
+  .treatment-card-primary picture,
+  .treatment-card-primary .responsive-video-wrap {
     height: 100%;
     min-height: 100%;
     background-color: #4a494b;
@@ -7623,7 +7641,8 @@ h3.faq-accordion-heading {
     overflow: hidden;
   }
 
-  .treatment-card-primary picture img {
+  .treatment-card-primary picture img,
+  .treatment-card-primary .responsive-video-wrap video {
     height: 52% !important;
     width: 52% !important;
     max-height: 52% !important;
@@ -8286,7 +8305,8 @@ a.footer-access-btn:active {
 }
 
 .detail-hero-image-qeeg picture,
-.detail-hero-image-qeeg img {
+.detail-hero-image-qeeg img,
+.detail-hero-image-qeeg video {
   height: 52% !important;
   width: 52% !important;
   max-height: 52% !important;

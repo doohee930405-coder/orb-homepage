@@ -21,6 +21,7 @@ export default function SafeImage({
       src={src}
       alt={alt || ''}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       className={className}
       onError={(e) => {

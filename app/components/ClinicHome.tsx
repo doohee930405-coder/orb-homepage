@@ -64,7 +64,7 @@ const copy = {
         title: '정밀 생체신호 측정',
         subtitle: '습식 정량화 뇌파(qEEG) & 심박변이도(HRV) 자율신경 동시 검사',
         desc: '두피 핵심 전극 부위에 전도성 겔을 주입하고 정밀 센서를 부착하여, 뇌 피질에서 방출되는 마이크로볼트(μV) 미세 신호와 심박변이도(HRV)를 왜곡 없이 수집합니다. 만성피로와 수면장애, 이유 없는 가슴 두근거림으로 이어지는 교감신경 과항진 상태를 객관적 수치로 포착합니다.',
-        image: '/images/clinic/naver-qeeg-wide.webp',
+        image: 'naver-qeeg',
         imageAlt: '오브한의원 마곡점 전두희 원장의 습식 정량화 뇌파(qEEG) 진료 및 분석 장면',
         imagePosition: 'center 25%',
         tags: ['#습식_정량화_뇌파(qEEG)', '#HRV_자율신경검사', '#가슴두근거림_수면장애'],
@@ -75,7 +75,7 @@ const copy = {
         title: '뇌기능 정량 분석 & 원인 규명',
         subtitle: '3차원 뇌기능 지형도(3D Brain Map) & Normative DB Z-Score 판독',
         desc: '수집된 뇌파 데이터를 주파수 대역(델타, 세타, 알파, 베타, 감마)별로 디지털 정량 분석합니다. 국제 10-20 표준 전극 시스템 기준의 Normative Database(표준 건강 대조군 데이터베이스) Z-score 분석을 통해, 정신과 약을 먹어도 해결되지 않던 머리 멍함(브레인포그)과 가슴 두근거림, 불안·초조의 실체를 뇌 신경망 과열(붉은색)과 기능 저하(푸른색)의 3차원 입체 지도로 시각화합니다.',
-        image: '/images/clinic/qeeg-brainmap-3d.png',
+        image: 'qeeg-brainmap-3d',
         imageAlt: '오브한의원 마곡점 전두희 원장의 3차원 입체 정량뇌파 지형도(3D Brain Map) 및 Z-score 편차 분석 화면',
         tags: ['#머리멍함_브레인포그', '#Normative_DB_Zscore', '#3D_뇌기능지형도'],
       },
@@ -85,7 +85,7 @@ const copy = {
         title: '맞춤 한약·추나 통합 처방',
         subtitle: '뇌신경-자율신경-체형 3축 연계 원인 치료',
         desc: '분석된 뇌파 및 자율신경 데이터를 바탕으로, GABA(gamma-aminobutyric acid) 억제성 신경망 교란 완화 및 편도체 진정을 유도하는 한약재(복령, 계지 등)의 다중 표적 약리학적 접근을 통해 뇌 중추 과열을 식히고 머리 맑음을 되찾아주는 맞춤 한약, 상부 경추와 두개골 긴장을 풀어 뇌혈류와 뇌척수액 순환을 돕는 뇌신경 추나요법, 만성피로와 불면을 다스리는 자율신경 약침을 1:1 복합 처방합니다.',
-        image: '/images/clinic/naver-decoction-wide.webp',
+        image: 'naver-decoction',
         imageAlt: '오브한의원 마곡점 전두희 원장의 뇌신경 중추 과열 해소를 위한 1:1 맞춤 치료한약 조제 및 치료 장면',
         tags: ['#브레인포그_맞춤한약', '#뇌신경추나_상부경추', '#정신과약부작용_내성완화'],
       },
@@ -276,7 +276,7 @@ const copy = {
         title: 'Precision Biosignal Measurement',
         subtitle: 'Multichannel QEEG & Autonomic Testing',
         desc: 'Applying conductive gel across standardized cortical landmarks to accurately acquire microvolt (μV) electrical potentials and heart rate variability (HRV) with minimal impedance.',
-        image: '/images/clinic/naver-qeeg-wide.webp',
+        image: 'naver-qeeg',
         imagePosition: 'center 25%',
         tags: ['#Standard10_20System', '#PrecisionSensor_NoiseFree', '#HRV_Assessment'],
       },
@@ -286,7 +286,7 @@ const copy = {
         title: 'Quantitative Brain Function Analysis',
         subtitle: '3D Brain Mapping & Normative DB Z-Score Interpretation',
         desc: 'Digital decomposition across frequency bands compared against normative populations, localizing chronic fatigue and brain fog on 3D topographic maps.',
-        image: '/images/clinic/qeeg-brainmap-3d.png',
+        image: 'qeeg-brainmap-3d',
         imageAlt: '3D quantitative EEG brain mapping and Normative database Z-score analysis at ORB Clinic Magok',
         tags: ['#Normative_DB', '#3D_BrainMap', '#Z_score_Deviations'],
       },
@@ -296,7 +296,7 @@ const copy = {
         title: 'Integrative Herbal & Chuna Care',
         subtitle: 'Trimodal Neuro-Autonomic-Structural Treatment',
         desc: 'Deploying individualized herbal formulas to cool down cortical overdrive, upper-cervical Chuna manual therapy to unblock CSF flow, and acupoint pharmacopuncture to stabilize autonomic ganglia.',
-        image: '/images/clinic/naver-decoction-wide.webp',
+        image: 'naver-decoction',
         imageAlt: 'Custom neuro-stabilizing herbal medicine preparation and cranial Chuna therapy by Director Doo-hee Jeon at ORB Clinic Magok',
         tags: ['#Neuro_Fatigue_Herbs', '#UpperCervical_Chuna', '#Autonomic_Homeostasis'],
       },
@@ -507,6 +507,9 @@ export default function ClinicHome({
               src="/images/logo/orb-symbol-clean.png"
               alt="오브한의원 마곡점 전두희 원장의 뇌신경·자율신경 특화 클리닉 공식 심볼 로고"
               className="hero-brand-logo"
+              width={64}
+              height={64}
+              decoding="async"
             />
             <strong className="hero-brand-title">ORB ARCHIVE</strong>
             <p className="hero-brand-desc">
@@ -556,12 +559,11 @@ export default function ClinicHome({
                 <span className="protocol-step-num">{step.step}</span>
               </div>
               <div className="protocol-image-wrap">
-                <img
-                  src={step.image}
+                <ResponsivePicture
+                  image={step.image}
                   alt={'imageAlt' in step && step.imageAlt ? (step.imageAlt as string) : step.title}
                   className="protocol-image"
-                  style={'imagePosition' in step && step.imagePosition ? { objectPosition: step.imagePosition } : undefined}
-                  loading="lazy"
+                  position={'imagePosition' in step && step.imagePosition ? (step.imagePosition as string) : undefined}
                 />
                 <div className="protocol-image-overlay" />
               </div>

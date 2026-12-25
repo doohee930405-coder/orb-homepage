@@ -79,22 +79,14 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
         {treatment.slug === 'diet' ? (
           <div className="diet-hero-duo">
             <div className="diet-hero-duo-item diet-duo-quantum">
-              <img
-                src="/images/clinic/diet-quantum-fit.png"
-                alt={isEnglish ? 'Quantum Fit Microwave Lifting (Same Technology as ONDA Lifting)' : '오브한의원 마곡점 퀀텀핏 리프팅 (온다 리프팅 동일 기술)'}
-                className="diet-duo-img"
-              />
+              <ResponsivePicture image="diet-quantum-fit" alt={isEnglish ? 'Quantum Fit Microwave Lifting (Same Technology as ONDA Lifting)' : '오브한의원 마곡점 퀀텀핏 리프팅 (온다 리프팅 동일 기술)'} className="diet-duo-img" eager />
               <div className="diet-duo-overlay">
                 <span className="diet-duo-tag">{isEnglish ? 'ONDA LIFTING TECH' : '온다 동일 극초단파'}</span>
                 <strong>{isEnglish ? 'Quantum Fit Microwave' : '퀀텀핏 리프팅'}</strong>
               </div>
             </div>
             <div className="diet-hero-duo-item diet-duo-line">
-              <img
-                src="/images/clinic/diet-acurex-line.png"
-                alt={isEnglish ? 'Acurex Line Targeted Pharmacopuncture at ORB Clinic Magok' : '오브한의원 마곡점 전두희 원장의 부작용 없는 천연 생약 성분 아큐렉스 라인 감량 약침 시술'}
-                className="diet-duo-img"
-              />
+              <ResponsivePicture image="diet-acurex-line" alt={isEnglish ? 'Acurex Line Targeted Pharmacopuncture at ORB Clinic Magok' : '오브한의원 마곡점 전두희 원장의 부작용 없는 천연 생약 성분 아큐렉스 라인 감량 약침 시술'} className="diet-duo-img" eager />
               <div className="diet-duo-overlay">
                 <span className="diet-duo-tag">{isEnglish ? 'TARGETED SCULPTING' : '고농축 지방 분해'}</span>
                 <strong>{isEnglish ? 'Acurex Line' : '아큐렉스 라인 약침'}</strong>
@@ -139,11 +131,7 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
             {/* 1. QUANTUM FIT CARD */}
             <article className="diet-tech-card diet-card-quantum">
               <div className="diet-tech-visual-wrap">
-                <img
-                  src="/images/clinic/diet-quantum-fit.png"
-                  alt={isEnglish ? 'Quantum Fit Microwave Lifting Platform at ORB Clinic Magok' : '오브한의원 마곡점 전두희 원장의 퀀텀핏 극초단파 바디 윤곽 리프팅 시술 장비'}
-                  className="diet-tech-poster"
-                />
+                <ResponsivePicture image="diet-quantum-fit" alt={isEnglish ? 'Quantum Fit Microwave Lifting Platform at ORB Clinic Magok' : '오브한의원 마곡점 전두희 원장의 퀀텀핏 극초단파 바디 윤곽 리프팅 시술 장비'} className="diet-tech-poster" />
                 <span className="tech-badge-gold">
                   {isEnglish ? 'ONDA LIFTING DUAL MICROWAVE' : '온다 리프팅 동일 기술'}
                 </span>
@@ -198,11 +186,7 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
             {/* 2. ACUREX LINE CARD */}
             <article className="diet-tech-card diet-card-line">
               <div className="diet-tech-visual-wrap">
-                <img
-                  src="/images/clinic/diet-acurex-line.png"
-                  alt={isEnglish ? 'Acurex Line Targeted Pharmacopuncture at ORB Clinic Magok' : '오브한의원 마곡점 전두희 원장의 군살 집중 감량을 위한 아큐렉스 라인 약침 시술'}
-                  className="diet-tech-poster"
-                />
+                <ResponsivePicture image="diet-acurex-line" alt={isEnglish ? 'Acurex Line Targeted Pharmacopuncture at ORB Clinic Magok' : '오브한의원 마곡점 전두희 원장의 군살 집중 감량을 위한 아큐렉스 라인 약침 시술'} className="diet-tech-poster" />
                 <span className="tech-badge-bronze">
                   {isEnglish ? 'PURE HERBAL CONTOURING' : '고농축 순수 생약 성분'}
                 </span>

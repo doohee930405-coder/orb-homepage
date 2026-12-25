@@ -147,7 +147,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'autonomic-qeeg',
     number: '01',
-    image: 'brain-3d-rotating-v2.gif',
+    image: 'brain-3d-rotating-v2.mp4',
     imagePosition: 'center',
     imageFit: 'contain',
     title: { ko: '자율신경실조증 : HRV, QEEG 정량뇌파검사', en: 'Autonomic System · QEEG' },
@@ -277,7 +277,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'heat-metabolism',
     number: '03',
-    image: 'heat-metabolism-diti.png',
+    image: 'heat-metabolism-diti',
     imagePosition: 'center center',
     imageFit: 'contain',
     title: { ko: '열대사장애', en: 'Heat Metabolism' },
@@ -358,7 +358,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'diet',
     number: '04',
-    image: 'diet-acurex-line.png',
+    image: 'diet-acurex-line',
     imagePosition: 'center center',
     title: { ko: '끝내는 다이어트', en: 'Diet' },
     shortTitle: { ko: '끝내는 다이어트', en: 'Diet' },
