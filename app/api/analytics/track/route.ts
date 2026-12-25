@@ -24,10 +24,7 @@ export async function POST(req: Request) {
 
     // Exclude Admin & Internal Testers from tracking
     const cookieHeader = req.headers.get('cookie') || '';
-    if (
-      cookieHeader.includes('orb_admin_token') ||
-      cookieHeader.includes('orb_admin_authenticated=135700')
-    ) {
+    if (cookieHeader.includes('orb_admin_token')) {
       return NextResponse.json(
         { success: true, recorded: false, isDuplicate: true, isAdmin: true },
         {

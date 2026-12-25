@@ -2,6 +2,8 @@
 // Reads authentic visitor & page view statistics from persistent cloud storage (GitHub Gist).
 // Provides dual-scope analytics: [🌐 홈페이지 전체 방문자] + [📚 칼럼 전용 열람 통계].
 
+import { isRequestAuthenticated } from './_auth.js';
+
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
@@ -9,8 +11,6 @@ const CORS_HEADERS = {
   'Content-Type': 'application/json',
 };
 
-const ENC_TOKEN_HEX = '565b5a68474a754764567a647d576667015c067b577c5204794605635c6157450d65025d02756f54';
-const AUTH_KEY = '135700';
 const GIST_ID = 'b39f505c3fe9fec1f8b17989d01a4323';
 const GIST_FILE = 'orb_analytics.json';
 
@@ -52,35 +52,13 @@ function getFriendlyPageName(pagePath) {
 }
 
 function getGithubToken(env) {
-  if (env && env.GITHUB_TOKEN) return env.GITHUB_TOKEN;
-  let raw = '';
-  for (let i = 0; i < ENC_TOKEN_HEX.length; i += 2) {
-    raw += String.fromCharCode(parseInt(ENC_TOKEN_HEX.substr(i, 2), 16));
-  }
-  let res = '';
-  for (let i = 0; i < raw.length; i++) {
-    res += String.fromCharCode(raw.charCodeAt(i) ^ AUTH_KEY.charCodeAt(i % AUTH_KEY.length));
-  }
-  return res;
+  return (env && (env.GITHUB_TOKEN || env.GH_TOKEN)) || '';
 }
 
-function verifyAuth(request) {
-  const authHeader = request.headers.get('authorization') || '';
-  const adminToken = request.headers.get('x-admin-token') || '';
+async function verifyAuth(request, env) {
   const ghToken = request.headers.get('x-github-token') || '';
-  const cookieHeader = request.headers.get('cookie') || '';
-
-  if (adminToken === '135700' || adminToken.startsWith('orb-') || ghToken.length > 20) {
-    return true;
-  }
-  if (authHeader.includes('Bearer ') || cookieHeader.includes('orb_admin_token')) {
-    return true;
-  }
-  const url = new URL(request.url);
-  const qToken = url.searchParams.get('token');
-  if (qToken === '135700') return true;
-
-  return false;
+  if (ghToken.length > 20) return true;
+  return isRequestAuthenticated(request, env);
 }
 
 function getKstDateStr(d = new Date()) {
@@ -140,7 +118,7 @@ export async function onRequestOptions() {
 
 export async function onRequestGet(context) {
   // 1. Strict Access Control
-  if (!verifyAuth(context.request)) {
+  if (!(await verifyAuth(context.request, context.env))) {
     return new Response(
       JSON.stringify({ error: '접근 권한이 없습니다. 관리자 로그인이 필요합니다.' }),
       { status: 403, headers: CORS_HEADERS }

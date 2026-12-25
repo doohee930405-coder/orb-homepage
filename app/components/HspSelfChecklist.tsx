@@ -98,11 +98,51 @@ export default function HspSelfChecklist({
           오브한의원 마곡점에서는 습식 정량화 뇌파(QEEG) 및 자율신경 검사를 통해 신경계 과흥분 원인을 정밀 분석합니다.
         </p>
         {checkedIndices.length >= 3 && (
-          <div className="hsp-check-alert">
-            <span className="hsp-check-alert-icon">⚡</span>
-            <span>
-              현재 <strong>{checkedIndices.length}개</strong> 항목이 선택되었습니다. 뇌신경계 조절 기능 및 자율신경 불균형에 대한 정밀 검사가 권장됩니다.
-            </span>
+          <div className="hsp-check-alert" style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'flex-start' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span className="hsp-check-alert-icon">⚡</span>
+              <span>
+                현재 <strong>{checkedIndices.length}개</strong> 항목이 선택되었습니다. 뇌신경계 조절 기능 및 자율신경 불균형에 대한 정밀 검사가 권장됩니다.
+              </span>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <a
+                href="/self-check"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '8px 14px',
+                  borderRadius: '6px',
+                  background: '#2C1A14',
+                  color: '#FAF8F5',
+                  fontSize: '0.86rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                }}
+              >
+                증상별 정밀 자가진단 이어서 하기 →
+              </a>
+              <a
+                href="https://m.booking.naver.com/booking/16/bizes/1731406?theme=place&lang=ko&area=ple"
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '8px 14px',
+                  borderRadius: '6px',
+                  background: '#03C75A',
+                  color: '#FFFFFF',
+                  fontSize: '0.86rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                }}
+              >
+                네이버 예약 바로가기
+              </a>
+            </div>
           </div>
         )}
       </div>

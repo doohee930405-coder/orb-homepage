@@ -7,6 +7,7 @@ import SiteFooter from '../../components/SiteFooter';
 import TrackedLink from '../../components/TrackedLink';
 import ColumnViewTracker from '../../components/ColumnViewTracker';
 import HspSelfChecklist from '../../components/HspSelfChecklist';
+import SymptomSelfCheck from '../../components/SymptomSelfCheck';
 import { clinic, SITE_URL } from '../../lib/clinic';
 import { getAllColumns, getColumnBySlug } from '../../lib/columns';
 
@@ -760,6 +761,11 @@ export default async function ColumnDetailPage({
                 {/* Article Body (Markdown with Table, Callouts & Action Links) */}
         <section className="article-content-wrapper">
           <MarkdownView content={column.content} summary={column.summary} />
+        </section>
+
+        {/* Interactive Symptom Self-Check & Reservation Funnel */}
+        <section aria-label="증상별 자율신경·뇌파 자가체크" style={{ margin: '36px 0' }}>
+          <SymptomSelfCheck variant="compact" sourceLabel={`column:${column.slug}`} />
         </section>
 
         {/* 함께 읽어보면 좋은 자율신경 칼럼 (Internal Link & Recommendation Component) */}

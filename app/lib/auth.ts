@@ -1,11 +1,10 @@
 import crypto from 'crypto';
 
-const DEFAULT_PASSWORD = '135700';
 const AUTH_COOKIE_NAME = 'orb_admin_token';
 const TOKEN_MAX_AGE_DAYS = 30;
 
 function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD?.trim() || DEFAULT_PASSWORD;
+  return process.env.ADMIN_PASSWORD?.trim() || '';
 }
 
 function getSecretKey(): string {

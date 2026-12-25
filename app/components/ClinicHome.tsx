@@ -10,6 +10,7 @@ import FaqAccordion from './FaqAccordion';
 import HomeColumnsArchive from './HomeColumnsArchive';
 import TreatmentMethodSection from './TreatmentMethodSection';
 import TreatmentSynergyBridge from './TreatmentSynergyBridge';
+import SymptomSelfCheck from './SymptomSelfCheck';
 import { Column } from '../lib/columns';
 import {
   SITE_URL,
@@ -576,6 +577,12 @@ export default function ClinicHome({
           </div>
         </div>
       </section>
+
+      {!isEnglish && (
+        <section className="content-section reveal" id="self-check" style={{ paddingTop: '24px', paddingBottom: '24px' }}>
+          <SymptomSelfCheck variant="full" sourceLabel="clinic_home" />
+        </section>
+      )}
 
       {/* 3. [PAGE 3] TREATMENTS SECTION */}
       <section className="content-section treatments-section reveal" id="treatments">

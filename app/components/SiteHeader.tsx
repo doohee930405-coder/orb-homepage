@@ -10,6 +10,7 @@ export default function SiteHeader({ locale, compact = false }: { locale: Locale
   const navLinks = [
     { href: `${home}#diagnostic`, label: isEnglish ? 'Treatment Method' : '치료 방식' },
     { href: `${home}#treatments`, label: isEnglish ? 'Treatments' : '진료 분야' },
+    ...(!isEnglish ? [{ href: '/self-check', label: '자가진단' }] : []),
     { href: `${home}#space`, label: isEnglish ? 'Space' : '공간' },
     { href: `${home}#directions`, label: isEnglish ? 'Directions' : '오시는 길' },
     { href: '/columns', label: isEnglish ? 'Columns' : '칼럼' },

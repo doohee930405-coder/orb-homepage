@@ -11,34 +11,62 @@ export default function AdminAnalyticsPage() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const authed = localStorage.getItem('orb_admin_authenticated') === '135700';
-      setIsAuthenticated(authed);
+    let ignore = false;
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/admin/check', { credentials: 'include' });
+        if (!ignore && res.ok) {
+          const data = await res.json();
+          if (data.authenticated) {
+            setIsAuthenticated(true);
+            return;
+          }
+        }
+      } catch {}
+      if (!ignore) {
+        setIsAuthenticated(false);
+      }
     }
+    checkAuth();
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
     setIsLoggingIn(true);
-    if (password.trim() === '135700') {
-      try {
-        localStorage.setItem('orb_admin_authenticated', '135700');
-        document.cookie = 'orb_admin_authenticated=135700; path=/; max-age=31536000; SameSite=Lax';
-      } catch {}
-      setIsAuthenticated(true);
-      setPassword('');
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ password: password.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        if (data.token) {
+          try {
+            sessionStorage.setItem('orb_admin_session_token', data.token);
+          } catch {}
+        }
+        setIsAuthenticated(true);
+        setPassword('');
+      } else {
+        setLoginError(data.error || '비밀번호가 올바르지 않습니다.');
+      }
+    } catch {
+      setLoginError('서버 인증 연결에 실패했습니다.');
+    } finally {
       setIsLoggingIn(false);
-      return;
     }
-    setLoginError('비밀번호가 올바르지 않습니다.');
-    setIsLoggingIn(false);
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     try {
-      localStorage.removeItem('orb_admin_authenticated');
-      document.cookie = 'orb_admin_authenticated=; path=/; max-age=0; SameSite=Lax';
+      sessionStorage.removeItem('orb_admin_session_token');
+      await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
     } catch {}
     setIsAuthenticated(false);
   };
@@ -71,7 +99,7 @@ export default function AdminAnalyticsPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="비밀번호 입력 (기본: 135700)"
+                placeholder="관리자 비밀번호 입력"
                 required
                 className="admin-input"
                 autoFocus

@@ -6,31 +6,11 @@ import MarkdownView from '../../components/MarkdownView';
 import AdminAnalyticsDashboard from '../../components/AdminAnalyticsDashboard';
 import { CLINIC_CATEGORIES, type Column, type ColumnFaq } from '../../lib/columnTypes';
 
-const ENC_TOKEN_HEX = '565b5a68474a754764567a647d576667015c067b577c5204794605635c6157450d65025d02756f54';
 const DEFAULT_GH_REPO = 'doohee930405-coder/orb-homepage';
-
-function xorDecrypt(hex: string, key: string): string {
-  try {
-    let raw = '';
-    for (let i = 0; i < hex.length; i += 2) {
-      raw += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
-    }
-    let res = '';
-    for (let i = 0; i < raw.length; i++) {
-      res += String.fromCharCode(raw.charCodeAt(i) ^ key.charCodeAt(i % key.length));
-    }
-    return res;
-  } catch {
-    return '';
-  }
-}
 
 function getActiveGithubToken(): string {
   if (typeof window !== 'undefined') {
-    const saved = localStorage.getItem('orb_github_token');
-    if (saved) return saved;
-    const authKey = localStorage.getItem('orb_admin_authenticated') || '135700';
-    return xorDecrypt(ENC_TOKEN_HEX, authKey);
+    return localStorage.getItem('orb_github_token') || '';
   }
   return '';
 }
@@ -395,19 +375,8 @@ export default function AdminColumnsPage() {
   useEffect(() => {
     let ignore = false;
     async function init() {
-      // 1. Check local persistent auth
       try {
-        if (localStorage.getItem('orb_admin_authenticated') === '135700') {
-          if (!ignore) {
-            setIsAuthenticated(true);
-            fetchColumns();
-          }
-        }
-      } catch {}
-
-      // 2. Check server session cookie
-      try {
-        const res = await fetch('/api/admin/check');
+        const res = await fetch('/api/admin/check', { credentials: 'include' });
         if (res.ok) {
           const data = await res.json();
           if (!ignore && data.authenticated) {
@@ -419,13 +388,7 @@ export default function AdminColumnsPage() {
       } catch {}
 
       if (!ignore) {
-        try {
-          if (!localStorage.getItem('orb_admin_authenticated')) {
-            setIsAuthenticated(false);
-          }
-        } catch {
-          setIsAuthenticated(false);
-        }
+        setIsAuthenticated(false);
       }
     }
     init();
@@ -470,56 +433,28 @@ export default function AdminColumnsPage() {
 
     const inputPw = password.trim();
 
-    // 1. Direct password match (handles both localhost and static export fallback)
-    if (inputPw === '135700') {
-      try {
-        localStorage.setItem('orb_admin_authenticated', '135700');
-        document.cookie = 'orb_admin_authenticated=135700; path=/; max-age=31536000; SameSite=Lax';
-        const defaultTok = xorDecrypt(ENC_TOKEN_HEX, '135700');
-        if (defaultTok && !localStorage.getItem('orb_github_token')) {
-          localStorage.setItem('orb_github_token', defaultTok);
-        }
-      } catch {}
-      setIsAuthenticated(true);
-      setPassword('');
-
-      // Background attempt to establish server session if server API is active
-      try {
-        await fetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password: inputPw }),
-        });
-      } catch {}
-
-      fetchColumns();
-      setIsLoggingIn(false);
-      return;
-    }
-
-    // 2. Server-side login attempt for custom passwords configured on server
     try {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ password: inputPw }),
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.success) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data && data.success) {
+        if (data.token) {
           try {
-            localStorage.setItem('orb_admin_authenticated', '135700');
-        document.cookie = 'orb_admin_authenticated=135700; path=/; max-age=31536000; SameSite=Lax';
+            sessionStorage.setItem('orb_admin_session_token', data.token);
           } catch {}
-          setIsAuthenticated(true);
-          setPassword('');
-          fetchColumns();
-          return;
         }
+        setIsAuthenticated(true);
+        setPassword('');
+        fetchColumns();
+        return;
       }
-      setLoginError('비밀번호가 올바르지 않습니다. 다시 확인해 주세요.');
+      setLoginError(data.error || '비밀번호가 올바르지 않습니다. 다시 확인해 주세요.');
     } catch {
-      setLoginError('비밀번호가 올바르지 않습니다.');
+      setLoginError('서버 인증 연결에 실패했습니다.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -527,11 +462,8 @@ export default function AdminColumnsPage() {
 
   const handleLogout = async () => {
     try {
-      localStorage.removeItem('orb_admin_authenticated');
-      document.cookie = 'orb_admin_authenticated=; path=/; max-age=0; SameSite=Lax';
-    } catch {}
-    try {
-      await fetch('/api/admin/logout', { method: 'POST' });
+      sessionStorage.removeItem('orb_admin_session_token');
+      await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
     } catch (err) {
       console.error('Logout error:', err);
     }

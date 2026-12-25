@@ -9,22 +9,11 @@ const CORS_HEADERS = {
   'Content-Type': 'application/json',
 };
 
-const ENC_TOKEN_HEX = '565b5a68474a754764567a647d576667015c067b577c5204794605635c6157450d65025d02756f54';
-const AUTH_KEY = '135700';
 const GIST_ID = 'b39f505c3fe9fec1f8b17989d01a4323';
 const GIST_FILE = 'orb_analytics.json';
 
 function getGithubToken(env) {
-  if (env && env.GITHUB_TOKEN) return env.GITHUB_TOKEN;
-  let raw = '';
-  for (let i = 0; i < ENC_TOKEN_HEX.length; i += 2) {
-    raw += String.fromCharCode(parseInt(ENC_TOKEN_HEX.substr(i, 2), 16));
-  }
-  let res = '';
-  for (let i = 0; i < raw.length; i++) {
-    res += String.fromCharCode(raw.charCodeAt(i) ^ AUTH_KEY.charCodeAt(i % AUTH_KEY.length));
-  }
-  return res;
+  return (env && (env.GITHUB_TOKEN || env.GH_TOKEN)) || '';
 }
 
 function getFriendlyPageName(pagePath) {
@@ -104,10 +93,7 @@ export async function onRequestPost(context) {
 
     // Exclude authenticated admin & internal testers via cookie
     const cookieHeader = context.request.headers.get('cookie') || '';
-    if (
-      cookieHeader.includes('orb_admin_token') ||
-      cookieHeader.includes('orb_admin_authenticated=135700')
-    ) {
+    if (cookieHeader.includes('orb_admin_token')) {
       return new Response(
         JSON.stringify({ success: true, recorded: false, isAdmin: true }),
         { status: 200, headers: CORS_HEADERS }

@@ -47,8 +47,8 @@ safeCopy(path.join(clientDir, 'privacy.rsc'), path.join(clientDir, 'privacy', 'i
 safeCopy(path.join(clientDir, 'en', 'privacy.html'), path.join(clientDir, 'en', 'privacy', 'index.html'));
 safeCopy(path.join(clientDir, 'en', 'privacy.rsc'), path.join(clientDir, 'en', 'privacy', 'index.rsc'));
 
-// 3.5 Ensure clean URL directory indexes for key routes (location, diet, qeeg, pain, heat-metabolism)
-['location', 'diet', 'qeeg', 'pain', 'heat-metabolism'].forEach(page => {
+// 3.5 Ensure clean URL directory indexes for key routes (location, diet, qeeg, pain, heat-metabolism, self-check)
+['location', 'diet', 'qeeg', 'pain', 'heat-metabolism', 'self-check'].forEach(page => {
   safeCopy(path.join(clientDir, `${page}.html`), path.join(clientDir, page, 'index.html'));
   safeCopy(path.join(clientDir, `${page}.rsc`), path.join(clientDir, page, 'index.rsc'));
 });

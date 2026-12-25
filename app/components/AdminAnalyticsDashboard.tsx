@@ -114,7 +114,7 @@ export default function AdminAnalyticsDashboard() {
 
   const getActiveToken = () => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('orb_admin_authenticated') || '135700';
+      return sessionStorage.getItem('orb_admin_session_token') || '';
     }
     return '';
   };
@@ -123,11 +123,15 @@ export default function AdminAnalyticsDashboard() {
     setIsLoading(true);
     try {
       const token = getActiveToken();
+      const headers: Record<string, string> = {
+        'x-github-token': typeof window !== 'undefined' ? localStorage.getItem('orb_github_token') || '' : '',
+      };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
       const res = await fetch(`/api/admin/analytics?range=${selectedRange}`, {
-        headers: {
-          'x-admin-token': token,
-          'x-github-token': typeof window !== 'undefined' ? localStorage.getItem('orb_github_token') || '' : '',
-        },
+        credentials: 'include',
+        headers,
       });
 
       if (res.ok) {

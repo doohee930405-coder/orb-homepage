@@ -8467,3 +8467,393 @@ a.footer-access-btn:active {
     gap: 0.2rem;
   }
 }
+
+/* ==========================================================================
+   Symptom Self-Check & First-Visit Funnel UI (.orb-selfcheck-*)
+   ========================================================================== */
+.orb-selfcheck-card {
+  background: #FAF8F5;
+  border: 1px solid #E5DFD8;
+  border-top: 4px solid #2C1A14;
+  border-radius: 12px;
+  padding: 28px 30px;
+  box-shadow: 0 8px 28px rgba(44, 26, 20, 0.05);
+}
+
+.orb-selfcheck-card.is-compact {
+  padding: 22px 22px;
+}
+
+.orb-selfcheck-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.orb-selfcheck-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FAF8F5;
+  background: #2C1A14;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.orb-selfcheck-privacy {
+  font-size: 12px;
+  color: #7A6252;
+  font-weight: 500;
+}
+
+.orb-selfcheck-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #2C1A14;
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.orb-selfcheck-desc {
+  font-size: 0.95rem;
+  color: #5D4A3E;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.orb-selfcheck-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 14px;
+}
+
+.orb-selfcheck-tab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(44, 26, 20, 0.16);
+  background: #FFFFFF;
+  color: #5D4A3E;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.orb-selfcheck-tab.is-active {
+  background: #2C1A14;
+  color: #FAF8F5;
+  border-color: #2C1A14;
+}
+
+.orb-selfcheck-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orb-selfcheck-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(44, 26, 20, 0.12);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.orb-selfcheck-item:hover {
+  border-color: rgba(44, 26, 20, 0.32);
+}
+
+.orb-selfcheck-item.is-checked {
+  background: #F4EFEB;
+  border-color: #2C1A14;
+}
+
+.orb-selfcheck-box {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 5px;
+  border: 1.5px solid #7A6252;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FAF8F5;
+  background: transparent;
+}
+
+.orb-selfcheck-item.is-checked .orb-selfcheck-box {
+  background: #2C1A14;
+  border-color: #2C1A14;
+}
+
+.orb-selfcheck-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orb-selfcheck-domain-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7A6252;
+}
+
+.orb-selfcheck-item-text {
+  font-size: 0.94rem;
+  color: #2C1A14;
+  line-height: 1.5;
+}
+
+.orb-selfcheck-empty {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #EFE9E0;
+  color: #5D4A3E;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.orb-selfcheck-result {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1.5px solid #2C1A14;
+}
+
+.orb-selfcheck-result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.orb-selfcheck-result-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #037B38;
+  background: rgba(3, 199, 90, 0.12);
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.orb-selfcheck-result-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2C1A14;
+}
+
+.orb-selfcheck-score-pill {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: #5D4A3E;
+  background: #F4EFEB;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.orb-selfcheck-result-summary {
+  font-size: 0.92rem;
+  color: #4A392F;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+
+.orb-selfcheck-protocol-box {
+  background: #FAF8F5;
+  border: 1px solid #E5DFD8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.orb-selfcheck-protocol-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.88rem;
+  color: #4A392F;
+  line-height: 1.55;
+}
+
+.orb-selfcheck-protocol-row strong {
+  color: #2C1A14;
+}
+
+.orb-selfcheck-columns {
+  margin-bottom: 16px;
+}
+
+.orb-selfcheck-columns-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7A6252;
+  margin-bottom: 6px;
+}
+
+.orb-selfcheck-columns-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orb-selfcheck-col-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #FAF8F5;
+  border: 1px solid #E5DFD8;
+  color: #2C1A14;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.orb-selfcheck-col-link:hover {
+  border-color: #2C1A14;
+}
+
+.orb-selfcheck-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.orb-selfcheck-copy-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px dashed #2C1A14;
+  background: #FAF8F5;
+  color: #2C1A14;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.orb-selfcheck-cta-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.orb-selfcheck-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+
+.orb-selfcheck-cta.is-naver {
+  background: #03C75A;
+  color: #FFFFFF;
+}
+
+.orb-selfcheck-cta.is-talk {
+  background: #2C1A14;
+  color: #FAF8F5;
+}
+
+.orb-selfcheck-cta.is-kakao {
+  background: #FEE500;
+  color: #3A1D1D;
+}
+
+.orb-selfcheck-disclaimer {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: #7A6252;
+  line-height: 1.5;
+}
+
+.orb-firstvisit-guide {
+  margin-top: 28px;
+  padding: 24px;
+  background: #FAF8F5;
+  border: 1px solid #E5DFD8;
+  border-radius: 12px;
+}
+
+.orb-firstvisit-title {
+  margin: 0 0 16px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #2C1A14;
+}
+
+.orb-firstvisit-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.orb-firstvisit-step {
+  background: #FFFFFF;
+  border: 1px solid #E5DFD8;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.orb-step-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7A6252;
+  margin-bottom: 6px;
+}
+
+.orb-firstvisit-step strong {
+  display: block;
+  font-size: 0.96rem;
+  color: #2C1A14;
+  margin-bottom: 6px;
+}
+
+.orb-firstvisit-step p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #5D4A3E;
+  line-height: 1.55;
+}
+
+@media (max-width: 768px) {
+  .orb-selfcheck-card {
+    padding: 20px 16px;
+  }
+  .orb-selfcheck-cta-row,
+  .orb-firstvisit-steps {
+    grid-template-columns: 1fr;
+  }
+}
