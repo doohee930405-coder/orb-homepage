@@ -148,6 +148,11 @@ const exactOfficialOrgAndPhysicianJsonLd = {
       "@id": "https://www.orbmed.co.kr/#physician",
       "name": "전두희",
       "jobTitle": "대표원장 · 한의사",
+      "url": "https://www.orbmed.co.kr/doctor/",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "원광대학교"
+      },
       "worksFor": {
         "@id": "https://www.orbmed.co.kr/#clinic"
       },

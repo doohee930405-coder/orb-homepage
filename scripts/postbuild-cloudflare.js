@@ -47,8 +47,8 @@ safeCopy(path.join(clientDir, 'privacy.rsc'), path.join(clientDir, 'privacy', 'i
 safeCopy(path.join(clientDir, 'en', 'privacy.html'), path.join(clientDir, 'en', 'privacy', 'index.html'));
 safeCopy(path.join(clientDir, 'en', 'privacy.rsc'), path.join(clientDir, 'en', 'privacy', 'index.rsc'));
 
-// 3.5 Ensure clean URL directory indexes for key routes (location, diet, qeeg, pain, heat-metabolism, self-check)
-['location', 'diet', 'qeeg', 'pain', 'heat-metabolism', 'self-check'].forEach(page => {
+// 3.5 Ensure clean URL directory indexes for key routes (location, diet, qeeg, pain, heat-metabolism, self-check, doctor)
+['location', 'diet', 'qeeg', 'pain', 'heat-metabolism', 'self-check', 'doctor'].forEach(page => {
   safeCopy(path.join(clientDir, `${page}.html`), path.join(clientDir, page, 'index.html'));
   safeCopy(path.join(clientDir, `${page}.rsc`), path.join(clientDir, page, 'index.rsc'));
 });
@@ -207,7 +207,7 @@ function collectCanonicalUrls(dir) {
     if (!(
       pathname === '/' || pathname === '/columns/' || pathname === '/en/' ||
       pathname === '/location/' || pathname === '/diet/' || pathname === '/qeeg/' || pathname === '/pain/' || pathname === '/heat-metabolism/' ||
-      pathname === '/self-check/' || pathname === '/privacy/' || pathname === '/en/privacy/' ||
+      pathname === '/self-check/' || pathname === '/doctor/' || pathname === '/privacy/' || pathname === '/en/privacy/' ||
       /^\/columns\/category\/[^/]+\/$/.test(pathname) ||
       /^\/columns\/[^/]+$/.test(pathname) ||
       /^\/en\/treatments\/[^/]+\/$/.test(pathname)
@@ -331,6 +331,11 @@ function getUrlMetadata(urlStr) {
     return { loc: urlStr, lastmod: latestColumnDate, changefreq: 'weekly', priority: '0.9' };
   }
 
+  // 6.6 Doctor profile page
+  if (pathname === '/doctor/') {
+    return { loc: urlStr, lastmod: latestColumnDate, changefreq: 'monthly', priority: '0.9' };
+  }
+
   // 7. Privacy policy
   if (pathname === '/privacy/' || pathname === '/en/privacy/') {
     return {
@@ -417,8 +422,10 @@ if (fs.existsSync(contentColumnsDir)) {
     `- [열대사장애](${targetOrigin}/heat-metabolism/)`,
     `- [다이어트](${targetOrigin}/diet/)`,
     `- [증상 자가진단](${targetOrigin}/self-check/)`,
+    `- [전두희 대표원장 프로필](${targetOrigin}/doctor/)`,
     '',
     '## 기본 정보',
+    '- 대표원장: 전두희 (한의사, 원광대학교 한의학과 졸업, 양구 공중보건의사 한의과 대표·여의도 본라인한의원·예영한방병원 경력)',
     '- 주소: 서울특별시 강서구 마곡중앙로 111, 롯데캐슬 르웨스트 104동 2층 238호·239호 (07797)',
     '- 전화: 02-6959-5982',
     '- 진료시간: 평일 10:30–20:20 (점심시간 14:00–15:00), 토요일 13:00–18:00, 일요일·공휴일 휴진',

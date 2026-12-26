@@ -787,6 +787,11 @@ export default function ClinicHome({
                   <li>대한한의학회 회원</li>
                   <li>한의정보협동조합 조합원</li>
                 </ul>
+                {!isEnglish ? (
+                  <Link href="/doctor/" className="doctor-profile-card-link">
+                    원장 프로필 자세히 보기 →
+                  </Link>
+                ) : null}
               </div>
             </div>
 

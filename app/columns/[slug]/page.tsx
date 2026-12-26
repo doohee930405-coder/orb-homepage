@@ -8,7 +8,7 @@ import TrackedLink from '../../components/TrackedLink';
 import ColumnViewTracker from '../../components/ColumnViewTracker';
 import HspSelfChecklist from '../../components/HspSelfChecklist';
 import SymptomSelfCheck from '../../components/SymptomSelfCheck';
-import { clinic, SITE_URL } from '../../lib/clinic';
+import { clinic, DOCTOR_PROFILE_PATH, DOCTOR_PROFILE_URL, SITE_URL } from '../../lib/clinic';
 import { getAllColumns, getColumnBySlug } from '../../lib/columns';
 
 export function generateStaticParams() {
@@ -561,7 +561,11 @@ export default async function ColumnDetailPage({
         name: '전두희',
         jobTitle: '한의사 / 대표원장',
         description: '오브한의원 마곡점 대표원장 전두희',
-        url: SITE_URL,
+        url: DOCTOR_PROFILE_URL,
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: '원광대학교',
+        },
         worksFor: {
           '@type': 'MedicalClinic',
           '@id': `${SITE_URL}/#clinic`,
@@ -718,7 +722,9 @@ export default async function ColumnDetailPage({
             <time dateTime={column.date} itemProp="datePublished">{column.date}</time>
             <span className="article-author" itemProp="author" itemScope itemType="https://schema.org/Person">
               <meta itemProp="jobTitle" content="대표원장" />
-              <span itemProp="name">전두희 원장</span>
+              <a href={DOCTOR_PROFILE_PATH} itemProp="url">
+                <span itemProp="name">전두희 원장</span>
+              </a>
             </span>
           </div>
 
@@ -886,7 +892,10 @@ export default async function ColumnDetailPage({
           <div className="authority-details">
             <div className="authority-text-block">
               <p className="authority-writer">
-                <strong>의학적 집필 및 감수:</strong> 오브한의원 마곡점 대표원장 <strong>전두희</strong>
+                <strong>의학적 집필 및 감수:</strong> 오브한의원 마곡점 대표원장{' '}
+                <a href={DOCTOR_PROFILE_PATH}>
+                  <strong>전두희</strong>
+                </a>
               </p>
               <p className="authority-standard">
                 <strong>진단 기준:</strong> 자율신경검사(HRV) 및 습식 정량화 뇌파(QEEG), 기능 의학

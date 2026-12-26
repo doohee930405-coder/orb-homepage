@@ -60,6 +60,31 @@ export const officialFaqJsonLd = {
 export const SITE_URL = 'https://www.orbmed.co.kr';
 export const CLINIC_ID = `${SITE_URL}/#clinic`;
 export const PHYSICIAN_ID = `${SITE_URL}/#physician`;
+export const DOCTOR_PROFILE_URL = `${SITE_URL}/doctor/`;
+export const DOCTOR_PROFILE_PATH = '/doctor/';
+
+// Director profile facts provided directly by the director (2026-12-26).
+// Years and previous job titles were not provided, so they are not stated.
+export const doctorProfile = {
+  name: '전두희',
+  jobTitle: '대표원장 · 한의사',
+  education: ['원광대학교 한의학과 졸업'],
+  career: [
+    '양구 공중보건의사 한의과 대표',
+    '여의도 본라인한의원',
+    '예영한방병원',
+    '현 오브한의원 마곡점 대표원장',
+  ],
+  societies: [
+    '대한한의사협회',
+    '척추신경추나의학회',
+    '대한뇌파한의학회',
+    '대한통합암학회',
+    '대한한방비만학회',
+    '대한한의학회',
+    '한의정보협동조합',
+  ],
+} as const;
 export const CLINIC_POSTAL_CODE = '07797';
 export const CLINIC_GEO = { latitude: 37.563518, longitude: 126.827202 } as const;
 export const CLINIC_TELEPHONE_INTL = '+82-2-6959-5982';
