@@ -304,7 +304,7 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
 
           <aside className="medical-note">
             <strong>먼저 확인이 필요한 신호</strong>
-            <p>다리에 힘이 빠지거나 감각이 둔해지는 경우, 대소변 조절에 이상이 생긴 경우, 발열과 함께 통증이 심해지는 경우에는 한의원 진료보다 의료기관의 평가가 먼저 필요할 수 있습니다. 이런 변화가 있으면 지체하지 말고 가까운 의료기관에 먼저 상담해 주세요.</p>
+            <p>다리에 힘이 빠지거나 감각이 둔해지는 경우, 대소변 조절에 이상이 생긴 경우, 발열과 함께 통증이 심해지는 경우에는 한의원 진료 이전에 MRI 평가가 먼저 필요합니다. 이런 변화가 있으면 지체 없이 응급실 혹은 MRI와 CT 촬영이 가능한 상급병원에 내원해 주세요.</p>
           </aside>
 
           <section className="autonomic-hub-section" aria-label="통증 진료 내원 안내">
