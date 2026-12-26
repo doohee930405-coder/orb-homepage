@@ -50,7 +50,7 @@ export default function SiteFooter({ isEnglish = false }: SiteFooterProps) {
       {/* [우측] */}
       <div className="footer-meta">
         <div className="footer-links-row">
-          <Link href="/doctor/">{isEnglish ? 'Director Profile' : '원장 프로필'}</Link>
+          <a href="/doctor/">{isEnglish ? 'Director Profile' : '원장 프로필'}</a>
           <span className="footer-sep">|</span>
           <Link href="/columns/">{isEnglish ? 'Columns' : '칼럼'}</Link>
           <span className="footer-sep">|</span>

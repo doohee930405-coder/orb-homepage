@@ -27,6 +27,8 @@
 /heat-metabolism/ /heat-metabolism/index.html 200
 /self-check       /self-check/index.html  200
 /self-check/      /self-check/index.html  200
+/doctor           /doctor/index.html      200
+/doctor/          /doctor/index.html      200
 /privacy          /privacy/index.html     200
 /privacy/         /privacy/index.html     200
 /en/privacy       /en/privacy/index.html  200
