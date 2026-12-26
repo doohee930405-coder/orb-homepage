@@ -277,6 +277,65 @@ export default function TreatmentDetail({ treatment, locale }: { treatment: Trea
         </article>
       </section>
 
+      {treatment.slug === 'pain-chuna' && locale === 'ko' && (
+        <>
+          <section className="detail-columns pain-areas" aria-label="부위별 통증 안내">
+            <article>
+              <p className="eyebrow">AREA 01</p>
+              <h2>목·어깨 통증</h2>
+              <p>목이 뻣뻣하고 어깨가 무겁거나, 팔 쪽으로 저림·당김이 이어지는 불편을 살핍니다. 진료에서는 목과 어깨의 움직임 범위, 자세 습관, 통증이 나타나는 동작을 함께 확인합니다.</p>
+            </article>
+            <article>
+              <p className="eyebrow">AREA 02</p>
+              <h2>허리 통증</h2>
+              <p>오래 앉아 있거나 숙였다 일어날 때 허리가 아프고, 다리 쪽으로 불편이 이어지는 경우를 살핍니다. 진료에서는 허리와 골반의 움직임, 통증의 양상과 지속 기간, 일상 동작에서의 제한을 확인합니다.</p>
+            </article>
+            <article>
+              <p className="eyebrow">AREA 03</p>
+              <h2>관절 통증</h2>
+              <p>무릎·어깨·손목 등 관절이 아프거나 움직일 수 있는 범위가 줄어든 불편을 살핍니다. 진료에서는 관절의 움직임과 부하가 걸리는 동작, 붓기나 열감 동반 여부를 확인합니다.</p>
+            </article>
+            <article>
+              <p className="eyebrow">AREA 04</p>
+              <h2>교통사고 후 불편</h2>
+              <p>사고 후 목·허리 뻐근함, 두통, 움직임 불편이 지속되는 경우를 살핍니다. 진료에서는 사고 경위와 통증이 시작된 시점, 받으신 검사가 있다면 그 결과를 함께 확인합니다.</p>
+            </article>
+          </section>
+
+          <aside className="medical-note">
+            <strong>먼저 확인이 필요한 신호</strong>
+            <p>다리에 힘이 빠지거나 감각이 둔해지는 경우, 대소변 조절에 이상이 생긴 경우, 발열과 함께 통증이 심해지는 경우에는 한의원 진료보다 의료기관의 평가가 먼저 필요할 수 있습니다. 이런 변화가 있으면 지체하지 말고 가까운 의료기관에 먼저 상담해 주세요.</p>
+          </aside>
+
+          <section className="autonomic-hub-section" aria-label="통증 진료 내원 안내">
+            <div className="autonomic-hub-card">
+              <div className="autonomic-hub-text">
+                <p className="eyebrow">VISIT GUIDE</p>
+                <h3 className="autonomic-hub-title">마곡나루역 5번 출구 인근, 오브한의원 마곡점 내원 안내</h3>
+                <ul className="pain-visit-list">
+                  <li>진료시간: 평일 10:30–20:20 (점심시간 14:00–15:00), 토요일 13:00–18:00</li>
+                  <li>일요일·공휴일 휴진</li>
+                  <li>건물 주차 2시간 무료</li>
+                  <li>추나요법·침구치료 건강보험 적용 (적용 범위와 본인부담금은 진찰 후 안내)</li>
+                  <li>예약·문의: 네이버 예약, 네이버톡톡, 전화 02-6959-5982</li>
+                </ul>
+                <p className="pain-visit-links">
+                  <a href="/location/">오시는 길·진료시간 보기 →</a>
+                  <a href="/doctor/">전두희 대표원장 프로필 보기 →</a>
+                  <a href="/columns/category/pain/">통증 칼럼 모아보기 →</a>
+                </p>
+              </div>
+              <div className="autonomic-hub-action">
+                <a href={clinic.naverBookingUrl} target="_blank" rel="noopener noreferrer" className="autonomic-hub-btn">
+                  <span>네이버 예약하기</span>
+                  <i aria-hidden="true">↗</i>
+                </a>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       <aside className="medical-note">
         <strong>{text.noteTitle}</strong>
         <p>{text.note}</p>

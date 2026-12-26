@@ -8983,3 +8983,12 @@ a.footer-access-btn:active {
     padding: 42px 24px;
   }
 }
+
+/* Pain hub: area guide + visit box */
+.pain-areas { padding-top: 0; }
+.pain-areas article p { color: var(--cocoa-soft); font-size: 0.95rem; line-height: 1.75; margin-top: 14px; }
+.pain-visit-list { color: var(--cocoa-soft); font-size: 0.92rem; line-height: 1.8; list-style: none; margin: 12px 0 0; padding: 0; }
+.pain-visit-list li::before { color: #a9784a; content: '—'; margin-right: 10px; }
+.pain-visit-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; }
+.pain-visit-links a { color: var(--cocoa); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.pain-visit-links a:hover { text-decoration: underline; }

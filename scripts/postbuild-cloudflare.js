@@ -418,7 +418,7 @@ if (fs.existsSync(contentColumnsDir)) {
     `- [홈](${targetOrigin}/)`,
     `- [오시는 길 및 진료시간](${targetOrigin}/location/)`,
     `- [자율신경·뇌파검사](${targetOrigin}/qeeg/)`,
-    `- [통증·추나](${targetOrigin}/pain/)`,
+    `- [통증·추나](${targetOrigin}/pain/): 마곡나루역 5번 출구 인근 오브한의원 마곡점의 목·어깨·허리·관절 통증과 교통사고 후 불편 진료 안내. 추나요법·침구치료 건강보험 적용, 평일 10:30–20:20(점심 14:00–15:00)·토요일 13:00–18:00 진료, 일요일·공휴일 휴진, 건물 주차 2시간 무료, 예약·문의 02-6959-5982.`,
     `- [열대사장애](${targetOrigin}/heat-metabolism/)`,
     `- [다이어트](${targetOrigin}/diet/)`,
     `- [증상 자가진단](${targetOrigin}/self-check/)`,
