@@ -400,7 +400,7 @@ export default function TreatmentMethodSection() {
               왜 습식 정량화 뇌파(qEEG) 분석인가?
             </h3>
             <p className="text-sm md:text-base text-stone-500 mt-2 font-normal">
-              간이 밴드나 설문식 검사와는 차원이 다른 대학병원급 객관적 뇌신경 정밀 진단 시스템
+              간이 밴드나 설문식 검사와는 다른, 대학병원에서도 사용하는 객관적 뇌신경 진단 시스템
             </p>
           </motion.div>
 
