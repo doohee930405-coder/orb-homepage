@@ -747,7 +747,7 @@ const handleDelete = async (slug: string, title: string) => {
 
   // Callout box insertion
   const insertCalloutTemplate = () => {
-    const calloutMd = `\n> 💡 **전두희 원장의 임상 핵심 포인트 (Medical Insight)**\n> - 신체에서 반복되는 불편 증상은 단순 피로가 아니라 신경계와 척추 정렬의 불균형 신호입니다.\n> - 객관적 검사(자율신경·뇌파)를 통해 원인을 확인하고, 구조와 기능을 동시에 다스려야 근본적인 치유가 가능합니다.\n`;
+    const calloutMd = `\n> 💡 **전두희 원장의 임상 핵심 포인트 (Medical Insight)**\n> - 신체에서 반복되는 불편 증상은 단순 피로가 아니라 신경계와 척추 정렬의 불균형 신호입니다.\n> - 객관적 검사(자율신경·뇌파)를 통해 원인을 확인하고, 구조와 기능을 동시에 다스리는 것이 회복에 도움이 될 수 있습니다.\n`;
     setFormData((prev) => ({
       ...prev,
       content: prev.content + calloutMd,

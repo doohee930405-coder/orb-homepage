@@ -60,7 +60,7 @@ export const CATEGORY_DEFINITIONS: Record<string, CategoryDefinition> = {
     title: '기능성 위장관 질환 (Brain-Gut Axis & GI Disorders)',
     subtitle: '뇌-장 축(Brain-Gut Axis) 및 미주신경 기능 이상',
     description:
-      '위내시경이나 복부 CT상 이상이 없음에도 지속되는 담적병, 과민대장증후군, 기능성 소화불량을 뇌-장 축(Brain-Gut Axis)과 미주신경 기능 평가를 통해 근본 치료합니다.',
+      '위내시경이나 복부 CT상 이상이 없음에도 지속되는 담적병, 과민대장증후군, 기능성 소화불량을 뇌-장 축(Brain-Gut Axis)과 미주신경 기능 평가를 통해 원인 중심 치료를 시행합니다.',
     keywords: ['뇌장축', '미주신경조절', '담적병', '과민대장증후군', '역류성식도염'],
   },
   '갑상선': {
@@ -76,7 +76,7 @@ export const CATEGORY_DEFINITIONS: Record<string, CategoryDefinition> = {
     title: '근골격계 통증 및 척추·관절 질환 (Pain & Musculoskeletal)',
     subtitle: '상부경추·골반 교정 추나요법 & 심부 약침 치료',
     description:
-      '만성 목·어깨 통증, 허리 디스크, 협착증, 일자목/거북목, 관절염 등 척추·골반의 구조적 부정렬과 신경 압박을 정밀 추나요법 및 특화 약침으로 근본 교정 치료합니다.',
+      '만성 목·어깨 통증, 허리 디스크, 협착증, 일자목/거북목, 관절염 등 척추·골반의 구조적 부정렬과 신경 압박을 정밀 추나요법 및 특화 약침으로 교정 치료를 시행합니다.',
     keywords: ['추나요법', '목허리디스크', '척추관절', '체형교정', '마곡통증한의원'],
   },
   '정량화뇌파검사': {
@@ -92,7 +92,7 @@ export const CATEGORY_DEFINITIONS: Record<string, CategoryDefinition> = {
     title: '기타 임상 및 신경-근골격 질환 (Other Clinical Cases)',
     subtitle: '뇌신경 추나요법 & 관절·근막 정렬 및 신경-근육 재활',
     description:
-      '단순 근육통 및 이석증, 만성 척추·관절 질환, 디스크, 신경 압박성 방사통, 체형 불균형을 뇌신경 추나요법과 신경-근골격 정렬, 맞춤 약침 및 재활 치료를 통해 구조적·기능적으로 근본 치료합니다.',
+      '단순 근육통 및 이석증, 만성 척추·관절 질환, 디스크, 신경 압박성 방사통, 체형 불균형을 뇌신경 추나요법과 신경-근골격 정렬, 맞춤 약침 및 재활 치료를 통해 구조적·기능적 원인 중심 치료를 시행합니다.',
     keywords: ['뇌신경추나요법', '체형교정', '척추관절재활', '신경근골격치료', '임상치료'],
   },
 };
